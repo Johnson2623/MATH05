@@ -1,17 +1,17 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>數學小伴｜互動圖解</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>數學小伴 v3｜即時裁切</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193e3a;background:#f7f9f5;font:16px/1.65 system-ui,sans-serif}header,nav,.row,button,.center{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid #dee7df;padding:16px 6%;justify-content:space-between}b{font-size:21px;letter-spacing:1px}button,input{font:inherit;color:inherit;border-radius:13px;padding:11px 18px;border:1px solid #d4dfda;background:white}button{font-weight:650;cursor:pointer;justify-content:center}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:disabled{opacity:.5}svg{vertical-align:middle}button svg{width:21px;height:21px}header button{font-size:14px;padding:8px 13px}main{margin:auto;width:min(920px,92%);padding:42px 0}h1{font-size:clamp(28px,5vw,42px);letter-spacing:1px;margin:0}p{margin:6px 0;color:#607671}.center{justify-content:center}.intro{text-align:center;margin-bottom:28px}.primary{background:#087963;color:white;border-color:#087963}.panel,dialog{background:white;border:1px solid #dce6df;border-radius:24px;padding:18px;box-shadow:0 6px 22px #19483a09}#drop{background-color:#eef9f3;background-image:radial-gradient(#cbe6da 1px,transparent 1px);background-size:19px 19px;border:2px dashed #89c8b4;border-radius:17px;text-align:center;padding:26px 6px}#drop.over{background:#d5f4df}h2{margin:6px 0;font-size:22px}.actions{margin:19px 0 12px;flex-wrap:wrap}.actions button{min-width:145px}small{color:#637b76}.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.examples button{justify-content:start;text-align:left;padding:17px;gap:15px;border-radius:17px}.examples svg{width:76px;height:70px;border-radius:12px}.examples small{display:block;font-weight:400}.examples span:last-child{margin-left:auto}h3{margin:30px 0 14px}dialog{width:min(440px,94%);padding:25px;color:inherit}dialog::backdrop{background:#13352f66}input{width:100%;min-width:0}a{color:#087963}[hidden]{display:none!important}canvas{max-width:100%;max-height:52vh;touch-action:none;cursor:crosshair;display:block;margin:15px auto}#thread article{margin:15px 0;white-space:pre-wrap}#thread svg{display:block;width:min(100%,540px);margin:12px auto;background:#eff8f4;border-radius:15px}.mine{background:#d9f3e9;padding:9px 16px;width:fit-content;margin-left:auto!important;border-radius:14px}#options{flex-wrap:wrap;margin:12px 0}form button{white-space:nowrap}#error{color:#a23a26;text-align:center}#photo{max-width:100%;max-height:200px}footer{text-align:center;margin:26px auto;color:#6d827c;font-size:13px}
 @media(max-width:740px){.examples{grid-template-columns:1fr}.examples button{padding:10px}.examples svg{width:60px;height:54px}main{padding:25px 0}.panel{padding:10px}.actions button{min-width:0;padding:10px 13px}header{padding:12px 4%}b{font-size:18px}#drop{padding:16px 4px}.intro p{font-size:14px}}
 .controls,.caption{max-width:540px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:5px;white-space:normal}.caption{color:#086957;background:#eef9f3;padding:8px;border-radius:12px;font-weight:600}.controls{margin:8px auto 16px}.controls button{padding:7px 6px;font-size:14px;white-space:nowrap}.controls input{flex:1;padding:0;accent-color:#087963}.examples button:nth-child(n+4){border-color:#80bfa9}#thread article{overflow-wrap:anywhere}#thread article>button{margin:12px 0 0;font-size:14px}#options button{max-width:100%;overflow-wrap:anywhere}
 
-#exportBox{text-align:center}#preview{display:block;margin:12px auto;max-width:100%;max-height:32vh;border-radius:10px}
+#cropPanel{text-align:center}#cropPanel .actions{margin:6px 0}#board{max-height:42vh}#exportBox{text-align:center;border-top:1px solid #dde7de;margin-top:20px;padding-top:12px}#preview{display:block;margin:12px auto;max-width:100%;max-height:32vh;border-radius:10px}
 #exportBox textarea,#exportBox select{font:inherit;color:inherit;background:white;border:1px solid #bfd7ce;border-radius:10px;padding:10px;max-width:100%}
 #exportBox textarea{width:100%;margin-top:10px;height:220px;resize:vertical}
 #exportBox h3{margin-top:20px}#downloadPic{display:inline-block;text-decoration:none;padding:10px 15px;font-weight:650;border-radius:12px}
 #copyNote{color:#087963}#exportBox .actions{margin:10px 0}
 </style>
-<header><nav><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#087963"/><path d="M6 21h6l5 9 7-20h10" stroke="white" stroke-width="3" fill="none"/><circle cx="29" cy="24" r="4" fill="#ffd16e"/></svg><b>數學小伴</b></nav><button onclick="settings.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3" fill="white"/><circle cx="16" cy="17" r="3" fill="white"/></svg>Gemini 設定</button></header>
-<main><section id="home"><div class="intro"><h1>拍下題目，一起解題</h1><p>框選想問的題目，讓 Gemini 用動畫圖解帶你一步步思考。</p></div>
+<header><nav><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#087963"/><path d="M6 21h6l5 9 7-20h10" stroke="white" stroke-width="3" fill="none"/><circle cx="29" cy="24" r="4" fill="#ffd16e"/></svg><b>數學小伴 v3</b></nav><button onclick="settings.showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="3" fill="white"/><circle cx="16" cy="17" r="3" fill="white"/></svg>Gemini 設定</button></header>
+<main><section id="home"><div class="intro"><h1>拍下題目，一起解題</h1><p>選圖後即可下載裁切圖片、複製 Gemini 動畫提示詞。</p></div>
 <div class="panel"><div id="drop">
 <svg width="246" height="133" viewBox="0 0 246 133" fill="none" stroke="#17483f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cx="125" cy="121" rx="85" ry="7" fill="#cbe8dc" stroke="none"/>
@@ -24,13 +24,15 @@
 <input hidden type=file id=file accept="image/jpeg,image/png,image/webp"><input hidden type=file id=camera accept="image/*" capture=environment>
 <h3>試試動畫例題 · 免金鑰</h3><div class="examples" id="samples"></div></section>
 <section id="desk" hidden><button onclick="backHome()">← 重新選題</button><br><div class="panel">
-<div id="editor"><div id="cropPanel"><h2>框選題目範圍</h2><p>拖曳畫面重新框選，或拖動四角微調。</p><canvas id="board"></canvas><div class="center actions"><button onclick="resetBox()">全選</button><button onclick="rotate()">旋轉</button><button class="primary" onclick="finishCrop()">完成裁切</button></div></div>
+<div id="editor"><div id="cropPanel"><h2 id="loaded" role="status">已載入圖片</h2>
+<div class="center actions"><button class="primary" onclick="downloadPic.click()">下載圖片</button><button onclick="copyPrompt()">複製提示詞</button></div>
+<p id="quickNote" role="status" style="text-align:center;color:#087963"></p><p>預設選取全圖。拖曳框選題目，放開後自動更新下方結果。</p><canvas id="board"></canvas><div class="center actions"><button onclick="resetBox()">全選</button><button onclick="rotate()">旋轉</button><button class="primary" onclick="finishCrop()">完成裁切</button></div></div>
 <section id="exportBox" hidden>
-<h2>裁切完成</h2><img id="preview" alt="裁切後的題目"><small id="dimensions"></small>
+<h2>裁切結果與提示詞</h2><img id="preview" alt="裁切後的題目"><small id="dimensions"></small>
 <div class="center actions"><a class="primary" id="downloadPic" download="數學題目.png">下載裁切圖片 PNG</a><button onclick="editAgain()">重新裁切</button></div>
 <h3>給 Gemini 的圖解提示詞</h3>
 <label>學生程度 <select id="level" onchange="makePrompt()"><option>依題目判斷</option><option>國小低年級</option><option>國小中年級</option><option>國小高年級</option><option>國中</option><option>高中</option></select></label>
-<textarea id="promptBox" aria-label="Gemini 提示詞" oninput="copyNote.textContent=''"></textarea>
+<textarea id="promptBox" aria-label="Gemini 提示詞" oninput="quickNote.textContent=copyNote.textContent=''"></textarea>
 <div class="center actions"><button class="primary" onclick="copyPrompt()">複製提示詞</button><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">開啟 Gemini ↗</a></div>
 <div id="copyNote" role="status"></div>
 <p>請在 Gemini 上傳下載的圖片，貼上提示詞後送出。這些步驟免填 API 金鑰。</p>
@@ -48,15 +50,20 @@ function showDesk(edit){home.hidden=true;desk.hidden=false;editor.hidden=!edit;l
 async function loadImage(f){
 if(!f)return
 try{if(f.size>20*1024*1024)throw Error()
-let img=await createImageBitmap(f),r=Math.min(1,3200/Math.max(img.width,img.height))
-src.width=img.width*r;src.height=img.height*r;sc.drawImage(img,0,0,src.width,src.height);img.close();showDesk(true);resetBox()
-}catch{$('error').textContent='請選擇可讀取且不超過 20 MB 的圖片。'}}
+let img
+try{img=await createImageBitmap(f)}catch{
+ const url=URL.createObjectURL(f)
+ try{img=new Image();img.src=url;await img.decode();img.close=()=>{}}finally{URL.revokeObjectURL(url)}
+}
+let r=Math.min(1,3200/Math.max(img.width,img.height))
+src.width=img.width*r;src.height=img.height*r;sc.drawImage(img,0,0,src.width,src.height);img.close();showDesk(true);editAgain(true);makePrompt();resetBox();desk.scrollIntoView()
+}catch{$('error').textContent='請選擇可讀取且不超過 20 MB 的圖片。若為 HEIC，請改用 JPG 或螢幕截圖。';$('error').scrollIntoView({block:'center'})}}
 for(let el of [file,camera])el.onchange=()=>{loadImage(el.files[0]);el.value=''}
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
 drop.ondragleave=()=>drop.classList.remove('over')
 drop.ondrop=e=>{e.preventDefault();drop.ondragleave();loadImage(e.dataTransfer.files[0])}
 function rotate(){let w=src.width,h=src.height;board.width=h;board.height=w;ctx.translate(h,0);ctx.rotate(Math.PI/2);ctx.drawImage(src,0,0);src.width=h;src.height=w;sc.drawImage(board,0,0);resetBox()}
-function resetBox(){board.width=src.width;board.height=src.height;box=[0,0,src.width,src.height];paint()}
+function resetBox(){board.width=src.width;board.height=src.height;box=[0,0,src.width,src.height];paint();refreshCrop()}
 function paint(){let [x,y,u,v]=box,k=board.width/board.getBoundingClientRect().width
 ctx.drawImage(src,0,0);ctx.fillStyle='#102c3999';ctx.fillRect(0,0,board.width,board.height);if(u>x&&v>y)ctx.drawImage(src,x,y,u-x,v-y,x,y,u-x,v-y)
 ctx.strokeStyle='#12c797';ctx.lineWidth=3*k;ctx.strokeRect(x,y,u-x,v-y);ctx.fillStyle='#087963';for(let a of [x,u])for(let b of [y,v])ctx.fillRect(a-7*k,b-7*k,14*k,14*k)}
@@ -64,21 +71,23 @@ function point(e){let r=board.getBoundingClientRect();return ['x','y'].map((a,i)
 board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);let [x,y]=start=point(e),d=22*board.width/board.getBoundingClientRect().width
 for(let i of [0,2])for(let j of [1,3])if(Math.abs(box[i]-x)<d&&Math.abs(box[j]-y)<d)start=[box[2-i],box[4-j]]}
 board.onpointermove=e=>{if(!start)return;let [x,y]=start,[u,v]=point(e);if(Math.abs(x-u)>3&&Math.abs(y-v)>3){box=[Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)];paint()}}
-board.onpointerup=board.onpointercancel=()=>start=null
-function editAgain(){exportBox.hidden=true;cropPanel.hidden=false;paint();desk.scrollIntoView()}
+board.onpointerup=board.onpointercancel=()=>{start=null;refreshCrop()}
+function editAgain(loading=false){exportBox.hidden=false;cropPanel.hidden=false;if(!loading){paint();desk.scrollIntoView()}}
 function croppedCanvas(){
  let [x,y,u,v]=box,c=document.createElement('canvas')
  c.width=u-x;c.height=v-y
  let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(src,-x,-y)
  return c
 }
-function finishCrop(){
+function finishCrop(){cropPanel.hidden=true;exportBox.scrollIntoView()}
+function refreshCrop(){
  let c=croppedCanvas()
  preview.src=downloadPic.href=c.toDataURL('image/png')
  dimensions.textContent=c.width+' × '+c.height+' 像素'
- cropPanel.hidden=true;exportBox.hidden=false;makePrompt();desk.scrollIntoView()
+ loaded.textContent='已選取 '+dimensions.textContent
+ quickNote.textContent='';copyNote.textContent=''
 }
-function makePrompt(){
+function makePrompt(){quickNote.textContent=""
  copyNote.textContent=''
  promptBox.value=`請看我附上的數學題目圖片，當我的互動數學老師，用繁體中文教我。學生程度為「${level.value}」。請直接畫出能幫我理解這一題的圖，盡量讓圖動起來，讓我自己找出答案。
 
@@ -108,7 +117,7 @@ async function copyPrompt(){
  promptBox.focus();promptBox.select();promptBox.setSelectionRange(0,value.length)
  try{ok=document.execCommand('copy')}catch{}
  }
- copyNote.textContent=ok?'提示詞已複製，請到 Gemini 貼上。':'已選取提示詞，請長按複製或按 Ctrl+C／⌘C。'
+ quickNote.textContent=copyNote.textContent=ok?'提示詞已複製，請到 Gemini 貼上。':'已選取提示詞，請長按複製或按 Ctrl+C／⌘C。'
 }
 function submitCrop(){if(!key.value.trim()){settings.showModal();return}
 photo.src=croppedCanvas().toDataURL('image/jpeg',.94);photo.hidden=false;showDesk(false);ask('請開始引導我。')}
@@ -214,7 +223,7 @@ function extraDemo(a){
 async function ask(msg){
 if(busy)return
 if(!key.value.trim()){settings.showModal();return}
-busy=true;options.replaceChildren();reply.querySelector('button').disabled=true;statusText.textContent='Gemini 正在準備圖解…'
+busy=true;options.replaceChildren();reply.querySelector('button').disabled=true;statusText.textContent='Gemini 正在準備圖解…';statusText.scrollIntoView({block:'center'})
 let parts=[{text:msg}];if(!historyParts.length)parts.unshift({inlineData:{mimeType:'image/jpeg',data:photo.src.split(',')[1]}})
 let turn={role:'user',parts}
 try{
@@ -224,7 +233,7 @@ if(!res.ok)throw Error(String(res.status))
 let raw=(await res.json()).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text).join(''),data=JSON.parse(raw)
 if(!data.text||!Array.isArray(data.draw)||!Array.isArray(data.choices)||!data.draw.every(c=>typeof c==="string"))throw Error()
 if(historyParts.length)bubble(msg,true)
-historyParts.push(turn,{role:'model',parts:[{text:raw}]});let el=bubble(data.text);if(!diagram(el,data.draw))el.append(document.createElement('br'),'尚無圖解，請補充題意或按「換一種圖解」。');imageOption(el,data.text);statusText.textContent='';choices([...new Set([...data.choices,'換一種圖解','給我提示','看完整解答'])],ask)
+historyParts.push(turn,{role:'model',parts:[{text:raw}]});let el=bubble(data.text);if(!diagram(el,data.draw))el.append(document.createElement('br'),'尚無圖解，請補充題意或按「換一種圖解」。');imageOption(el,data.text);requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));statusText.textContent='';choices([...new Set([...data.choices,'換一種圖解','給我提示','看完整解答'])],ask)
 }catch(e){statusText.textContent=({'400':'請檢查 API 金鑰或圖片格式。','403':'請確認金鑰權限。','404':'請到設定更換可用的 Gemini 模型。','429':'額度不足或請求過多，請稍後重試。'})[e.message]||'未取得圖解，請檢查網路或稍後重試。';choices(['重試','重新裁切'],v=>{if(v==='重試')ask(msg);else{historyParts=[];thread.replaceChildren();showDesk(true);editAgain()}})}
 finally{busy=false;reply.querySelector('button').disabled=false}}
 reply.onsubmit=e=>{e.preventDefault();if(answer.value.trim()&&!busy){ask(answer.value.trim());answer.value=''}}
