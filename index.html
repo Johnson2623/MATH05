@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>數學圖解動畫 Prompt 產生器 v5｜裁圖＋小一～高三（含四幕劇場）</title>
+  <title>數學圖解動畫 Prompt 產生器 v6｜自檢直出・裁圖＋小一～高三</title>
   <style>
     :root {
       --bg: #F3F6FB;
@@ -763,6 +763,7 @@
       padding: 8px 10px;
     }
     .rescue-item.rescue-theater { background: #EFF6FF; border-color: #BFDBFE; }
+    .rescue-item.rescue-exec { background: #FFFBEB; border-color: #FCD34D; }
     .rescue-item.rescue-high { background: #FDF2F8; border-color: #FBCFE8; }
     .rescue-info { min-width: 0; flex: 1; }
     .rescue-name { font-size: 13px; font-weight: 800; color: #1E293B; }
@@ -1122,9 +1123,9 @@
 <body data-tier="mid">
   <div class="container">
     <header class="hero">
-      <span class="hero-kicker">🚀 v5 新增：✂️ 內建選圖・拖曳裁切・旋轉・下載 PNG</span>
+      <span class="hero-kicker">🚀 v6 升級：⚡ AI 靜默自檢・直接執行（免問確認／免貼第 2 回合）</span>
       <h1>數學圖解動畫 Prompt 產生器</h1>
-      <p>本機裁切單題圖 ＋ 小一～高三 80 題藍圖 ＋ 四幕劇場播放器</p>
+      <p>本機裁切單題圖 ＋ 小一～高三 80 題藍圖 ＋ 預設一貼即出動畫</p>
       <div class="hero-links">
         <a class="demo-link" href="./theater_coin_demo.html">🎭 高中機率劇場範例</a>
         <a class="demo-link" href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
@@ -1132,7 +1133,7 @@
       <div class="steps-strip" aria-label="使用三步驟">
         <div class="step-pill">① 選圖裁切下載</div>
         <div class="step-pill">② 選年級與模式</div>
-        <div class="step-pill">③ 貼圖＋Prompt</div>
+        <div class="step-pill">③ 貼圖一鍵直出</div>
       </div>
     </header>
 
@@ -1143,11 +1144,11 @@
         <input type="checkbox" id="proBoostChk" checked />
       </label>
       <p class="boost-desc">
-        開啟後自動注入 4 道防錯與畫質強化鎖，大幅降低免費版算錯、座標重疊、同幕暴雷與程式斷尾的機率：
+        開啟後自動注入防錯與直出強化鎖：要求 AI <strong>內部自己驗算確認並直接輸出動畫</strong>，不要丟一堆文字反問學生「確認無誤嗎」：
       </p>
       <div class="boost-pills">
+        <div class="b-pill">⚡ 靜默自檢・直接輸出</div>
         <div class="b-pill">📐 參數化 SVG 座標公式</div>
-        <div class="b-pill">🔄 具象＋算式雙表徵同步</div>
         <div class="b-pill">🙈 防同幕暴雷＋>=12px 留白</div>
         <div class="b-pill">🧩 資料驅動架構防斷尾</div>
       </div>
@@ -1157,7 +1158,7 @@
     <!-- Step 1: Image Selection, Drag-Crop, Rotate & Download Studio (v5 NEW) -->
     <section class="card crop-card" id="cropSection" aria-label="裁切數學題目圖片">
       <div class="card-header" style="margin-bottom:8px;">
-        <h2 class="card-title">1. 裁切單題圖片 <span class="badge badge-gold">v5 新增</span></h2>
+        <h2 class="card-title">1. 裁切單題圖片 <span class="badge badge-gold">內建裁圖</span></h2>
         <div class="mini-actions">
           <span class="badge" id="cropStatusBadge">尚未選圖</span>
           <button type="button" class="link-btn" id="cropCollapseBtn">收合 ▲</button>
@@ -1356,27 +1357,27 @@
         <span class="badge badge-blue" id="theaterNewBadge">🎭 含四幕劇場</span>
       </div>
 
-      <label class="field-label">輸出模式（點「劇場播放」即可生成高中範例同款四幕播放器）</label>
+      <label class="field-label">輸出模式（預設為「直接執行」— AI 自檢驗算後立刻產出，不反問學生確認）</label>
       <div class="seg-5" id="modeRow">
-        <button type="button" class="seg-btn theater-btn" data-mode="theater">
+        <button type="button" class="seg-btn theater-btn active" data-mode="theater">
           劇場播放
-          <small>四幕方格紙</small>
-        </button>
-        <button type="button" class="seg-btn active" data-mode="twoturn">
-          雙回合
-          <small>闖關最穩</small>
+          <small>直出四幕</small>
         </button>
         <button type="button" class="seg-btn" data-mode="html">
-          單回合
-          <small>一貼即出</small>
+          互動闖關
+          <small>直出網頁</small>
         </button>
         <button type="button" class="seg-btn" data-mode="chatvisual">
           純對話
-          <small>分鏡圖解</small>
+          <small>直接圖解</small>
         </button>
         <button type="button" class="seg-btn" data-mode="voice">
           語音導引
           <small>Live伴學</small>
+        </button>
+        <button type="button" class="seg-btn" data-mode="twoturn">
+          師長審題
+          <small>雙回合核對</small>
         </button>
       </div>
 
@@ -1416,15 +1417,15 @@
           </div>
         </div>
 
-        <label class="field-label" style="margin-top:0;">劇場輸出回合數（免費版建議雙回合更不易壓線或算錯）</label>
+        <label class="field-label" style="margin-top:0;">執行方式（學生請用「一鍵直出」；「師長雙回合」僅供老師／家長先審分鏡）</label>
         <div class="seg-2" id="theaterTurnsRow">
-          <button type="button" class="seg-btn theater-btn active" data-tturns="2">
-            雙回合穩健
-            <small>先分鏡再寫 HTML</small>
+          <button type="button" class="seg-btn theater-btn active" data-tturns="1">
+            ⚡ 一鍵直出（學生預設）
+            <small>AI 自檢後直接生 HTML</small>
           </button>
-          <button type="button" class="seg-btn theater-btn" data-tturns="1">
-            單回合直出
-            <small>簡單題一貼即出</small>
+          <button type="button" class="seg-btn theater-btn" data-tturns="2">
+            師長雙回合審題
+            <small>老師／家長先看分鏡</small>
           </button>
         </div>
 
@@ -1454,7 +1455,7 @@
 
       <label class="field-label">動畫視覺風格（一般模式也能套用「四幕劇場風」配色與方格紙）</label>
       <div class="seg-4" id="styleRow">
-        <button type="button" class="seg-btn active" data-style="playful">
+        <button type="button" class="seg-btn" data-style="playful">
           溫暖手繪
           <small>柔和清楚</small>
         </button>
@@ -1466,7 +1467,7 @@
           極簡清晰
           <small>專注重點</small>
         </button>
-        <button type="button" class="seg-btn theater-btn" data-style="theater">
+        <button type="button" class="seg-btn theater-btn active" data-style="theater">
           四幕劇場風
           <small>藍橘方格紙</small>
         </button>
@@ -1479,7 +1480,7 @@
       <input type="text" id="extraNoteInput" class="text-input" placeholder="例如：我算出 (B) 但不確定 (D) 有沒有反例" />
 
       <label class="toggle-row">
-        <span>先複述題目文字與數字讓我確認，絕不腦補模糊數字</span>
+        <span>AI 內部靜默驗題＋雙解法驗算後直接執行（僅圖片模糊缺條件時才停下詢問）</span>
         <input type="checkbox" id="verifyFirstChk" checked />
       </label>
       <label class="toggle-row">
@@ -1500,8 +1501,8 @@
       </div>
 
       <div class="turn-tabs" id="turnTabs">
-        <button type="button" class="turn-tab active" data-turn="1">① 第 1 回合：鎖題＋分鏡藍圖</button>
-        <button type="button" class="turn-tab" data-turn="2">② 第 2 回合：生成動畫 HTML</button>
+        <button type="button" class="turn-tab active" data-turn="1">① 師長審題：核對分鏡</button>
+        <button type="button" class="turn-tab" data-turn="2">② 確認後：生成 HTML</button>
       </div>
 
       <div class="turn-explain" id="turnExplain"></div>
@@ -1509,7 +1510,7 @@
       <textarea id="promptOutput" class="prompt-box" spellcheck="false" aria-label="產生的提示詞"></textarea>
       <div class="char-meta">
         <span id="promptLenText">長度：0 字</span>
-        <span id="promptModeBadge">雙回合・第 1 回合</span>
+        <span id="promptModeBadge">🎭 劇場・一鍵直出</span>
       </div>
 
       <div class="action-row">
@@ -1518,7 +1519,7 @@
       </div>
 
       <div class="tip-note">
-        <strong>免費版極限用法：</strong>① 先上傳裁切好的單題圖片＋「第 1 回合」→ ② 核對 Gemini 抄出的題目、定義域／陷阱與分鏡沒錯 → ③ 同對話貼上「第 2 回合」。拿到程式碼後存成 `.html` 或點預覽即可操作！
+        <strong>學生一鍵用法：</strong>上傳裁切好的單題圖片＋貼上上方 Prompt → Gemini 會在內部自己核對、驗算、排好不重疊座標後<strong>直接輸出完整互動網頁</strong>（不再丟一堆文字反問「確認無誤嗎？」）。若老師／家長想先人工審核分鏡，可切換至「師長審題／師長雙回合審題」。
       </div>
     </section>
 
@@ -1529,13 +1530,13 @@
         <span class="badge badge-gold">遇到問題直接複製</span>
       </div>
       <p style="margin:0 0 6px;font-size:12.5px;color:#475569;">
-        免費版偶爾會輸出截斷、標籤壓線、同幕暴雷或漏看高中限制條件，不必重來，在同一個對話直接貼上對應救援指令即可：
+        若 Gemini 又停下來反問確認、輸出截斷、標籤壓線、同幕暴雷或漏看高中限制條件，不必重來，同對話貼上對應救援指令即可：
       </p>
       <div class="rescue-grid" id="rescueGrid"></div>
     </section>
 
     <footer class="footer">
-      v5 零外部依賴單檔版（內建裁圖＋小一～高三 80 題）· 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">🎭 高中機率劇場範例</a> · <a href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
+      v6 零外部依賴單檔版（自檢直出＋內建裁圖＋小一～高三 80 題）· 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">🎭 高中機率劇場範例</a> · <a href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
     </footer>
   </div>
 
@@ -1543,7 +1544,7 @@
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div class="bottom-status">已選 <strong id="bottomCount">0</strong>/3</div>
-      <button type="button" id="bottomCopyBtn" class="btn btn-primary bottom-copy">📋 複製第 1 回合</button>
+      <button type="button" id="bottomCopyBtn" class="btn btn-primary bottom-copy">📋 複製劇場 Prompt</button>
       <button type="button" id="jumpOutputBtn" class="btn btn-secondary bottom-jump">看全文</button>
     </div>
   </div>
@@ -2604,6 +2605,13 @@
 
     const RESCUE_PACK = [
       {
+        id: "force_exec",
+        isExec: true,
+        name: "⚡ AI 又停下來問確認 → 立刻直接執行",
+        sub: "不需學生審題，命令它自檢無誤後馬上輸出完整成果",
+        text: "不用問我確認，也不要再印出長篇規劃文字、驗算草稿或分鏡說明。請你自己核對圖片數字並雙重驗算無誤後，現在就直接依照前面的設定輸出完整可獨立執行的單檔 ```html ... ``` 程式碼（若原本選的是純對話／語音模式，請直接開始第 1 關引導）！"
+      },
+      {
         id: "hs_multi",
         isHigh: true,
         name: "🎓 高中多選 (A)～(E) 逐項檢查＋定義域",
@@ -2655,11 +2663,11 @@
       category: "全部",
       search: "",
       selectedIds: [],
-      mode: "twoturn",
-      theaterTurns: 2,
+      mode: "theater",
+      theaterTurns: 1,
       theaterSec: 2.8,
       hint: "socratic",
-      style: "playful",
+      style: "theater",
       hsTrack: "general",
       hsGoal: "exam",
       hsDomain: true,
@@ -2679,20 +2687,28 @@
       customTurn2: ""
     };
 
-    // Load saved prefs (v4 with graceful fallback from v3 / v2)
+    // Load saved prefs (v6: intentionally do NOT carry over old v5/v4 two-turn defaults)
     try {
-      const saved = JSON.parse(
+      const savedV6 = JSON.parse(localStorage.getItem("math_prompt_v6_prefs") || "null");
+      const savedLegacy = savedV6 ? null : JSON.parse(
         localStorage.getItem("math_prompt_v5_prefs") ||
         localStorage.getItem("math_prompt_v4_prefs") ||
         localStorage.getItem("math_prompt_v3_prefs") ||
         localStorage.getItem("math_prompt_v2_prefs") ||
         "null"
       );
+      const saved = savedV6 || savedLegacy;
       if (saved && SUBGRADES[saved.tier]) {
         state.tier = saved.tier;
         state.subgrade = SUBGRADES[saved.tier].includes(saved.subgrade) ? saved.subgrade : DEFAULT_SUBGRADE[saved.tier];
-        if (["theater", "twoturn", "html", "chatvisual", "voice"].includes(saved.mode)) state.mode = saved.mode;
-        if ([1, 2].includes(saved.theaterTurns)) state.theaterTurns = saved.theaterTurns;
+        if (savedV6) {
+          if (["theater", "html", "chatvisual", "voice", "twoturn"].includes(saved.mode)) state.mode = saved.mode;
+          if ([1, 2].includes(saved.theaterTurns)) state.theaterTurns = saved.theaterTurns;
+        } else {
+          // Legacy upgrade: keep direct-execution UX by default
+          state.mode = "theater";
+          state.theaterTurns = 1;
+        }
         if ([2.2, 2.8, 3.6].includes(saved.theaterSec)) state.theaterSec = saved.theaterSec;
         if (["gentle", "socratic", "challenge"].includes(saved.hint)) state.hint = saved.hint;
         if (["playful", "lab", "minimal", "theater"].includes(saved.style)) state.style = saved.style;
@@ -2708,7 +2724,7 @@
 
     function savePrefs() {
       try {
-        localStorage.setItem("math_prompt_v5_prefs", JSON.stringify({
+        localStorage.setItem("math_prompt_v6_prefs", JSON.stringify({
           tier: state.tier,
           subgrade: state.subgrade,
           mode: state.mode,
@@ -3055,21 +3071,39 @@
       return lines;
     }
 
+    function buildDirectExecBlock(kind) {
+      if (kind === "chatvisual") {
+        if (state.verifyFirst) {
+          return "【靜默自檢・直接開始（最高原則）】請在你內部自行核對圖片的完整題文、數字、上下標、正負號、分數線、小數點、單位與選項，並用兩種獨立方法交叉驗算。**不要印出長篇草稿或分鏡規劃，也不要反問我「確認無誤嗎？」。**只有當圖片真的模糊、被裁切缺條件而無法辨識時，才停下來簡短問我；否則請**直接開始第 1 關的圖解與引導提問**！";
+        }
+        return "【直接開始】辨識題目後立刻開始第 1 關圖解引導，不要印出規劃草稿或反問是否確認。";
+      }
+      if (kind === "voice") {
+        if (state.verifyFirst) {
+          return "【靜默自檢・直接開始】請先在內部讀懂並驗算題目（**不要先唸長篇分析，也不要反問我分鏡或算式是否無誤**）。只有圖片模糊看不清關鍵數字時才簡短確認；否則請直接用 2～3 句短口語啟動第 1 步引導。";
+        }
+        return "【直接開始】請直接用 2～3 句短口語啟動第 1 步引導。";
+      }
+      // HTML modes (theater single-turn & html interactive quiz)
+      if (state.verifyFirst) {
+        return "【靜默自檢・直接執行（最高原則）】請在你內部自行完成：① 逐字核對圖片中的題文、數字、上下標、正負號、分數線、小數點、單位與選項 ② 用兩種獨立方法交叉驗算所有中間數值與答案 ③ 檢查 SVG 座標留白與防暴雷順序。**嚴禁把長篇讀題文字、驗算草稿或分鏡規劃印出來，也絕對不要問我「分鏡與數字確認無誤嗎？」或要求我貼第 2 回合指令！**（提問的學生無從判斷你的規劃對錯。）只有當圖片真的模糊、被裁切缺條件而無法確定題意時，才停下來簡短問我；否則請**現在就直接輸出完整可獨立執行的單檔 ```html ... ``` 程式碼**！";
+      }
+      return "【直接執行】依圖片辨識題意並自行驗算後，立刻輸出完整單檔 ```html ... ``` 程式碼，不要印出規劃文字，也不要反問我「確認無誤嗎？」。";
+    }
+
     function buildTheaterPromptTurn1() {
       const info = TIER_INFO[state.tier];
       const selected = getSelectedObjects();
       const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
-      lines.push("你是一位精通臺灣課綱與 SVG 動態視覺設計的頂尖數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
-      lines.push("我們要製作**「四幕式方格紙數學劇場」**互動播放器（藍 #2563EB＝已知量、橘 #EA580C＝變化／提示、?＝未知量、底部五鍵播放列）。為了讓免費版也能穩定做出 Pro 級零重疊畫面，我們採**「雙回合分工」**：這回合**先不要寫 HTML**！");
+      lines.push("【師長／家長審題模式・第 1 回合】你是一位精通臺灣課綱與 SVG 動態視覺設計的數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
+      lines.push("此模式供**老師或家長先審核題目與分鏡**，因此這回合**先不要寫 HTML**。（若使用者是學生本人，請改用單回合一鍵直出。）");
       lines.push("");
       if (state.targetPos.trim()) {
         lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
       }
-      lines.push(state.verifyFirst
-        ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、上下標、負號、分數線、小數點、單位與選擇題選項。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
-        : "【任務 1：識別題目】列出這題的核心已知條件、單位與選項。");
-      lines.push("【任務 2：雙重獨立驗算】用「兩種方法」交叉計算並標註正確答案，確認所有中間數字一致。");
+      lines.push("【任務 1：逐字核對題目】精簡列出讀到的題文、數字、上下標、負號、分數線、小數點、單位與選項（若有模糊處請標出並停下）。");
+      lines.push("【任務 2：雙重獨立驗算】用「兩種方法」交叉計算並標註正確答案，確認中間數值一致。");
       if (hsLines.length) {
         lines.push("");
         lines.push(...hsLines);
@@ -3078,15 +3112,15 @@
       lines.push(...buildVisualSpecBlock(selected, info, true));
       if (state.extraNote.trim()) {
         lines.push("");
-        lines.push("【學生補充與想法】" + state.extraNote.trim());
+        lines.push("【補充與想法】" + state.extraNote.trim());
       }
       lines.push("");
-      lines.push("【任務 3：規劃四幕分鏡與不重疊座標表（極簡條列）】");
-      lines.push("1. 頂部單元膠囊名稱、標題文字，以及上方藍框「已知條件膠囊」要放哪 2～4 個。");
-      lines.push("2. 中層 SVG 數學模型座標規劃（明確指定 `viewBox` 尺寸、上下層 y 座標區間，確保膠囊與虛線框／數線至少留白 12px 不壓線）。");
-      lines.push("3. 第 1～4 幕各自：副標 / 橘色公式變化 / 深色引導提問 / 該幕圖上哪些標籤顯示「= ?」（**確認提問幕絕不同幕暴雷！**）。");
+      lines.push("【任務 3：極簡四幕分鏡與座標規劃】");
+      lines.push("1. 頂部單元膠囊、標題與上方藍框已知條件膠囊（2～4 個）。");
+      lines.push("2. 中層 SVG `viewBox` 尺寸與上下層座標區間（留白 >= 12px 不壓線）。");
+      lines.push("3. 第 1～4 幕各自：副標 / 橘色公式變化 / 引導提問 / 該幕哪些標籤先顯示「= ?」（不可同幕暴雷）。");
       lines.push("");
-      lines.push("輸出後請問我：「分鏡與數字確認無誤嗎？沒問題就貼上第 2 回合指令，我立刻為你生成四幕劇場 HTML！」然後停在這裡。");
+      lines.push("輸出後請簡短標註「以上供師長核對；確認無誤後可貼上第 2 回合指令生成四幕劇場 HTML。」");
       return lines.join("\n");
     }
 
@@ -3094,7 +3128,7 @@
       const info = TIER_INFO[state.tier];
       const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
-      lines.push("分鏡與數字確認無誤！現在請把 **100% 輸出額度與注意力** 放在寫出零 Bug、零重疊、Pro 級質感的**「四幕式方格紙數學劇場」單檔互動 HTML**。");
+      lines.push("師長審核完畢，請把 **100% 輸出額度與注意力** 放在寫出零 Bug、零重疊、Pro 級質感的**「四幕式方格紙數學劇場」單檔互動 HTML**。");
       lines.push("");
       lines.push(...buildTheaterLayoutSpec());
       lines.push("");
@@ -3119,14 +3153,13 @@
       const selected = getSelectedObjects();
       const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
+      lines.push("你是一位精通臺灣課綱與 SVG 動態視覺設計的頂尖數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
       if (state.targetPos.trim()) {
         lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
       }
-      lines.push(state.verifyFirst
-        ? "請先核對圖片中的【" + state.subgrade + "】數學題目、數字、符號與選項（若有模糊處請立刻停下問我，不要硬猜），確認清楚後在心裡用兩種方法驗算。"
-        : "請辨識圖片中的【" + state.subgrade + "】數學題目、條件與選項，在心裡用兩種方法驗算。");
+      lines.push(buildDirectExecBlock("html"));
       lines.push("");
-      lines.push("接著請輸出一個**零外部依賴的單檔互動 HTML 教學播放器**（純 HTML + CSS + SVG + Vanilla JS，禁用任何 CDN），版面與互動嚴格模仿「四幕式方格紙數學劇場」：");
+      lines.push("請直接輸出一個**零外部依賴的單檔互動 HTML 教學播放器**（純 HTML + CSS + SVG + Vanilla JS，禁用任何 CDN），版面與互動嚴格模仿「四幕式方格紙數學劇場」：");
       lines.push("");
       lines.push(...buildTheaterLayoutSpec());
       if (hsLines.length) {
@@ -3147,7 +3180,7 @@
       if (state.proBoost) {
         lines.push(...buildSafeEngineeringBlock(info, true));
       } else {
-        lines.push("請確保 SVG 元素用 createElementNS 建立、標籤與線段留白 >= 12px，直接輸出完整 ```html ... ``` 區塊。");
+        lines.push("請確保 SVG 元素用 createElementNS 建立、標籤與線段留白 >= 12px，直接輸出完整 ```html ... ``` 區塊，不要印出長篇分析文字。");
       }
       return lines.join("\n");
     }
@@ -3163,16 +3196,14 @@
       const lines = [];
 
       if (state.mode === "twoturn") {
-        lines.push("你是一位精通臺灣課綱與 SVG 動態視覺設計的頂尖數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
-        lines.push("為了讓品質達到 Pro 等級且絕不出錯，我們採用**「雙回合分工」**：這回合你**先不要寫 HTML 程式碼**，專心把題目核對、數學驗算、陷阱分析與 SVG 動畫腳本鎖定清楚！");
+        lines.push("【師長／家長審題模式・第 1 回合】你是一位精通臺灣課綱與 SVG 動態視覺設計的數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
+        lines.push("此模式供**老師或家長先審核題目與互動關卡藍圖**，因此這回合**先不要寫 HTML**。（若使用者是學生本人，請改用「劇場播放」或「互動闖關」一鍵直出。）");
         lines.push("");
         if (state.targetPos.trim()) {
           lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
         }
-        lines.push(state.verifyFirst
-          ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、上下標、負號、分數線、小數點、單位與附圖條件。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
-          : "【任務 1：識別題目】列出這題的核心已知條件與單位。");
-        lines.push("【任務 2：雙重獨立驗算（放在給家長／老師核對的折疊區，不要寫進未來學生介面）】用「兩種獨立解法」交叉計算，確認所有中間數字與最終答案一致。");
+        lines.push("【任務 1：逐字核對題目】精簡列出讀到的題文、數字、上下標、負號、分數線、小數點、單位與附圖條件（若有模糊處請停下說明）。");
+        lines.push("【任務 2：雙重獨立驗算（供師長核對，不可暴雷進學生互動畫面）】用「兩種獨立解法」交叉計算，確認中間數字與答案一致。");
         if (state.noSpoiler) {
           lines.push("【重要原則】未來給學生的互動頁面必須**隱藏最終答案**，通關後才揭曉完整解法。");
         }
@@ -3184,15 +3215,15 @@
         lines.push(...buildVisualSpecBlock(selected, info, false));
         if (state.extraNote.trim()) {
           lines.push("");
-          lines.push("【學生補充與想法】" + state.extraNote.trim());
+          lines.push("【補充與想法】" + state.extraNote.trim());
         }
         lines.push("");
-        lines.push("【任務 3：鎖定互動動畫腳本（極簡條列）】請用清楚條列寫出：");
+        lines.push("【任務 3：極簡互動關卡藍圖】");
         lines.push("- SVG 畫布大小（如 `viewBox='0 0 420 260'`）與各物件座標區域規劃（留白 >=12px 確保不重疊）");
-        lines.push("- 3～4 個關卡的腳本（每關：提問句 / 選項 / 答錯時的圖形高亮提示 / 答對後觸發的動畫變化 / 雙表徵同步數字）");
+        lines.push("- 3～4 個關卡的腳本（每關：提問句 / 選項 / 答錯時的圖形高亮提示 / 答對後的動畫變化 / 雙表徵同步數字）");
         lines.push("- 這題最容易踩的 1 個迷思陷阱如何設計成其中一關");
         lines.push("");
-        lines.push("輸出上述藍圖後，最後請問我：「題目與藍圖確認無誤嗎？沒問題就貼上第 2 回合指令，我立刻為你生成 Pro 級動畫網頁！」然後停在這裡。");
+        lines.push("輸出後請簡短標註「以上供師長核對；確認無誤後可貼上第 2 回合指令生成互動 HTML。」");
         return lines.join("\n");
       }
 
@@ -3201,9 +3232,8 @@
         if (state.targetPos.trim()) {
           lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，忽略其他題目或紅筆舊算式。");
         }
-        lines.push(state.verifyFirst
-          ? "【前置確認】請先用 3 行簡潔列出你讀到的題目、關鍵數字與單位（若有模糊請立刻停下詢問不要寫網頁）；確認清晰後，再在 HTML 頂端簡潔標示完整題文並先於心裡雙重驗算完所有比例。"
-          : "【讀題】辨識圖片中的數學題目與單位，並在心裡雙重驗算正確比例與數字。");
+        lines.push(buildDirectExecBlock("html"));
+        lines.push("請直接產出一個包含完整題文、SVG 動態圖解與 3～4 關互動問答的**零外部依賴單檔 HTML**。");
         if (state.noSpoiler) {
           lines.push("【禁止暴雷】互動介面必須隱藏最終答案，答對所有關卡後才顯示完整算式與答案回顧。");
         }
@@ -3237,9 +3267,7 @@
         if (state.targetPos.trim()) {
           lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，忽略其他題目。");
         }
-        lines.push(state.verifyFirst
-          ? "【第 1 步：核對題目】先列出讀到的完整題文、數字與單位（若模糊請先問我），確認後只進入第 1 個小關卡。"
-          : "【讀題確認】簡短複述題意後立即開始第 1 關引導。");
+        lines.push(buildDirectExecBlock("chatvisual"));
         if (state.noSpoiler) {
           lines.push("【禁止暴雷】一次只問 1 個小問題，等我回覆後才畫下一格分鏡並推進下一步。");
         }
@@ -3270,9 +3298,7 @@
       if (state.targetPos.trim()) {
         lines.push("請只專注在圖片中的「" + state.targetPos.trim() + "」，忽略其他題目。");
       }
-      if (state.verifyFirst) {
-        lines.push("開口第一步：先用簡短口語唸出你看到的題目條件與數字，問我有沒有看錯，確認後再開始。");
-      }
+      lines.push(buildDirectExecBlock("voice"));
       if (state.noSpoiler) {
         lines.push("絕對不要直接唸出最後答案，也不要一次講超過 3 句。");
       }
@@ -3304,7 +3330,7 @@
       const selected = getSelectedObjects();
       const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
-      lines.push("題目與藍圖確認無誤！現在請把 **100% 輸出額度與注意力** 放在寫出一個令人驚豔、Pro 級質感、**完全零 Bug** 的「單檔互動 HTML 數學解題網頁」。");
+      lines.push("師長審核完畢，現在請把 **100% 輸出額度與注意力** 放在寫出一個令人驚豔、Pro 級質感、**完全零 Bug** 的「單檔互動 HTML 數學解題網頁」。");
       lines.push("");
       lines.push("【互動與教學要求】");
       lines.push("- 嚴格依照上一回合鎖定的題目數字、雙重驗算結果與 3～4 關腳本製作，**隱藏最終答案**直到全部關卡通關才顯示完整雙解法回顧。");
@@ -3362,35 +3388,35 @@
         });
         if (state.activeTurn === 1) {
           turnExplain.textContent = isTheater
-            ? "👉 劇場第 1 回合：上傳裁切單題圖＋這段指令，先核對數字、雙重驗算並規劃 4 幕藍橘方格紙分鏡（不浪費算力先寫爛程式）。"
-            : "👉 先上傳裁切單題圖＋這段第 1 回合，鎖死數字、雙重驗算、列出 SVG 座標與動畫腳本。";
+            ? "⚠️ 師長審題模式（第 1 回合）：僅供老師／家長先檢查分鏡；若給學生使用，請切回上方「⚡ 一鍵直出」讓 AI 自己檢查直接執行！"
+            : "⚠️ 師長審題模式（第 1 回合）：僅供老師／家長先檢查關卡藍圖；若給學生使用，請切回「劇場播放」或「互動闖關」直接輸出！";
           promptOutput.value = state.editedTurn1 ? state.customTurn1 : buildPromptTurn1();
-          promptModeBadge.textContent = tierTag + (isTheater ? "🎭 劇場・第 1 回合（分鏡）" : "雙回合・第 1 回合（藍圖）");
-          copyBtn.textContent = isTheater ? "📋 複製劇場第 1 回合" : "📋 複製第 1 回合";
-          bottomCopyBtn.textContent = isTheater ? "📋 劇場第 1 回合" : "📋 複製第 1 回合";
+          promptModeBadge.textContent = tierTag + (isTheater ? "師長審題・劇場第 1 回合" : "師長審題・第 1 回合");
+          copyBtn.textContent = "📋 複製審題第 1 回合";
+          bottomCopyBtn.textContent = "📋 審題第 1 回合";
         } else {
           turnExplain.textContent = isTheater
-            ? "👉 劇場第 2 回合：確認分鏡正確後，在同一個對話貼上這段，生成藍標題列＋淡黃題區＋方格紙 SVG＋五鍵播放列的完整 HTML！"
-            : "👉 確認 Gemini 讀的題目與藍圖正確後，在同一個對話貼上這段第 2 回合，集中 100% 輸出額度刻出 Pro 級動畫！";
+            ? "👉 師長審題模式（第 2 回合）：核對完分鏡後，在同對話貼上這段生成完整四幕劇場 HTML。"
+            : "👉 師長審題模式（第 2 回合）：核對完藍圖後，在同對話貼上這段生成完整互動闖關 HTML。";
           promptOutput.value = state.editedTurn2 ? state.customTurn2 : buildPromptTurn2();
-          promptModeBadge.textContent = tierTag + (isTheater ? "🎭 劇場・第 2 回合（HTML）" : "雙回合・第 2 回合（生網頁）");
-          copyBtn.textContent = isTheater ? "📋 複製劇場第 2 回合" : "📋 複製第 2 回合";
-          bottomCopyBtn.textContent = isTheater ? "📋 劇場第 2 回合" : "📋 複製第 2 回合";
+          promptModeBadge.textContent = tierTag + (isTheater ? "師長審題・劇場第 2 回合" : "師長審題・第 2 回合");
+          copyBtn.textContent = "📋 複製審題第 2 回合";
+          bottomCopyBtn.textContent = "📋 審題第 2 回合";
         }
       } else {
         const modeNames = {
-          theater: "🎭 劇場・單回合直出",
-          html: "單回合互動網頁",
-          chatvisual: "純對話動畫分鏡",
+          theater: "🎭 劇場・一鍵直出",
+          html: "⚡ 互動闖關・一鍵直出",
+          chatvisual: "純對話・直接圖解",
           voice: "Live 語音伴學"
         };
         turnExplain.textContent = isTheater
-          ? "👉 適合簡單清楚的單題：上傳題圖並一次貼上，直接輸出含「防同幕暴雷＋>=12px 間距」的四幕方格紙播放器！"
+          ? "✅ 學生預設：上傳裁切題圖＋一次貼上，Gemini 會自行靜默驗算並直接輸出完整四幕方格紙播放器（絕不反問「確認無誤嗎？」）。"
           : state.mode === "html"
-            ? "👉 適合簡短清楚的題目，一貼上就同時驗題並生成防裁切、防截斷的單檔動畫網頁。"
+            ? "✅ 學生預設：上傳裁切題圖＋一次貼上，Gemini 自行驗算並直接輸出 3～4 關互動動畫網頁（不廢話、不反問確認）。"
             : state.mode === "chatvisual"
-              ? "👉 不用下載或開預覽器！直接用精準 ASCII 圖解＋逐格分鏡帶學生一題一答。"
-              : "👉 開啟手機 Gemini Live 語音或相機時使用，強制每句不超過 3 句、引導手繪思考。";
+              ? "✅ 免開網頁：Gemini 自行驗算後立刻從第 1 關 ASCII 圖解＋選項開始引導，不先印長篇草稿。"
+              : "✅ 語音伴學：Gemini 讀題後直接以 2～3 句短口語啟動第 1 步引導，引導學生在紙上畫圖。";
         promptOutput.value = state.editedTurn1 ? state.customTurn1 : buildPromptTurn1();
         promptModeBadge.textContent = tierTag + modeNames[state.mode];
         copyBtn.textContent = isTheater ? "📋 複製劇場 Prompt" : "📋 一鍵複製 Prompt";
@@ -3405,7 +3431,8 @@
       RESCUE_PACK.forEach(item => {
         const row = document.createElement("div");
         let extraCls = "";
-        if (item.isTheater) extraCls = " rescue-theater";
+        if (item.isExec) extraCls = " rescue-exec";
+        else if (item.isTheater) extraCls = " rescue-theater";
         else if (item.isHigh) extraCls = " rescue-high";
         row.className = "rescue-item" + extraCls;
         const info = document.createElement("div");
@@ -3509,7 +3536,7 @@
               styleRow.querySelectorAll(".seg-btn").forEach(sb => {
                 sb.classList.toggle("active", sb.dataset.style === "theater");
               });
-              showToast("🎭 已切換至「四幕劇場播放模式」！");
+              showToast("🎭 已切換至「四幕劇場（一鍵直出）」！");
             }
           }
           state.editedTurn1 = false;
@@ -3624,10 +3651,10 @@
     function copyCurrentPrompt() {
       const twoTurn = isTwoTurnActive();
       const msg = (twoTurn && state.activeTurn === 1)
-        ? "✅ 已複製第 1 回合！上傳題圖送出後，再回來複製第 2 回合"
+        ? "✅ 已複製師長審題第 1 回合！確認完再回來複製第 2 回合"
         : (twoTurn && state.activeTurn === 2)
-          ? "✅ 已複製第 2 回合！貼回同一個對話生出 Pro 級 HTML"
-          : "✅ 已複製 Prompt！去 Gemini 貼上並上傳題圖吧";
+          ? "✅ 已複製師長審題第 2 回合！貼回同一個對話生出 HTML"
+          : "✅ 已複製直出 Prompt！貼到 Gemini 並上傳題圖就會直接生成";
       copyText(promptOutput.value, msg);
     }
 
