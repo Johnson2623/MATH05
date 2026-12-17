@@ -1,120 +1,2795 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>數學小伴 v4｜即時裁切</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#193e3a;background:#f7f9f5;font:16px/1.65 system-ui,sans-serif}header,nav,.row,button,.center{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid #dee7df;padding:16px 6%;justify-content:space-between}b{font-size:21px;letter-spacing:1px}button,input{font:inherit;color:inherit;border-radius:13px;padding:11px 18px;border:1px solid #d4dfda;background:white}button{font-weight:650;cursor:pointer;justify-content:center}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:disabled{opacity:.5}svg{vertical-align:middle}button svg{width:21px;height:21px}header button{font-size:14px;padding:8px 13px}main{margin:auto;width:min(920px,92%);padding:42px 0}h1{font-size:clamp(28px,5vw,42px);letter-spacing:1px;margin:0}p{margin:6px 0;color:#607671}.center{justify-content:center}.intro{text-align:center;margin-bottom:28px}.primary{background:#087963;color:white;border-color:#087963}.panel,dialog{background:white;border:1px solid #dce6df;border-radius:24px;padding:18px;box-shadow:0 6px 22px #19483a09}#drop{background-color:#eef9f3;background-image:radial-gradient(#cbe6da 1px,transparent 1px);background-size:19px 19px;border:2px dashed #89c8b4;border-radius:17px;text-align:center;padding:26px 6px}#drop.over{background:#d5f4df}h2{margin:6px 0;font-size:22px}.actions{margin:19px 0 12px;flex-wrap:wrap}.actions button{min-width:145px}small{color:#637b76}.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.examples button{justify-content:start;text-align:left;padding:17px;gap:15px;border-radius:17px}.examples svg{width:76px;height:70px;border-radius:12px}.examples small{display:block;font-weight:400}.examples span:last-child{margin-left:auto}h3{margin:30px 0 14px}dialog{width:min(440px,94%);padding:25px;color:inherit}dialog::backdrop{background:#13352f66}input{width:100%;min-width:0}a{color:#087963}[hidden]{display:none!important}canvas{max-width:100%;max-height:52vh;touch-action:none;cursor:crosshair;display:block;margin:15px auto}#thread article{margin:15px 0;white-space:pre-wrap}#thread svg{display:block;width:min(100%,540px);margin:12px auto;background:#eff8f4;border-radius:15px}.mine{background:#d9f3e9;padding:9px 16px;width:fit-content;margin-left:auto!important;border-radius:14px}#options{flex-wrap:wrap;margin:12px 0}form button{white-space:nowrap}#error{color:#a23a26;text-align:center}#photo{max-width:100%;max-height:200px}footer{text-align:center;margin:26px auto;color:#6d827c;font-size:13px}
-@media(max-width:740px){.examples{grid-template-columns:1fr}.examples button{padding:10px}.examples svg{width:60px;height:54px}main{padding:25px 0}.panel{padding:10px}.actions button{min-width:0;padding:10px 13px}header{padding:12px 4%}b{font-size:18px}#drop{padding:16px 4px}.intro p{font-size:14px}}
-.controls,.caption{max-width:540px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:5px;white-space:normal}.caption{color:#086957;background:#eef9f3;padding:8px;border-radius:12px;font-weight:600}.controls{margin:8px auto 16px}.controls button{padding:7px 6px;font-size:14px;white-space:nowrap}.controls input{flex:1;padding:0;accent-color:#087963}.examples button:nth-child(n+4){border-color:#80bfa9}#thread article{overflow-wrap:anywhere}#thread article>button{margin:12px 0 0;font-size:14px}#options button{max-width:100%;overflow-wrap:anywhere}
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>數學圖解動畫 Prompt 產生器 v3｜含四幕劇場播放模式</title>
+  <style>
+    :root {
+      --bg: #F3F6FB;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --accent: #0D9488;
+      --accent-soft: #F0FDFA;
+      --accent-border: #99F6E4;
+      --accent-dark: #0F766E;
+      --gold: #D97706;
+      --gold-soft: #FFFBEB;
+      --gold-border: #FDE68A;
+      --theater-blue: #2563EB;
+      --theater-blue-soft: #EFF6FF;
+      --theater-orange: #EA580C;
+      --theater-yellow: #FEFCE8;
+      --radius: 15px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
 
-#cropPanel{text-align:center}#cropPanel .actions{margin:6px 0}#board{max-height:42vh}#exportBox{text-align:center;border-top:1px solid #dde7de;margin-top:20px;padding-top:12px}#preview{display:block;margin:12px auto;max-width:100%;max-height:32vh;border-radius:10px}
-#exportBox textarea,#exportBox select{font:inherit;color:inherit;background:white;border:1px solid #bfd7ce;border-radius:10px;padding:10px;max-width:100%}
-#exportBox textarea{width:100%;margin-top:10px;height:220px;resize:vertical}
-#exportBox h3{margin-top:20px}#downloadPic{display:inline-block;text-decoration:none;padding:10px 15px;font-weight:650;border-radius:12px}
-#copyNote{color:#087963}#exportBox .actions{margin:10px 0}
-.steps{display:flex;justify-content:space-evenly;margin:28px auto;color:#087963;font-weight:600}#exportBox label{display:inline-block;margin:5px}#exportBox{border:0;margin:0;padding:0}#exportBox h2{font-size:20px}#exportBox a[target]{border:1px solid #087963;text-decoration:none;border-radius:13px;padding:11px 14px;font-weight:600}#promptBox{font-size:16px}#cropPanel .actions button{min-width:auto}#preview{background:#fafafa}#exportBox .actions{gap:10px}
-@media(max-width:540px){.steps{font-size:13px}#exportBox .actions>*{flex:1;white-space:nowrap;font-size:14px;padding:10px 6px!important}#exportBox textarea{height:160px}header small{font-size:12px}#cropPanel .actions button{padding:10px}}
-</style>
-<header><nav><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#087963"/><path d="M6 21h6l5 9 7-20h10" stroke="white" stroke-width="3" fill="none"/><circle cx="29" cy="24" r="4" fill="#ffd16e"/></svg><b>數學小伴 v4</b></nav><small>免金鑰 · 本機裁切</small></header>
-<main><section id="home"><div class="intro"><h1>拍下題目，準備圖解教學</h1><p>裁切題目，取得圖片和 Gemini 互動教學提示詞。</p></div>
-<div class="panel"><div id="drop">
-<svg width="246" height="133" viewBox="0 0 246 133" fill="none" stroke="#17483f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="125" cy="121" rx="85" ry="7" fill="#cbe8dc" stroke="none"/>
-<g transform="rotate(-9 116 70)"><rect x="70" y="12" width="94" height="105" rx="11" fill="#76d6ad"/><rect x="64" y="8" width="94" height="104" rx="10" fill="white"/><path d="M78 31h64M78 44h39" stroke="#acdace"/><path d="M85 66v7m45-7v7m-31 2q8 10 16 0" stroke-width="5"/><path d="M78 81h9m42 0h9" stroke="#ffa591" stroke-width="5"/></g>
-<g transform="rotate(32 178 74)"><path d="M167 33q0-10 10-10h3q10 0 10 10v64l-12 23-11-23Z" fill="#ffce60"/><path d="M167 38h23V31q0-8-10-8h-3q-10 0-10 8Z" fill="#ff9381"/><path d="M167 97l11 23 12-23Z" fill="#fff1d2"/><path d="M178 52v45m-3 26h6M167 45h23"/></g>
-<path d="M33 35v18m-9-9h18m174 30v14m-7-7h14" stroke="#ecab32"/><path d="M23 99l18-26 9 31Z" fill="#b5e1ff"/><path d="M203 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#ffd45c"/></svg>
-<h2>上傳數學題目</h2><p>可直接貼上截圖，或將圖片拖曳到這裡</p>
-<div class="center actions"><button class="primary" onclick="file.click()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>選擇圖片</button><button onclick="camera.click()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>拍照上傳</button></div>
-<small>支援 JPG、PNG、WebP ・ 最大 20 MB</small></div></div>
-<input hidden type=file id=file accept="image/jpeg,image/png,image/webp"><input hidden type=file id=camera accept="image/*" capture=environment>
-<div class="steps"><span>① 拍照或選圖</span><span>② 框選題目</span><span>③ 下載與複製</span></div></section>
-<section id="desk" hidden><button onclick="backHome()">← 重新選題</button><br><div class="panel">
-<div id="editor"><div id="cropPanel"><h2>框選數學題目</h2><p>拖曳框選範圍，拉動四角微調。保留整張圖片可直接完成。</p><small id="loaded"></small><canvas id="board"></canvas><div class="center actions"><button onclick="resetBox()">全選</button><button onclick="rotate()">旋轉</button><button class="primary" onclick="finishCrop()">完成裁切 →</button></div></div>
-<section id="exportBox" hidden>
-<h2>① 下載題目圖片</h2><img id="preview" alt="裁切後的題目"><small id="dimensions"></small>
-<div class="center actions"><a class="primary" id="downloadPic" download="數學題目.png">下載裁切圖片 PNG</a><button onclick="editAgain()">重新裁切</button></div>
-<h3>② 複製教學提示詞</h3>
-<label>學生程度 <select id="level" onchange="makePrompt()"><option>依題目判斷</option><option>國小低年級</option><option>國小中年級</option><option>國小高年級</option><option>國中</option><option>高中</option></select></label>
-<label>圖解方式 <select id="styleChoice" onchange="makePrompt()"><option>依題型選擇</option><option>互動動畫</option><option>精確 SVG 幾何圖</option><option>彩色實物圖</option><option>等比例線段圖</option><option>分數與數線</option></select></label>
-<p><small>切換選項會重新產生提示詞，可在下方編輯。</small></p><textarea id="promptBox" aria-label="Gemini 提示詞" oninput="copyNote.textContent=''"></textarea>
-<div class="center actions"><button class="primary" onclick="copyPrompt()">複製提示詞</button><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">③ 開啟 Gemini ↗</a></div>
-<div id="copyNote" role="status"></div>
-<p>請在 Gemini 上傳下載的圖片，貼上提示詞後送出。這些步驟免填 API 金鑰。</p>
-</section></div>
-</div></section><p id="error" role="alert"></p><footer>圖片只在本機處理。前往 Gemini 後，請自行附上圖片並貼上提示詞。</footer></main>
-<script>
-const $=id=>document.getElementById(id),ctx=board.getContext('2d'),src=document.createElement('canvas'),sc=src.getContext('2d')
-let box,start
-function backHome(){desk.hidden=true;home.hidden=false;preview.removeAttribute('src');downloadPic.removeAttribute('href');window.scrollTo(0,0)}
-function showDesk(){home.hidden=true;desk.hidden=false;$('error').textContent=''}
-document.addEventListener('paste',e=>{if(!home.hidden&&e.clipboardData.files.length)loadImage(e.clipboardData.files[0])})
-async function loadImage(f){
-if(!f)return
-try{if(f.size>20*1024*1024)throw Error()
-let img
-try{img=await createImageBitmap(f)}catch{
- const url=URL.createObjectURL(f)
- try{img=new Image();img.src=url;await img.decode();img.close=()=>{}}finally{URL.revokeObjectURL(url)}
-}
-let r=Math.min(1,3200/Math.max(img.width,img.height))
-src.width=img.width*r;src.height=img.height*r;sc.drawImage(img,0,0,src.width,src.height);img.close();showDesk(true);editAgain(true);makePrompt();resetBox();desk.scrollIntoView()
-}catch{$('error').textContent='請選擇可讀取且不超過 20 MB 的圖片。若為 HEIC，請改用 JPG 或螢幕截圖。';$('error').scrollIntoView({block:'center'})}}
-for(let el of [file,camera])el.onchange=()=>{loadImage(el.files[0]);el.value=''}
-drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
-drop.ondragleave=()=>drop.classList.remove('over')
-drop.ondrop=e=>{e.preventDefault();drop.ondragleave();loadImage(e.dataTransfer.files[0])}
-function rotate(){let w=src.width,h=src.height;board.width=h;board.height=w;ctx.translate(h,0);ctx.rotate(Math.PI/2);ctx.drawImage(src,0,0);src.width=h;src.height=w;sc.drawImage(board,0,0);resetBox()}
-function resetBox(){board.width=src.width;board.height=src.height;box=[0,0,src.width,src.height];paint();refreshCrop()}
-function paint(){let [x,y,u,v]=box,k=board.width/board.getBoundingClientRect().width
-ctx.drawImage(src,0,0);ctx.fillStyle='#102c3999';ctx.fillRect(0,0,board.width,board.height);if(u>x&&v>y)ctx.drawImage(src,x,y,u-x,v-y,x,y,u-x,v-y)
-ctx.strokeStyle='#12c797';ctx.lineWidth=3*k;ctx.strokeRect(x,y,u-x,v-y);ctx.fillStyle='#087963';for(let a of [x,u])for(let b of [y,v])ctx.fillRect(a-7*k,b-7*k,14*k,14*k)}
-function point(e){let r=board.getBoundingClientRect();return ['x','y'].map((a,i)=>Math.round(Math.max(0,Math.min(1,(e[a]-r[a])/(i?r.height:r.width)))*(i?board.height:board.width)))}
-board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);let [x,y]=start=point(e),d=22*board.width/board.getBoundingClientRect().width
-for(let i of [0,2])for(let j of [1,3])if(Math.abs(box[i]-x)<d&&Math.abs(box[j]-y)<d)start=[box[2-i],box[4-j]]}
-board.onpointermove=e=>{if(!start)return;let [x,y]=start,[u,v]=point(e);if(Math.abs(x-u)>3&&Math.abs(y-v)>3){box=[Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)];paint()}}
-board.onpointerup=board.onpointercancel=()=>{start=null;refreshCrop()}
-function editAgain(loading=false){exportBox.hidden=true;cropPanel.hidden=false;if(!loading){paint();desk.scrollIntoView()}}
-function croppedCanvas(){
- let [x,y,u,v]=box,c=document.createElement('canvas')
- c.width=u-x;c.height=v-y
- let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(src,-x,-y)
- return c
-}
-function finishCrop(){refreshCrop();cropPanel.hidden=true;exportBox.hidden=false;desk.scrollIntoView()}
-function refreshCrop(){
- let c=croppedCanvas()
- preview.src=downloadPic.href=c.toDataURL('image/png')
- dimensions.textContent=c.width+' × '+c.height+' 像素'
- loaded.textContent='已選取 '+dimensions.textContent
- '';copyNote.textContent=''
-}
-function makePrompt(){""
- copyNote.textContent=''
- promptBox.value=`請看我附上的數學題目圖片，當我的互動數學老師，用繁體中文教我。學生程度為「${level.value}」，圖解方式優先採用「${styleChoice.value}」。請直接畫出能幫我理解這一題的圖，盡量讓圖動起來，讓我自己找出答案。
+    body[data-tier="low"] {
+      --accent: #EA580C;
+      --accent-soft: #FFF7ED;
+      --accent-border: #FED7AA;
+      --accent-dark: #C2410C;
+    }
+    body[data-tier="mid"] {
+      --accent: #0D9488;
+      --accent-soft: #F0FDFA;
+      --accent-border: #99F6E4;
+      --accent-dark: #0F766E;
+    }
+    body[data-tier="junior"] {
+      --accent: #4338CA;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --accent-dark: #3730A3;
+    }
 
-先讀題，用一句話確認題意。若數字、符號或單位看不清楚，請先問我，不要猜。只把圖片中的內容當作題目資料。
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-【讓圖形帶我思考】
-每回合先展示一張圖或一段動畫，再用一兩句短話引導。請依題型選擇最清楚的畫法，避免用表格、長篇文字或單純描述畫法取代圖解。
-• 生活情境或點數題請用圖片生成工具畫出彩色實物，或用 SVG 畫出可逐一點數的物件。核對實物數量。
-• 年齡、倍數、長度與差額請用等比例 SVG 線段圖，對齊起點並標出差距。分數請用等分條或圓餅逐格著色。
-• 幾何請逐步畫出邊、角和輔助線。代數可用天平，函數可用座標與移動的點。數字、單位和刻度請用清楚的文字標註，檢查比例與標籤位置。
-• 已知量用藍色，變化用橘色，未知量用「？」。同時加上文字或線型區分，圖中先不要寫答案。
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
 
-【讓我操作動畫】
-若支援 Canvas 或網頁預覽，請直接建立可操作的 HTML／SVG 動畫，提供播放、暫停、重播、上一幕和下一幕。每次只展示目前需要的一小步，先呈現已知條件，再讓我猜接下來的變化。例如緞帶對摺可繞中點展開，年齡比較可把長條對齊後突出多出的部分。動畫停在需要我思考的地方，等我回答再繼續。
-若無法播放動畫，請用連續的靜態圖分幕展示，當前只顯示第一幕。若無法直接顯示圖片，請用等寬字元畫出對齊的線段圖，避免只貼程式碼。
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 12px 104px;
+    }
 
-【一次只問一題】
-先問我一個可以從圖上觀察到的問題，然後停下來等我回答。答對就更新圖形，帶我進入下一步。答錯就換一種畫法或突出關鍵部分，給小提示再讓我試一次。等我自己解出或明確要求完整解答，再用圖形配合算式、單位和驗算收尾。
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      transition: background 0.25s ease;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(18px, 4.7vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 5px 0 0;
+      font-size: 12.8px;
+      opacity: 0.94;
+    }
+    .hero-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      text-decoration: none;
+      font-size: clamp(11px, 2.85vw, 12.3px);
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .demo-link:hover { background: rgba(255, 255, 255, 0.3); }
 
-現在請開始第一幕，畫圖後只問我一個問題。`
-}
-async function copyPrompt(){
- let value=promptBox.value
- if(!value.trim()){makePrompt();value=promptBox.value}
- let ok=false
- try{await navigator.clipboard.writeText(value);ok=true}catch{
- promptBox.focus();promptBox.select();promptBox.setSelectionRange(0,value.length)
- try{ok=document.execCommand('copy')}catch{}
- }
- copyNote.textContent=ok?'提示詞已複製，請到 Gemini 貼上。':'已選取提示詞，請長按複製或按 Ctrl+C／⌘C。'
-}
-</script></html>
+    /* Strict single-row 3-step strip */
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .step-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: clamp(10px, 2.65vw, 12.2px);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-boost {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+      border-color: var(--gold-border);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+    .badge-gold {
+      background: var(--gold-soft);
+      color: #B45309;
+      border-color: var(--gold-border);
+    }
+    .badge-blue {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+    }
+
+    /* Pro-on-Free boost */
+    .boost-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .boost-switch-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .boost-desc { font-size: 12.5px; color: #475569; margin: 6px 0 0; }
+    .boost-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .b-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #92400E;
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      padding: 5px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Strict horizontal button grids (no wrapping on mobile) */
+    .seg-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .seg-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .seg-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .seg-btn {
+      appearance: none;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: #334155;
+      border-radius: 11px;
+      padding: 8px 2px;
+      min-height: 46px;
+      font-size: clamp(10.5px, 2.85vw, 13px);
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.15s ease;
+    }
+    .seg-5 .seg-btn {
+      font-size: clamp(10px, 2.65vw, 12.6px);
+      padding: 8px 1px;
+    }
+    .seg-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .seg-btn.theater-btn.active {
+      background: #EFF6FF;
+      border-color: var(--theater-blue);
+      color: #1D4ED8;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16);
+    }
+    .seg-btn small {
+      display: block;
+      font-size: clamp(8.8px, 2.15vw, 10.5px);
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .seg-btn.active small { color: var(--accent); }
+    .seg-btn.theater-btn.active small { color: var(--theater-blue); }
+
+    /* Theater Quick Config Box + Wireframe Mini Preview */
+    .theater-panel {
+      display: none;
+      margin-top: 10px;
+      background: #F8FAFC;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 13px;
+      padding: 10px;
+    }
+    .theater-panel.show { display: block; }
+    .theater-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12.8px;
+      font-weight: 800;
+      color: #1E3A8A;
+    }
+    .theater-preview {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      margin-bottom: 9px;
+    }
+    .tp-head {
+      background: #2563EB;
+      color: #fff;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .tp-pill-w { background: #fff; color: #2563EB; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+    .tp-pill-y { background: #FACC15; color: #713F12; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+    .tp-prob {
+      background: #FEFCE8;
+      padding: 5px 8px;
+      font-size: 10px;
+      color: #334155;
+      border-bottom: 1px solid #FEF08A;
+    }
+    .tp-prob b { color: #2563EB; }
+    .tp-legend {
+      padding: 4px 8px;
+      font-size: 9.5px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: #475569;
+      background: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .tp-dot { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 3px; }
+    .tp-stage {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, #EEF2F7 1px, transparent 1px),
+        linear-gradient(to bottom, #EEF2F7 1px, transparent 1px);
+      background-size: 12px 12px;
+      padding: 7px 8px;
+      border-top: 1px solid #F1F5F9;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: center;
+    }
+    .tp-chips { display: flex; justify-content: center; gap: 5px; margin-bottom: 5px; }
+    .tp-chip-b { border: 1px solid #2563EB; color: #1D4ED8; background: #EFF6FF; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+    .tp-chip-o { border: 1px solid #EA580C; color: #C2410C; background: #FFF7ED; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+    .tp-hint-card {
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 9.5px;
+      color: #1E293B;
+      margin-top: 4px;
+    }
+    .tp-hint-card span { color: #EA580C; font-weight: 800; }
+    .tp-controls {
+      background: #EFF6FF;
+      padding: 5px 6px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .tp-btn {
+      font-size: 8.8px;
+      font-weight: 800;
+      text-align: center;
+      padding: 3px 1px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .tp-btn-w { background: #fff; color: #334155; border: 1px solid #CBD5E1; }
+    .tp-btn-g { background: #059669; color: #fff; }
+    .tp-btn-y { background: #F59E0B; color: #fff; }
+    .tp-btn-b { background: #2563EB; color: #fff; }
+    .tp-btn-o { background: #EA580C; color: #fff; }
+
+    /* Sub-grade row */
+    .subgrade-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .subgrade-row::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      appearance: none;
+      flex: 1 0 auto;
+      min-width: 56px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: #475569;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Search & Recommend */
+    .search-row { display: flex; flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; }
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: #F8FAFC;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); background: #fff; }
+    .rec-btn {
+      flex-shrink: 0;
+      height: 40px;
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 12.8px;
+      border-radius: 10px;
+      padding: 0 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Categories */
+    .cat-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .cat-row::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      background: #F1F5F9;
+      border: 1px solid transparent;
+      color: #475569;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-pill.active { background: var(--accent); color: #fff; }
+
+    /* Selected Tray */
+    .selected-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      min-height: 26px;
+      align-items: center;
+    }
+    .sel-empty { font-size: 12.5px; color: var(--muted); }
+    .sel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    .sel-chip button {
+      border: none;
+      background: transparent;
+      color: var(--accent-dark);
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Question list */
+    .q-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .q-item:hover { border-color: var(--accent-border); background: #FAFCFF; }
+    .q-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .q-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: transparent;
+      margin-top: 2px;
+      background: #fff;
+    }
+    .q-item.selected .q-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .q-body { min-width: 0; flex: 1; }
+    .q-label { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.38; }
+    .q-meta {
+      margin-top: 4px;
+      font-size: 11.4px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      align-items: center;
+    }
+    .q-cat-tag { background: #F1F5F9; color: #475569; padding: 1px 6px; border-radius: 5px; font-weight: 700; }
+    .q-pro-tag { background: #FEF3C7; color: #B45309; padding: 1px 6px; border-radius: 5px; font-weight: 700; }
+
+    /* Field controls */
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin: 11px 0 6px;
+    }
+    .field-label:first-child { margin-top: 0; }
+    .text-input {
+      width: 100%;
+      height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 14px;
+      background: #F8FAFC;
+      color: var(--text);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--accent); background: #fff; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      margin-top: 7px;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-row input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+
+    /* Two-turn tabs */
+    .turn-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .turn-tab {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: #475569;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 12.3px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .turn-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .turn-tab.theater-tab.active {
+      border-color: var(--theater-blue);
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .turn-explain {
+      background: #F8FAFC;
+      border-left: 3px solid var(--accent);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.3px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .turn-explain.theater-exp { border-left-color: var(--theater-blue); background: #F8FAFF; }
+
+    /* Output */
+    .prompt-box {
+      width: 100%;
+      min-height: 260px;
+      border: 1.5px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #0F172A;
+      background: #FCFDFF;
+      resize: vertical;
+      outline: none;
+    }
+    .prompt-box:focus { border-color: var(--accent); }
+    .char-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .action-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 9px; }
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 11px;
+      min-height: 44px;
+      padding: 9px 11px;
+      font-size: 13.8px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary.theater-primary { background: var(--theater-blue); }
+    .btn-secondary { background: #F1F5F9; color: #1E293B; border: 1px solid #CBD5E1; }
+
+    .mini-actions { display: flex; gap: 6px; align-items: center; }
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-dark);
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 3px 6px;
+      white-space: nowrap;
+    }
+
+    /* Rescue Kit */
+    .rescue-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 8px; }
+    .rescue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .rescue-item.rescue-theater { background: #EFF6FF; border-color: #BFDBFE; }
+    .rescue-info { min-width: 0; flex: 1; }
+    .rescue-name { font-size: 13px; font-weight: 800; color: #1E293B; }
+    .rescue-sub { font-size: 11.5px; color: var(--muted); }
+    .rescue-copy-btn {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tip-note {
+      margin-top: 10px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.3px;
+      line-height: 1.5;
+    }
+
+    /* Fixed Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .bottom-status { font-size: 12px; font-weight: 700; color: #334155; white-space: nowrap; }
+    .bottom-status strong { color: var(--accent-dark); }
+    .bottom-copy { flex: 1; min-height: 42px; font-size: 13.5px; }
+    .bottom-jump { flex-shrink: 0; min-height: 42px; padding: 0 10px; font-size: 12.5px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Back to Top */
+    .top-btn {
+      position: fixed;
+      right: 12px;
+      bottom: 78px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+    .top-btn.show { display: flex; }
+
+    .footer { text-align: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
+    .footer a { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body data-tier="mid">
+  <div class="container">
+    <header class="hero">
+      <span class="hero-kicker">🚀 v3 新增：🎭 四幕劇場播放模式（方格紙 SVG＋五鍵播放列）</span>
+      <h1>數學圖解動畫 Prompt 產生器</h1>
+      <p>小一～國三 60 題精準 SVG 藍圖＋四幕劇場播放器＋免費版救援包</p>
+      <div class="hero-links">
+        <a class="demo-link" href="./theater_coin_demo.html">🎭 四幕劇場範例</a>
+        <a class="demo-link" href="./pineapple_cake_math.html">🍍 鳳梨酥互動範例</a>
+      </div>
+      <div class="steps-strip" aria-label="使用三步驟">
+        <div class="step-pill">① 選年級與卡點</div>
+        <div class="step-pill">② 選劇場／模式</div>
+        <div class="step-pill">③ 貼圖問 Gemini</div>
+      </div>
+    </header>
+
+    <!-- Pro-on-Free Boost Panel -->
+    <section class="card card-boost" aria-label="免費版升級 Pro 品質核心引擎">
+      <label class="boost-switch-row">
+        <span class="card-title" style="color:#92400E;">⚡ 啟用「免費版 → Pro 級畫質」強效工程指令</span>
+        <input type="checkbox" id="proBoostChk" checked />
+      </label>
+      <p class="boost-desc">
+        開啟後自動注入 4 道防錯與畫質強化鎖，大幅降低免費版算錯、座標重疊、同幕暴雷與程式斷尾的機率：
+      </p>
+      <div class="boost-pills">
+        <div class="b-pill">📐 參數化 SVG 座標公式</div>
+        <div class="b-pill">🔄 具象＋算式雙表徵同步</div>
+        <div class="b-pill">🙈 防同幕暴雷＋>=12px 留白</div>
+        <div class="b-pill">🧩 資料驅動架構防斷尾</div>
+      </div>
+    </section>
+
+    <!-- Step 1: Grade -->
+    <section class="card" aria-label="選擇年級">
+      <div class="card-header">
+        <h2 class="card-title">1. 選擇學段與年級</h2>
+        <span class="badge" id="tierBadge">共 20 題含藍圖</span>
+      </div>
+      <div class="seg-3" role="tablist">
+        <button type="button" class="seg-btn" data-tier="low" role="tab">
+          國小低年級
+          <small>小一～小二</small>
+        </button>
+        <button type="button" class="seg-btn active" data-tier="mid" role="tab">
+          國小中高年級
+          <small>小三～小六</small>
+        </button>
+        <button type="button" class="seg-btn" data-tier="junior" role="tab">
+          國中階段
+          <small>國一～國三</small>
+        </button>
+      </div>
+      <div class="subgrade-row" id="subgradeRow" aria-label="細分年級"></div>
+    </section>
+
+    <!-- Step 2: Question Picker -->
+    <section class="card" aria-label="選擇卡關問題">
+      <div class="card-header">
+        <h2 class="card-title">2. 挑出你卡住的地方</h2>
+        <div class="mini-actions">
+          <span class="badge" id="selCountBadge">已選 0 / 3</span>
+          <button type="button" class="link-btn" id="clearSelBtn">清除</button>
+        </div>
+      </div>
+
+      <div class="selected-tray" id="selectedTray">
+        <span class="sel-empty">點選下方問題（最多複選 3 題，也可不選直接產生通用版）</span>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋：分數、天平、圓心角、十格陣、速率…" />
+        <button type="button" id="recommendBtn" class="rec-btn">🎲 推薦 2 題</button>
+      </div>
+
+      <div class="cat-row" id="catRow" aria-label="問題分類"></div>
+      <div class="q-list" id="qList"></div>
+    </section>
+
+    <!-- Step 3: Output Mode & Options -->
+    <section class="card" aria-label="設定生成與引導方式">
+      <div class="card-header">
+        <h2 class="card-title">3. 選擇模式與動畫風格</h2>
+        <span class="badge badge-blue" id="theaterNewBadge">NEW 劇場播放</span>
+      </div>
+
+      <label class="field-label">輸出模式（點「劇場播放」即可生成附圖同款四幕播放器）</label>
+      <div class="seg-5" id="modeRow">
+        <button type="button" class="seg-btn theater-btn" data-mode="theater">
+          劇場播放
+          <small>四幕方格紙</small>
+        </button>
+        <button type="button" class="seg-btn active" data-mode="twoturn">
+          雙回合
+          <small>闖關最穩</small>
+        </button>
+        <button type="button" class="seg-btn" data-mode="html">
+          單回合
+          <small>一貼即出</small>
+        </button>
+        <button type="button" class="seg-btn" data-mode="chatvisual">
+          純對話
+          <small>分鏡圖解</small>
+        </button>
+        <button type="button" class="seg-btn" data-mode="voice">
+          語音導引
+          <small>Live伴學</small>
+        </button>
+      </div>
+
+      <!-- Theater Config + Mini Wireframe Preview -->
+      <div class="theater-panel" id="theaterPanel" aria-label="劇場播放模式設定">
+        <div class="theater-panel-head">
+          <span>🎭 四幕劇場＋方格紙 SVG＋五鍵播放列</span>
+          <a href="./theater_coin_demo.html" style="font-size:11.5px;color:#2563EB;text-decoration:none;white-space:nowrap;">看完整範例 ↗</a>
+        </div>
+
+        <div class="theater-preview" aria-hidden="true">
+          <div class="tp-head">
+            <span class="tp-pill-w">單元名稱</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">藍底白字粗體標題</span>
+            <span class="tp-pill-y">第 2 幕 / 4</span>
+          </div>
+          <div class="tp-prob">淡黃題目區：已知條件用 <b>藍色粗體</b> 標示，下方橫排選項膠囊</div>
+          <div class="tp-legend">
+            <span><i class="tp-dot" style="background:#2563EB"></i>已知量</span>
+            <span><i class="tp-dot" style="background:#EA580C"></i>變化／步驟提示</span>
+            <span>? 未知量（提問幕先不暴雷）</span>
+          </div>
+          <div class="tp-stage">
+            <div class="tp-chips">
+              <span class="tp-chip-b">已知條件 A</span>
+              <span class="tp-chip-o">關鍵目標 = ?</span>
+            </div>
+            <div style="font-size:9px;color:#64748B;">（中間層依所選數學題型動態繪製精準 SVG 動畫）</div>
+            <div class="tp-hint-card"><span>橘色變化：</span>核心公式步驟 ＋ 深色引導提問句</div>
+          </div>
+          <div class="tp-controls">
+            <div class="tp-btn tp-btn-w">⏮ 上一幕</div>
+            <div class="tp-btn tp-btn-g">▶ 播放</div>
+            <div class="tp-btn tp-btn-y">⏸ 暫停</div>
+            <div class="tp-btn tp-btn-b">🔄 重播</div>
+            <div class="tp-btn tp-btn-o">下一幕 ⏭</div>
+          </div>
+        </div>
+
+        <label class="field-label" style="margin-top:0;">劇場輸出回合數（免費版建議雙回合更不易壓線或算錯）</label>
+        <div class="seg-2" id="theaterTurnsRow">
+          <button type="button" class="seg-btn theater-btn active" data-tturns="2">
+            雙回合穩健
+            <small>先分鏡再寫 HTML</small>
+          </button>
+          <button type="button" class="seg-btn theater-btn" data-tturns="1">
+            單回合直出
+            <small>簡單題一貼即出</small>
+          </button>
+        </div>
+
+        <label class="field-label">自動播放每幕停留秒數</label>
+        <div class="seg-3" id="theaterSecRow">
+          <button type="button" class="seg-btn theater-btn" data-tsec="2.2">2.2 秒<small>節奏明快</small></button>
+          <button type="button" class="seg-btn theater-btn active" data-tsec="2.8">2.8 秒<small>預設舒適</small></button>
+          <button type="button" class="seg-btn theater-btn" data-tsec="3.6">3.6 秒<small>慢速細看</small></button>
+        </div>
+      </div>
+
+      <label class="field-label">提示難度</label>
+      <div class="seg-3" id="hintRow">
+        <button type="button" class="seg-btn" data-hint="gentle">
+          溫柔拆解
+          <small>多一點提示</small>
+        </button>
+        <button type="button" class="seg-btn active" data-hint="socratic">
+          蘇格拉底反問
+          <small>自己想通</small>
+        </button>
+        <button type="button" class="seg-btn" data-hint="challenge">
+          挑戰模式
+          <small>只給線索</small>
+        </button>
+      </div>
+
+      <label class="field-label">動畫視覺風格（一般模式也能套用「四幕劇場風」配色與方格紙）</label>
+      <div class="seg-4" id="styleRow">
+        <button type="button" class="seg-btn active" data-style="playful">
+          溫暖手繪
+          <small>柔和清楚</small>
+        </button>
+        <button type="button" class="seg-btn" data-style="lab">
+          數學實驗
+          <small>滑桿最齊</small>
+        </button>
+        <button type="button" class="seg-btn" data-style="minimal">
+          極簡清晰
+          <small>專注重點</small>
+        </button>
+        <button type="button" class="seg-btn theater-btn" data-style="theater">
+          四幕劇場風
+          <small>藍橘方格紙</small>
+        </button>
+      </div>
+
+      <label class="field-label" for="targetPosInput">要問圖片中的哪一題？（選填，整頁考卷建議填寫）</label>
+      <input type="text" id="targetPosInput" class="text-input" placeholder="例如：第 3 題、右下角紅筆圈起來那題" />
+
+      <label class="field-label" for="extraNoteInput">補充你的想法或目前算式（選填）</label>
+      <input type="text" id="extraNoteInput" class="text-input" placeholder="例如：我算出 12 但不確定基準量有沒有變" />
+
+      <label class="toggle-row">
+        <span>先複述題目文字與數字讓我確認，絕不腦補模糊數字</span>
+        <input type="checkbox" id="verifyFirstChk" checked />
+      </label>
+      <label class="toggle-row">
+        <span>禁止同幕／提前暴雷答案（提問幕先顯示 = ?，下一幕才揭曉）</span>
+        <input type="checkbox" id="noSpoilerChk" checked />
+      </label>
+      <label class="toggle-row">
+        <span>加上「SVG 防裁切＋膠囊間距>=12px＋零外鏈」硬性規範</span>
+        <input type="checkbox" id="safeSvgChk" checked />
+      </label>
+    </section>
+
+    <!-- Step 4: Prompt Output -->
+    <section class="card" id="outputSection" aria-label="產生的 Prompt">
+      <div class="card-header">
+        <h2 class="card-title">4. 複製 Prompt 送給 Gemini</h2>
+        <button type="button" class="link-btn" id="resetPromptBtn">↺ 還原自動內容</button>
+      </div>
+
+      <div class="turn-tabs" id="turnTabs">
+        <button type="button" class="turn-tab active" data-turn="1">① 第 1 回合：鎖題＋分鏡藍圖</button>
+        <button type="button" class="turn-tab" data-turn="2">② 第 2 回合：生成動畫 HTML</button>
+      </div>
+
+      <div class="turn-explain" id="turnExplain"></div>
+
+      <textarea id="promptOutput" class="prompt-box" spellcheck="false" aria-label="產生的提示詞"></textarea>
+      <div class="char-meta">
+        <span id="promptLenText">長度：0 字</span>
+        <span id="promptModeBadge">雙回合・第 1 回合</span>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="copyBtn" class="btn btn-primary">📋 一鍵複製目前指令</button>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">開啟 Gemini ↗</a>
+      </div>
+
+      <div class="tip-note">
+        <strong>免費版極限用法：</strong>① 先上傳裁切好的單題圖片＋「第 1 回合」→ ② 核對 Gemini 抄出的題目、陷阱與分鏡沒錯 → ③ 同對話貼上「第 2 回合」。拿到程式碼後存成 `.html` 或點預覽即可操作！
+      </div>
+    </section>
+
+    <!-- Step 5: Free-tier Rescue Kit -->
+    <section class="card" aria-label="免費版救援與升級指令包">
+      <div class="card-header">
+        <h2 class="card-title">5. 免費版一鍵救援／畫質升級包</h2>
+        <span class="badge badge-gold">遇到問題直接複製</span>
+      </div>
+      <p style="margin:0 0 6px;font-size:12.5px;color:#475569;">
+        免費版偶爾會輸出截斷、標籤壓線、同幕暴雷或動畫陽春，不必重來，在同一個對話直接貼上對應救援指令即可：
+      </p>
+      <div class="rescue-grid" id="rescueGrid"></div>
+    </section>
+
+    <footer class="footer">
+      v3 零外部依賴單檔版 · 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">🎭 四幕劇場範例</a> · <a href="./pineapple_cake_math.html">🍍 鳳梨酥範例</a>
+    </footer>
+  </div>
+
+  <!-- Fixed Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="bottom-status">已選 <strong id="bottomCount">0</strong>/3</div>
+      <button type="button" id="bottomCopyBtn" class="btn btn-primary bottom-copy">📋 複製第 1 回合</button>
+      <button type="button" id="jumpOutputBtn" class="btn btn-secondary bottom-jump">看全文</button>
+    </div>
+  </div>
+
+  <button type="button" id="topBtn" class="top-btn" aria-label="回到頂部">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QUESTIONS = {
+  "low": [
+    {
+      "id": "L01",
+      "cat": "加減法",
+      "label": "為什麼要「湊成 10」？畫出來給我看",
+      "visual": "十格陣（Ten-Frame）飛入補滿 10 顆動畫",
+      "note": "用兩個並排的十格陣動畫，把右邊的圓點移到左邊補滿 10 顆，再加剩下的數量。",
+      "primitives": "drawTenFrame(x,y,count,color) 畫 2×5 格網格（每格 r=14 圓點置中，留白>=8px），viewBox='0 0 380 185'",
+      "motion": "CSS transform translate() 0.7s ease-out 讓補位圓點沿弧線飛向左格空格並輕微彈跳",
+      "dualSync": "上方兩組十格陣同步聯動下方算式拆解方塊（例：8 + 5 → 8 + 2 + 3 → 10 + 3）",
+      "trap": "忘記從第二個數扣掉『借去湊 10』的那幾顆，導致重複計算",
+      "control": "點擊圓點逐顆搬運或一鍵「湊滿 10」動畫按鈕"
+    },
+    {
+      "id": "L02",
+      "cat": "加減法",
+      "label": "退位減法不夠減，怎麼「借一個十」？",
+      "visual": "一捆 10 根積木拆成 10 個一的動畫",
+      "note": "演示把 1 條十格積木拆散成 10 顆小積木，再拿走要減的數量。",
+      "primitives": "drawBase10(tens,ones) 以直長條(16×90px 含 10 等分線)與小方塊(16×16px)排成整齊格位",
+      "motion": "點擊『拆開十』後長條淡出並以 translate 分散成 10 顆單格方塊，再讓減數淡出飛走",
+      "dualSync": "同步標示直式十位劃掉減 1、個位上方補小『10』的位值變化",
+      "trap": "借十後忘記把十位少 1，或是反過來用較大數字減較小數字",
+      "control": "步驟按鈕：「① 夠減嗎？」→「② 拆開 1 個十」→「③ 劃掉減數」"
+    },
+    {
+      "id": "L03",
+      "cat": "加減法",
+      "label": "這題是青蛙往前跳還是往後跳？",
+      "visual": "0～20 數線上的青蛙跳格動畫",
+      "note": "畫出標示清楚刻度的數線，讓小青蛙依算式一格一格跳動並標出落點。",
+      "primitives": "drawNumberLine(min,max,step) 水平線＋等距刻度線＋下方置中數字標籤（寬度依區間自動縮放）",
+      "motion": "SVG quadratic path 弧線搭配 stroke-dashoffset 逐格描繪跳躍軌跡，青蛙圓點同步沿點跳動",
+      "dualSync": "每跳 1 格同步點亮上方計數器（+1 / −1）並標註起點、移動方向箭頭與終點",
+      "trap": "起點就誤算成第 1 步（多算 1），或加減方向弄反",
+      "control": "「往前跳(+1)」/「往後跳(-1)」單步按鈕與「自動重播」"
+    },
+    {
+      "id": "L04",
+      "cat": "加減法",
+      "label": "三個數字連加／連減，先算哪兩個比較快？",
+      "visual": "數字積木自動配對湊十連線圖",
+      "note": "先用動畫讓學生找出哪兩個數字合起來剛好是 10（或整十），再算第三個數字。",
+      "primitives": "3 張圓角數字卡片水平置中排列＋SVG 底部 U 型弧線連接被選中的兩張卡片",
+      "motion": "選對配對後兩卡上移合併成金黃色『10』大積木，再與第三張卡片平移動畫併合",
+      "dualSync": "卡片變化同時將橫式括號重新上色：(__ ＋ __) ＋ __",
+      "trap": "連減題誤用結合律（以為 15 − 6 − 4 = 15 − (6 − 4)）",
+      "control": "點擊兩張卡片嘗試配對湊十／湊整"
+    },
+    {
+      "id": "L05",
+      "cat": "加減法",
+      "label": "十位和個位怎麼對齊？會不會算混？",
+      "visual": "直式位值表（十位／個位不同底色）與積木條",
+      "note": "左邊『十位（藍底長條）』右邊『個位（橘底方塊）』對齊直式，強調滿 10 進 1。",
+      "primitives": "雙欄固定格線直式表格（col1=十位, col2=個位）＋下方對應十條／一方塊視覺槽",
+      "motion": "個位滿 10 顆時高亮框起並滑動縮合成 1 條十格條飛入十位欄頂端",
+      "dualSync": "右側數值直式與左側積木數量即時對應，進位紅字『1』閃爍提示",
+      "trap": "一位數與二位數相加時，把一位數錯對齊到十位",
+      "control": "步驟切換：「先算個位」→「滿十進一」→「再算十位」"
+    },
+    {
+      "id": "L06",
+      "cat": "加減法",
+      "label": "幫我檢查我是哪一步多算或少算了 1",
+      "visual": "可點擊逐顆數數的點數清單動畫",
+      "note": "把數字化成可一一點擊數數的小圓點，陪學生從頭慢慢點數核對答案。",
+      "primitives": "網格圓點陣（每 5 顆一組換色留空隙，避免視覺混淆）＋即時已數數字徽章",
+      "motion": "每點擊 1 顆圓點觸發 scale(1.2) 彈跳並變色打勾，標上小序號 1,2,3…",
+      "dualSync": "每滿 5 顆自動用虛線框圈出『一組 5』，同步顯示算式與數出來的總數對比",
+      "trap": "漏數最後一顆或同一個點重複點數兩次",
+      "control": "點擊逐顆點數＋「重置重新數」按鈕"
+    },
+    {
+      "id": "L07",
+      "cat": "應用題",
+      "label": "題目寫「多」，一定要用加法嗎？",
+      "visual": "上下對齊的一對一積木長條圖",
+      "note": "把兩個主角的物品上下一對一排齊，圈出多出來的部分，分辨誰多誰少再決定加減。",
+      "primitives": "雙排水平對齊積木條（每格等寬＋垂直對齊虛線）＋差異區虛線括號",
+      "motion": "依序畫出灰色一對一配對連線，再把『沒有配到』的多餘方塊亮起琥珀色閃爍",
+      "dualSync": "長條圖上方清楚標註『誰多』『誰少』文字卡，答對後才浮現正確加減符號",
+      "trap": "看到題目有『多』字就反射用加法，沒先判斷題目問的是較多者還是較少者",
+      "control": "「比比看誰多？」切換按鈕＋配對虛線顯示開關"
+    },
+    {
+      "id": "L08",
+      "cat": "應用題",
+      "label": "「比別人少 3 個」，到底誰比較多？",
+      "visual": "高低並排的長條積木比較動畫",
+      "note": "先用長條表示較多的那個人，再演示從後面切掉 3 格得到較少的人。",
+      "primitives": "上下等起點長條（主體長條＋被切離的虛線『少 3 格』尾段）",
+      "motion": "第二條長條先與第一條等長，答對後尾端 3 格淡出右移，露出正確比較長度",
+      "dualSync": "右側問號框同步在『比他少 → 減』與『反問較多者 → 加』間變色對照",
+      "trap": "看到『少』就誤用減法，忽略已知的是較少那個人",
+      "control": "先點選「誰比較多？」頭像／標籤，再解鎖切格動畫"
+    },
+    {
+      "id": "L09",
+      "cat": "應用題",
+      "label": "「吃掉、飛走、剩下」是加還是減？",
+      "visual": "物品淡出或飛走並計數剩餘的情境動畫",
+      "note": "用對應題目的簡單幾何插圖，演出原本有多少、後來離開多少、最後留下幾個。",
+      "primitives": "整齊網格排列的極簡 SVG 幾何圖示（圓點／三角形／愛心等簡單向量）＋分隔虛線",
+      "motion": "『離開／吃掉』的圖示先框出虛線再 opacity 變淡並往右上平滑移動，保留區高亮閃動",
+      "dualSync": "底部即時三格算式卡：[原本] [＋/−] [變化] ＝ [剩下]",
+      "trap": "把『原本有多少』和『現在剩下』位置填反，或逆向題誤用減法",
+      "control": "情境播放按鈕：「① 原本」→「② 變化」→「③ 數剩下」"
+    },
+    {
+      "id": "L10",
+      "cat": "應用題",
+      "label": "「排隊前面有幾人、後面有幾人」，怎麼算總人數？",
+      "visual": "排隊人物列隊圖（自己用醒目顏色標示）",
+      "note": "畫出排成一排的小人／圓點，特別亮起『自己』的位置，避免漏算或重複算自己。",
+      "primitives": "橫向等距圓點人偶列（左藍＝前面、中金星＝自己、右綠＝後面）＋分段大括號",
+      "motion": "依序亮起『前面區段』→ 閃爍放大『＋自己 1 人』→ 亮起『後面區段』並逐一編號",
+      "dualSync": "上方大括號與下方加法算式 [前面] ＋ [1(自己)] ＋ [後面] 顏色一一對應",
+      "trap": "直接把前面＋後面漏掉『自己』，或『從前面數第 5 個』時把第 5 個重複算兩次",
+      "control": "切換「前面有幾人」與「排在第幾個」對比按鈕"
+    },
+    {
+      "id": "L11",
+      "cat": "應用題",
+      "label": "題目裡哪一句才是真正要問的問題？",
+      "visual": "題目文字分色螢光筆高亮（條件藍／問題紅）",
+      "note": "先將題目分成『我知道的事』與『要找的答案』兩塊高亮卡片，用白話一句句帶讀。",
+      "primitives": "HTML 分段句塊卡片＋左側圖示徽章（藍＝條件、灰＝干擾資訊、紅＝真正的問題）",
+      "motion": "點擊『拆解題目』後多餘背景句自動淡灰縮小，關鍵條件與問句依序滑入重點欄",
+      "dualSync": "每點選一句條件就在下方簡易示意圖同步出現對應的數字徽章",
+      "trap": "被題目裡用不到的多餘數字（干擾條件）騙去加入算式",
+      "control": "點擊句子幫它分類貼上「條件」或「問題」標籤"
+    },
+    {
+      "id": "L12",
+      "cat": "應用題",
+      "label": "「合起來」和「相差」有什麼不一樣？",
+      "visual": "並排合併 vs 上下對齊比差距的雙模式動畫",
+      "note": "用按鈕切換『接在一起（合起來）』與『排齊比長短（相差）』兩種動畫對比。",
+      "primitives": "兩條不同顏色固定格寬長條（A 條與 B 條）在 SVG 畫布中動態改變目標 x/y",
+      "motion": "CSS transform 0.8s 平滑將兩條從『首尾相接變長』滑動切換到『左端對齊比尾端差』",
+      "dualSync": "模式切換同時更換下方公式模板：合起來 (＋) vs 相差 (大 − 小)",
+      "trap": "兩量相差題把兩個數字誤加在一起",
+      "control": "雙模式切換按鈕：「🔗 合起來」/「📏 比相差」"
+    },
+    {
+      "id": "L13",
+      "cat": "乘法入門",
+      "label": "「3 盤，每盤 4 顆」怎麼變成乘法算式？",
+      "visual": "一盤一盤出現並連加的點陣動畫",
+      "note": "先動畫逐盤放上物品並寫出連加算式，再折疊轉換成『被乘數 × 乘數』。",
+      "primitives": "drawGroups(groups, perGroup) 繪製圓盤容器與盤內整齊點陣（每盤下方附數字標籤）",
+      "motion": "盤子依序淡入並彈出連加『4 + 4 + 4』，再收合壓縮為醒目『4 × 3』徽章",
+      "dualSync": "清楚以顏色綁定：『每盤幾顆（藍）』×『有幾盤（橘）』＝總數",
+      "trap": "把『被乘數（單位量）』和『乘數（組數）』意義寫反",
+      "control": "步驟按鈕：「逐盤擺放」→「寫成連加」→「變身乘法」"
+    },
+    {
+      "id": "L14",
+      "cat": "乘法入門",
+      "label": "3 × 4 和 4 × 3 畫出來長一樣嗎？",
+      "visual": "可旋轉 90° 疊合的彩色點陣方陣",
+      "note": "畫出點陣方陣，並設計『轉一轉』按鈕，展示橫看跟直看總數一樣多。",
+      "primitives": "居中對齊的 rows×cols 圓點矩陣 `<g id='matrix'>` ＋外圍行數／列數括號",
+      "motion": "SVG transform rotate(90deg) 搭配 0.8s cubic-bezier 旋轉，行與列標籤同步轉正顯示",
+      "dualSync": "旋轉前後總點數徽章不變，橫排分組色框切換為直排分組色框",
+      "trap": "以為交換數字總數會改變，或看不懂點陣行列分組的意義",
+      "control": "「🔄 旋轉 90° 比較」與「橫看／直看塗色」按鈕"
+    },
+    {
+      "id": "L15",
+      "cat": "生活量感",
+      "label": "時鐘的短針跟長針各在指什麼？",
+      "visual": "可互動撥動指針的教學鐘面",
+      "note": "繪製大鐘面，短針與長針用不同顏色標示，外圈標出 5 分鐘刻度並可逐步撥動觀察。",
+      "primitives": "drawClock(hour, minute) 精準三角函數計算時針角 (h%12)*30+m*0.5 與分針角 m*6，含 60 小格",
+      "motion": "指針以 SVG transform rotate() 平滑轉動，點擊按鈕一次前進 5 分鐘／1 小時",
+      "dualSync": "鐘面外圈淡色顯示『05, 10, 15…』，同步聯動下方數位電子鐘 hh:mm",
+      "trap": "短針快走到下一個數字時（如 3:50），誤讀成 4:50",
+      "control": "「+5 分鐘」「+15 分鐘」「+1 小時」互動撥針按鈕"
+    },
+    {
+      "id": "L16",
+      "cat": "生活量感",
+      "label": "「差幾分到幾點」或「過了 30 分鐘」怎麼看？",
+      "visual": "分針掃過彩色扇形區域的時間經過動畫",
+      "note": "在鐘面上用半透明彩色扇形畫出分針走過的區間，跟著每 5 分鐘一跳數出來。",
+      "primitives": "教學鐘面＋SVG 圓弧扇形 `<path d='M cx cy L ... A ... Z'>` 表示經過區間",
+      "motion": "扇形掃描角隨時間滑桿即時展開，每經過 5 分鐘彈出小氣泡標記 +5, +10…",
+      "dualSync": "下方同步繪製時間數線：[開始時刻] ──(+？分)──→ [結束時刻]",
+      "trap": "把『1 小時 = 60 分鐘』誤當成 100 分鐘進行直式借位",
+      "control": "時間經過滑桿（0～60 分鐘）即時觀察扇形與指針"
+    },
+    {
+      "id": "L17",
+      "cat": "生活量感",
+      "label": "用 50 元、10 元、1 元怎麼付錢和找錢？",
+      "visual": "可點擊移動的硬幣圖示與收銀台托盤",
+      "note": "繪製清楚標示面額的硬幣圖示，演示先換錢（1 個 10 元換 10 個 1 元）再付錢／找零。",
+      "primitives": "不同大小與顏色的圓形硬幣 SVG（50 元金、10 元銀、1 元銅，中央置中粗體面額）",
+      "motion": "點擊『換成小錢』時 10 元硬幣閃爍並分裂展開成 10 枚 1 元硬幣飛入托盤",
+      "dualSync": "托盤上方即時計算『目前放入金額』並與『商品價格』進度條比對差額",
+      "trap": "硬幣枚數與總金額混淆，或找錢時數錯退位金額",
+      "control": "點擊硬幣放入／取出托盤＋「換零錢」按鈕"
+    },
+    {
+      "id": "L18",
+      "cat": "生活量感",
+      "label": "量東西沒從刻度 0 開始，怎麼讀長度？",
+      "visual": "可左右對齊移動的直尺與待測物動畫",
+      "note": "畫出一把放大刻度直尺，標出物體頭尾刻度，並演示一公分一公分跳格數出實際長度。",
+      "primitives": "drawRuler(maxCm) 精準長短刻度線（公分長、半公分中）＋上方水平待測鉛筆/緞帶 SVG",
+      "motion": "滑動按鈕可把直尺向左推至『對齊 0』動畫比對，或逐格畫出 +1cm 跳躍小弧",
+      "dualSync": "同時顯示『頭尾相減：尾 − 頭 ＝ 長度』與『一格一格數出的公分數』",
+      "trap": "直接把待測物右端指到的數字當成長度，忘記減掉起點刻度",
+      "control": "「滑動對齊 0」切換按鈕＋逐格跳數動畫"
+    },
+    {
+      "id": "L19",
+      "cat": "生活量感",
+      "label": "怎麼辨認正方形、長方形、三角形和圓形？",
+      "visual": "可點擊高亮「邊」與「角」的彩色圖形動畫",
+      "note": "用圖形高亮演示每種形狀有幾條直邊、幾個尖尖的角，並用顏色區分四邊是否等長。",
+      "primitives": "幾何形狀卡片 SVG（每條邊用獨立 `<line>` 繪製以便單獨上色，頂點加可發光小圓圈）",
+      "motion": "點擊『數數邊』時各邊依序發亮 stroke-width 加粗；『數數角』時頂點依序彈跳放大",
+      "dualSync": "圖形旁邊即時列示特徵表：[直邊幾條] / [尖角幾個] / [四邊一樣長嗎？]",
+      "trap": "把轉斜 45° 的正方形誤認成菱形（忽略四角仍是直角）",
+      "control": "「數直邊」「數尖角」「旋轉看看」三顆切換按鈕"
+    },
+    {
+      "id": "L20",
+      "cat": "生活量感",
+      "label": "左邊右邊、前後上下，跟照片方向一樣嗎？",
+      "visual": "標有清楚方位箭頭與視角提示的互動示意圖",
+      "note": "用簡單方格地圖與彩色箭頭，陪我一步一步找出目標物件的正確位置與方向。",
+      "primitives": "3×3 或 4×4 簡潔方格地圖（含上/下/左/右四向大箭頭與角色面向標記）",
+      "motion": "按提示依序將角色移動路線以虛線箭頭畫出並亮起目標格",
+      "dualSync": "下方同時用方向標籤顯示每一步『往左/右/上/下走幾格』",
+      "trap": "沒看清楚『從誰的視角』出發（自己面向前方 vs 照片裡面對我們的人）",
+      "control": "方向點選鍵或點擊格子猜出正確目標位置"
+    }
+  ],
+  "mid": [
+    {
+      "id": "M01",
+      "cat": "分數小數",
+      "label": "分數「剩下的幾分之幾」到底要乘誰？",
+      "visual": "可逐步切塊並移出保留區的方格盒／分數條動畫",
+      "note": "特別拆解基準量變化，先移除第一部分，再以虛線框圈出『剩下的部分』作為新的 1 份來切分。",
+      "primitives": "上下雙層同步模型：上方整盒網格（依數量精準排成 rows×cols）＋下方等寬分數長條",
+      "motion": "第一份淡出側移，保留區以動態虛線框（stroke-dashoffset）重新框為新的整體『1』再切份",
+      "dualSync": "同步顯示『具體數量扣減法』與『分數連乘法（剩 3/4 × 留 2/3）』雙視角卡片",
+      "trap": "看到第二次分數仍直接乘原本的總量，沒更新『剩下的』基準量",
+      "control": "雙視角切換按鈕：「用數量一步步算」/「直接看分數比例」"
+    },
+    {
+      "id": "M02",
+      "cat": "分數小數",
+      "label": "異分母加減為什麼要先通分？畫給我看",
+      "visual": "等長分數條細分刻度對齊疊合動畫",
+      "note": "畫出上下兩條等長的分數長條，動畫演示插入細分隔線變成相同格子後再相加或相減。",
+      "primitives": "drawFractionBar(x,y,w,num,den,color) 上下兩條完全等寬（例 w=320）＋第三條結果槽",
+      "motion": "點擊『通分切細』時用淡入垂直細線將原格子切細成最小公倍數格數，再將兩條色塊飛合",
+      "dualSync": "細分同時將分數數字同步擴分：1/2 → 3/6、1/3 → 2/6，強調分子分母同乘幾倍",
+      "trap": "直接把分子加分子、分母加分母（例如 1/2 + 1/3 = 2/5）",
+      "control": "「放大細分倍數」滑桿或一鍵「對齊通分動畫」按鈕"
+    },
+    {
+      "id": "M03",
+      "cat": "分數小數",
+      "label": "分數除以整數／分數，為什麼可以變倒數乘？",
+      "visual": "面積模型（切直再切橫）與等量份數計數動畫",
+      "note": "用長方形面積圖或分數條，直觀演示『裡面可以裝幾個』的意義，不直接背顛倒相乘。",
+      "primitives": "等長被除數長條＋可複製移動的『除數小積木尺』，依比例精準繪出每格寬度",
+      "motion": "逐塊搬移除數尺去疊滿被除數條，並高亮顯示剩餘不夠一完整塊的部分占幾分之幾",
+      "dualSync": "量完幾次後同步展開算式，對照為何『÷ a/b』等價於『× b/a』",
+      "trap": "誤把『被除數』也一起顛倒，或沒弄懂商是『幾份／幾倍』",
+      "control": "「放進 1 份」逐步計數按鈕＋「對照倒數乘法」開關"
+    },
+    {
+      "id": "M04",
+      "cat": "分數小數",
+      "label": "帶分數換假分數、約分擴分容易錯，怎麼看？",
+      "visual": "整塊蛋糕切成小塊與重新合併動畫",
+      "note": "用圓餅或長條分數模型，演示每 1 整塊被切成幾小塊，以及分子分母同時合併或切細。",
+      "primitives": "整數圓餅／矩形＋零頭塊（依分母精準以極座標三角函數切扇形或矩形等分）",
+      "motion": "點擊『切開全部』時整塊圓餅出現放射分割線，總片數逐片閃爍累計成假分數分子",
+      "dualSync": "切換『帶分數 ↔ 假分數』時上方文字公式同步高亮整數×分母＋分子",
+      "trap": "換假分數時忘記加回原本的分子，或約分時只有除分子沒除分母",
+      "control": "「切細（換假分數）」/「拼回整塊（換帶分數）」切換鈕"
+    },
+    {
+      "id": "M05",
+      "cat": "分數小數",
+      "label": "小數點到底要怎麼移？乘 10、除 100 老是搞反",
+      "visual": "位值表數字左右滑動動畫（小數點固定）",
+      "note": "用固定小數點的位值表，演示數字整體往左移變大、往右移變小，避免小數點亂跳。",
+      "primitives": "固定 7 欄位值格（千/百/十/個｜十分/百分/千分），小數點大紅圓固定於『個』與『十分』間",
+      "motion": "按下『×10』『÷10』時所有數字方塊整體向左／向右平移 1 格，空位自動彈入補『0』",
+      "dualSync": "上方即時顯示算式變化與倍數標籤（變大 10 倍 ← / 變小 10 倍 →）",
+      "trap": "乘 10 誤往右移數字，或補零位置漏掉小數點後的 0",
+      "control": "「×10」「×100」「÷10」「÷100」四顆平滑滑動按鈕"
+    },
+    {
+      "id": "M06",
+      "cat": "分數小數",
+      "label": "分數、小數和百分率比大小怎麼排？",
+      "visual": "同一條 0～1 綜合刻度數線定位動畫",
+      "note": "把所有數轉換後一一標記在同一個百格圖或 0～1 數線上，一眼看出大小順序。",
+      "primitives": "寬 340px 水平 0～1 數線（每 0.1 刻線＋可切換百格圖參考）＋垂直標記插針",
+      "motion": "將各數轉換成統一小數後，標記針依數值比例 x = x0 + val * W 滑落定點",
+      "dualSync": "數線點上保留原題寫法（分數／%），下方氣泡顯示統一轉換後的小數值方便排序",
+      "trap": "只看分子或小數點後位數長短（誤以為 0.25 > 0.4）",
+      "control": "「統一換成小數／百分率」轉換顯示開關"
+    },
+    {
+      "id": "M07",
+      "cat": "應用題",
+      "label": "幫我把這段應用題畫成「線段圖」",
+      "visual": "逐段伸長並標註括號數值的雙層線段圖",
+      "note": "把每句條件拆成一段一段長出來的線段圖，並把已知數值與『？』問號標在正確位置。",
+      "primitives": "drawBarSegment(y, startX, width, color, label) 含上下括號 `<path>` 與端點垂直短線",
+      "motion": "隨關卡推進，每條線段由 width:0 透過 scaleX / SVG transition 平滑向右生長",
+      "dualSync": "題目敘述句塊與對應伸出的線段同色高亮，問號處使用呼吸閃爍外框",
+      "trap": "多段條件線段基準起點沒對齊，導致加減關係判讀錯誤",
+      "control": "「逐句長出線段圖」分步推進按鈕"
+    },
+    {
+      "id": "M08",
+      "cat": "應用題",
+      "label": "和差問題／倍數問題，基準量 1 份要怎麼設？",
+      "visual": "基準量方塊與倍數複製延伸的線段圖",
+      "note": "先畫出代表『1 倍（基準量）』的線段，再用動畫複製相同長度標示多出的倍數與總和。",
+      "primitives": "基準單位方塊（固定寬度 wUnit）＋複製出的 n 個等寬色塊＋『多出/少掉』尾段虛線框",
+      "motion": "動畫把代表『多的零頭』剪掉或補齊後，總和等分成完全相同的幾份並高亮『1 份是多少』",
+      "dualSync": "同步列出『總和扣除零頭 → 除以總份數 → 求 1 份』的清晰步驟式",
+      "trap": "忘記把基準量自己算進『1 份』（例：甲是乙的 3 倍，總份數誤算成 3 份而非 1+3=4 份）",
+      "control": "步驟切換：「找 1 份」→「切掉零頭」→「平均分配」"
+    },
+    {
+      "id": "M09",
+      "cat": "應用題",
+      "label": "速率問題（相遇／追趕）的動態怎麼跑？",
+      "visual": "雙軌道同步前進並可暫停的速率進度條",
+      "note": "做雙車（或雙人）同步出發的進度條動畫，在相遇或追上瞬間暫停，標出距離和或距離差。",
+      "primitives": "兩條平行直線軌道（總距離依比例映射至 px）＋圓點車輛＋底部即時時間與距離差標尺",
+      "motion": "requestAnimationFrame 或時間滑桿依真實速率公式 x(t) = x0 + v*t 精準移動",
+      "dualSync": "移動同時即時更新距離進度：相遇用『速率和 × 時間』、追趕用『速率差 × 時間』",
+      "trap": "單位不一致（時速配分鐘）或相遇／追趕誤套相反的加減公式",
+      "control": "時間播放／暫停按鈕＋可手動來回拖曳的「時間滑桿 t」"
+    },
+    {
+      "id": "M10",
+      "cat": "應用題",
+      "label": "植樹問題／間隔問題到底要加 1 還是減 1？",
+      "visual": "數線上種樹／擺旗（兩端種、只種一端、封閉環）動畫",
+      "note": "用 3～5 棵小數量的圖形動畫，對比『間隔數』與『樹的棵數』一對一配對，推出加減 1 規律。",
+      "primitives": "等距線段（與可切換的圓環 SVG）＋交替標示『間隔色條』與『樹木圓點』配對",
+      "motion": "一對一把『第 1 棵 ↔ 第 1 間隔』連線配對，最後多出或缺少的那 1 棵紅圈閃爍",
+      "dualSync": "下方三種模式公式卡同步更新：兩端種 (+1)／一端種 (=)／兩端不種 (−1)",
+      "trap": "背錯加減 1 規則，忽略題目是直線還是圓形封閉步道",
+      "control": "三模式切換鈕：「兩端都種」「只種一端」「兩端不種/圓環」"
+    },
+    {
+      "id": "M11",
+      "cat": "應用題",
+      "label": "平均數、折扣「打幾折」和加成怎麼理解？",
+      "visual": "長條高度移多補少動畫／百格價格折扣條",
+      "note": "平均數演示高的積木移到矮的變一樣高；折扣用 100% 長條切掉折讓區。",
+      "primitives": "平均數：等寬直條圖＋水平目標平均虛線；折扣：寬 320px 百分比條（原價 100% 分色塊）",
+      "motion": "平均數：高條頂部方塊平滑飛落填補低條頂部；折扣：折掉的 20% 區塊向右淡出移離",
+      "dualSync": "同步顯示『移多補少後高度 ＝ 總和 ÷ 份數』或『打 8 折＝付 80%（省 20%）』",
+      "trap": "把『打 75 折』誤當成扣掉 75%（付 25%），或把『平均速率』當兩速率直接相加除以 2",
+      "control": "「一鍵拉平 / 重置」或「折扣 % 滑桿」觀察價格變化"
+    },
+    {
+      "id": "M12",
+      "cat": "幾何面積",
+      "label": "平行四邊形、三角形、梯形公式為什麼長這樣？",
+      "visual": "沿高剪貼平移／複製旋轉 180° 拼合動畫",
+      "note": "演示沿著『高』剪開平移成長方形，或複製相同圖形旋轉 180° 拼成平行四邊形。",
+      "primitives": "多邊形獨立 `<polygon>` 圖層＋垂直『高』虛線（附小直角記號）＋底邊彩色粗線",
+      "motion": "CSS transform translate() 或 rotate(180deg) 1s ease-in-out 平滑拼合成矩形/平行四邊形",
+      "dualSync": "拼合後同步高亮『原本底/上底+下底』對應新長方形長，以及為何要除以 2",
+      "trap": "把斜邊長度誤當成『高』，或算三角形／梯形面積忘記除以 2",
+      "control": "「✂️ 剪開拼合 / 🔄 複製旋轉」播放與還原按鈕"
+    },
+    {
+      "id": "M13",
+      "cat": "幾何面積",
+      "label": "複合圖形面積要怎麼「切開」或「挖掉」？",
+      "visual": "色塊高亮分割／補滿再扣掉的切換動畫",
+      "note": "提供按鈕切換『分割加法』與『補滿減法』兩種視覺策略，清楚標出每段對應邊長。",
+      "primitives": "精準座標組成的複合多邊形（L 型／凹型／回字）＋獨立半透明覆蓋色塊層",
+      "motion": "分割法依序亮起 A、B 子區塊；補滿法先淡入虛線大外框再將缺口淡紅切走",
+      "dualSync": "顯示邊長推導箭頭（例：總寬 − 左邊寬 ＝ 缺口寬），避免誤用無關數字",
+      "trap": "找不到隱藏邊長，或分割線兩側相加時重複計算重疊區域",
+      "control": "雙策略切換按鈕：「➕ 切開相加」/「➖ 補滿扣除」"
+    },
+    {
+      "id": "M14",
+      "cat": "幾何面積",
+      "label": "圓面積與扇形周長怎麼算？（容易漏掉兩條半徑）",
+      "visual": "扇形弧長紅線與兩條半徑藍線依序發亮動畫",
+      "note": "計算周長時沿外框繞一圈描線，用醒目顏色區分『曲線弧長』和『兩條直半徑』。",
+      "primitives": "drawSector(cx,cy,r,angleDeg) 拆解為獨立弧 `<path>`（紅）與兩條半徑 `<line>`（藍）",
+      "motion": "stroke-dashoffset 依序描繪：① 曲線弧長 → ② 左半徑 → ③ 右半徑 繞完閉合外圈",
+      "dualSync": "周長公式分色顯示：[弧長 (紅)] ＋ [半徑 (藍)] ＋ [半徑 (藍)]",
+      "trap": "算扇形『周長』只算了曲線弧長，漏加封閉所需的兩條直半徑",
+      "control": "「繞外框描周長」動畫按鈕＋「面積 / 周長」視角切換"
+    },
+    {
+      "id": "M15",
+      "cat": "幾何面積",
+      "label": "柱體與長方體的體積、表面積怎麼拆展開圖？",
+      "visual": "立體各面展開與顏色配對面積計算圖",
+      "note": "畫出等角立體圖與展開面配對圖，用相同顏色標出一樣大的對面，避免漏算或重算。",
+      "primitives": "左側等角斜投影立體 SVG＋右側 2D 十字展開圖（成對面用同色系：上下藍、前後橘、左右綠）",
+      "motion": "點擊任一顏色配對鈕，立體圖與展開圖對應的 2 個面同步發亮強調",
+      "dualSync": "列示 3 組配對面清單 `(長×寬 + 長×高 + 寬×高) × 2` 與體積 `底面積 × 高` 對比",
+      "trap": "表面積漏乘 2 或把體積單位與面積單位混寫（cm² vs cm³）",
+      "control": "點擊三對顏色按鈕配對檢查＋「展開/摺合」模式切換"
+    },
+    {
+      "id": "M16",
+      "cat": "幾何面積",
+      "label": "量角器角度、三角形內角和怎麼看才不會讀反？",
+      "visual": "三角形三角撕下拼成 180° 平角的動畫",
+      "note": "角度題標註內外圈刻度判讀（銳角＜90°、鈍角＞90°），或演示三角拼成直線平角。",
+      "primitives": "精準座標量角器半圓 SVG（標出 0°/90°/180°）或帶獨立頂點扇形角標記的三角形",
+      "motion": "三個彩色角扇形分別透過 rotate + translate 平滑飛向同一點並排成一直線 180°",
+      "dualSync": "即時標記角度屬性徽章（銳角/直角/鈍角）與 `180° − 已知兩角` 算式",
+      "trap": "用量角器時看錯內外圈刻度（把 50° 銳角誤讀成 130°）",
+      "control": "「撕下三角拼平角」動畫按鈕或「角度拖曳滑桿」"
+    },
+    {
+      "id": "M17",
+      "cat": "數論單位",
+      "label": "公因數、公倍數應用題，到底該找哪一個？",
+      "visual": "分割正方形磁磚（因數）vs 兩組跳格重合（倍數）",
+      "note": "先問是在『越分越小（找因數）』還是『越來越大等重合（找倍數）』，並用視覺格子呈現。",
+      "primitives": "雙模式 SVG：大矩形網格切小正方形（因數） vs 雙色跳格數線標記重合點（倍數）",
+      "motion": "依序畫出分割線確認能否整除無餘數，或兩色跳格點同時往右前進並在公倍數閃爍重合",
+      "dualSync": "對照題目關鍵詞高亮：『平分/裁切/最大 → 最大公因數』vs『同時/再遇/最小 → 最小公倍數』",
+      "trap": "搞反 GCD 與 LCM，或題目求『最少需要幾片磁磚』卻只停在邊長沒算片數",
+      "control": "「越分越小 vs 越來越大」判斷鈕＋邊長／間隔驗證滑桿"
+    },
+    {
+      "id": "M18",
+      "cat": "數論單位",
+      "label": "面積／體積／時間單位換算（要乘 100 還是 1000？）",
+      "visual": "1 公尺方格放大拆成 100×100 公分方格示意",
+      "note": "用正方形（2D）或立方體（3D）縮放比喻，解釋為何邊長差 100 倍時面積會差 100×100 倍。",
+      "primitives": "1D 長度條 / 2D 10×10 網格示範方塊 / 3D 分層小立方塊對比（註明真實比例示意）",
+      "motion": "從 1 條線展開成寬×長方格，再向上複製層數變立體，依序點亮倍數進率",
+      "dualSync": "單位換算階梯表：×100 (長度) → ×10000 (面積) → ×1000000 (體積)",
+      "trap": "面積換算直接只乘 100，或把『1.5 小時』誤讀成 1 小時 50 分",
+      "control": "切換「1D 長度 / 2D 面積 / 3D 體積」維度按鈕"
+    },
+    {
+      "id": "M19",
+      "cat": "數論單位",
+      "label": "四則運算哪裡可以先算？括號拆掉要變號嗎？",
+      "visual": "運算樹狀優先順序高亮動畫（括號→乘除→加減）",
+      "note": "用階層高亮把算式拆解出『第一波先算』和『第二波再算』，每完成一步就折疊成一個數值。",
+      "primitives": "HTML/SVG 卡片式算式樹（每個運算優先級加底線弧橋與序號徽章 ①②③）",
+      "motion": "點擊『執行這一步』後，括號或乘除區亮起縮合成單一結果數字方塊再落回算式",
+      "dualSync": "上方原始算式保留不消失，下方逐行縮短對齊等號（垂直遞等式）",
+      "trap": "由左到右硬算忘記先乘除，或括號前有減號去括號時漏變號",
+      "control": "點擊你覺得「要先算的那一組」區塊來推進解題"
+    },
+    {
+      "id": "M20",
+      "cat": "數論單位",
+      "label": "怎麼快速檢查我的算式跟合理性有沒有寫錯？",
+      "visual": "估算數線檢驗與反向驗算流程動畫",
+      "note": "先帶學生把數字取概數估算答案大致範圍，標在數線上確認最終計算結果是否合理。",
+      "primitives": "水平合理範圍數線（綠色估算區間帶）＋精算落點標記針＋反向驗算流程卡",
+      "motion": "精算落點針滑落數線：若在綠帶內顯示綠色打勾，超出範圍則亮紅提示重新檢查",
+      "dualSync": "並列展示『概數估算範圍』與『答案代入原題反向檢查（商×除數＋餘數）』",
+      "trap": "小數點位錯十倍或計算失誤卻完全沒有常識量感檢查",
+      "control": "拖曳數線「估算區間」並按下「檢查我的答案合理嗎？」"
+    }
+  ],
+  "junior": [
+    {
+      "id": "J01",
+      "cat": "代數方程",
+      "label": "負數、去括號變號與數線加減怎麼不搞混？",
+      "visual": "數線移動方向向量箭頭與正負符號卡片翻面動畫",
+      "note": "用面向正方向前進／後退，或紅藍符號抵消卡片動畫，展示減負數為什麼等於加正數。",
+      "primitives": "含負半軸與 0 點的對稱數線 SVG（−10～10）＋可翻轉的紅(−)/藍(+)正負抵消圓片",
+      "motion": "成對正負圓片滑向彼此並 opacity:0 抵消消失；數線箭頭翻轉 180° 示範『負負得正』",
+      "dualSync": "符號卡片剩餘數量與下方去括號後算式即時同步",
+      "trap": "去括號時 −(a − b) 只變了第一項忘了把 −b 變 +b",
+      "control": "「一步步消掉成對 (+/−)」或「翻轉方向箭頭」按鈕"
+    },
+    {
+      "id": "J02",
+      "cat": "代數方程",
+      "label": "一元一次方程式「移項變號」的原理是什麼？",
+      "visual": "動態等臂天平（兩邊同時增減相同砝碼）動畫",
+      "note": "繪製動態等臂天平，演示每一步都是左右兩盤同步加減乘除相同數值以保持水平平衡。",
+      "primitives": "drawBalance(leftItems, rightItems, tiltDeg) SVG 支點三角、可旋轉橫樑與 x/常數砝碼塊",
+      "motion": "單側操作會即時傾斜警示；左右同時加減相同砝碼後橫樑平滑轉回 0° 水平",
+      "dualSync": "天平下方同步對齊顯示代數方程式每一步等量公理演變",
+      "trap": "移項忘了變號，或係數移項（乘除）與常數移項（加減）搞混",
+      "control": "「兩邊同 −」「兩邊同 +」「兩邊同 ÷」操作按鈕"
+    },
+    {
+      "id": "J03",
+      "cat": "代數方程",
+      "label": "文字應用題不會設 x，幫我找等量關係",
+      "visual": "關鍵句子轉代數式積木＋等號兩端平衡圖",
+      "note": "先決定設誰為 x 最簡單，用色塊把題目句子一對一翻譯成含 x 的左右兩條表達式。",
+      "primitives": "左右雙欄『白話句子卡 → 代數積木塊』映射圖，中間放置大等號天平徽章",
+      "motion": "點選某一句條件後，該句飛入對應槽位並翻面變成代數式（如『多 5』→ `+ 5`）",
+      "dualSync": "底部即時組裝出完整方程式並驗證代入解是否合乎題意限制",
+      "trap": "列出等號兩邊其實表達不同單位，或求出 x 後忘記題目問的是『另一個量』",
+      "control": "選擇『要設誰為 x？』切換對應列式難易度比較"
+    },
+    {
+      "id": "J04",
+      "cat": "代數方程",
+      "label": "不等式乘除負數，為什麼開口要反過來？",
+      "visual": "數線上兩點乘以 (-1) 後繞 0 點鏡射翻轉動畫",
+      "note": "用具體數字（例如 2 < 5）畫在數線上，演示兩點同時乘以 −1 後左右對調的鏡射動畫。",
+      "primitives": "對稱數線（中心 0 點畫垂直鏡像虛線）＋A/B 兩點座標標記與大小箭頭",
+      "motion": "按下『兩邊 ×(−1)』時，兩點沿半圓弧繞 0 點對調鏡射，中間 `<` 符號同步翻轉成 `>`",
+      "dualSync": "解區間同時以空心圓（不含）或實心圓（含）搭配向左／向右彩色射線呈現",
+      "trap": "移項（加減負數）誤把不等號翻轉，或兩邊同除負數卻忘記翻轉",
+      "control": "「× (−1) 鏡射演示」與「空心/實心端點」切換按鈕"
+    },
+    {
+      "id": "J05",
+      "cat": "代數方程",
+      "label": "二元一次聯立方程式（代入／加減消去）怎麼選？",
+      "visual": "未知數係數對齊變色與消去歸零動畫",
+      "note": "畫出對齊的係數框架，觀察哪一個未知數較容易消掉，並用動畫演繹整行相減抵消過程。",
+      "primitives": "固定對齊網格（x 項欄 / y 項欄 / ＝ / 常數欄）＋倍數乘框徽章",
+      "motion": "選定消去目標後兩式係數同步放大變色，相減時同係數項抵消閃爍變『0』淡出",
+      "dualSync": "旁側同步顯示雙直線交點示意（選用）驗證 (x, y) 唯一解",
+      "trap": "整式乘倍數時漏乘常數項，或相減時負負得正變號錯誤",
+      "control": "選擇「先消去 x」或「先消去 y」比較步驟數"
+    },
+    {
+      "id": "J06",
+      "cat": "代數方程",
+      "label": "乘法公式與因式分解（十字交乘）怎麼用圖形看？",
+      "visual": "邊長 (a+b) 正方形拼塊與矩形長寬配對面積圖",
+      "note": "用幾何面積方塊展開 (a+b)²、a²−b² 或十字交乘矩形拼圖，並高亮各項對應的面積區塊。",
+      "primitives": "參數化矩形分割 SVG（a² 大方塊、ab 長條、b² 小方塊），寬高隨滑桿比例縮放",
+      "motion": "點擊『展開／拼回』將四塊拼圖平滑分離並標出各塊面積再合併成總面積",
+      "dualSync": "圖塊面積色彩與展開公式每一項完全同色綁定（藍 a² + 黃 2ab + 綠 b²）",
+      "trap": "誤寫 (a+b)² = a² + b² 漏掉中間交叉項 2ab",
+      "control": "拖曳 a、b 長度滑桿即時觀察各色塊面積比例"
+    },
+    {
+      "id": "J07",
+      "cat": "函數坐標",
+      "label": "直線方程式 y = ax + b 的斜率與截距怎麼動？",
+      "visual": "可拖曳 a、b 滑桿即時繪製的直角坐標平面",
+      "note": "建立含格線的精準坐標系與 a、b 滑桿，改變數字觀察直線傾斜方向與 y 軸交點移動。",
+      "primitives": "drawCoordPlane(xRange,yRange) 精準網格線、粗軸箭頭、原點、截距點與 `<line>` 直線",
+      "motion": "拖曳滑桿即時重繪直線，標註『右移 1 格 → 上/下 a 格』直角三角形階梯",
+      "dualSync": "即時顯示當前方程式 y = ax + b、斜率正負方向提示與 x/y 兩軸截距坐標",
+      "trap": "混淆 x 截距與 y 截距，或搞反斜率正負的傾斜方向",
+      "control": "a（斜率）與 b（截距）雙滑桿＋「顯示階梯直角三角形」開關"
+    },
+    {
+      "id": "J08",
+      "cat": "函數坐標",
+      "label": "二次函數 y = a(x−h)² + k 的開口與頂點怎麼變？",
+      "visual": "附 a, h, k 三滑桿與頂點／對稱軸標記的拋物線圖",
+      "note": "用精準坐標平面與滑桿演示開口大小方向、對稱軸 x=h 以及頂點 (h,k) 的平移軌跡。",
+      "primitives": "精準坐標平面＋以 40+ 個採樣點動態計算 `<polyline>` 繪製拋物線、對稱軸虛線與頂點紅點",
+      "motion": "拖曳 a/h/k 滑桿流暢即時變形，保留淡灰色基準曲線 y = x² 方便對比平移",
+      "dualSync": "同步標示開口方向、最大/最小值提示與頂點式文字 `(x − h)` 變號高亮",
+      "trap": "把頂點式 y = (x − 3)² + 2 的頂點 x 坐標誤判為 −3",
+      "control": "a、h、k 三組滑桿＋「重置為母函數 y=x²」按鈕"
+    },
+    {
+      "id": "J09",
+      "cat": "函數坐標",
+      "label": "函數圖形跟 x 軸交點、判別式 b²−4ac 有什麼關係？",
+      "visual": "上下平移拋物線即時切換 2 / 1 / 0 個交點動畫",
+      "note": "透過垂直平移滑桿讓拋物線切過 x 軸，即時顯示對應交點個數高亮與判別式正負號變化。",
+      "primitives": "坐標系＋動態拋物線＋x 軸發光交點圓圈（依據 D=b²−4ac 即時算 2 / 1 / 0 顆）",
+      "motion": "滑動常數項 c（或頂點 k）讓拋物線穿過／相切／離開 x 軸並改變交點徽章顏色",
+      "dualSync": "同步顯示判別式 D 數值變化：D > 0 (兩交點) / D = 0 (相切一點) / D < 0 (無交點)",
+      "trap": "以為 D < 0 就代表沒有拋物線圖形，混淆『函數圖形存在』與『與 x 軸無交點』",
+      "control": "「垂直平移」滑桿＋三個快跳鈕：「2 交點 / 相切 / 無交點」"
+    },
+    {
+      "id": "J10",
+      "cat": "函數坐標",
+      "label": "數列與級數（等差／等比）規律怎麼推導求和？",
+      "visual": "倒置階梯方塊拼成矩形的梯形求和動畫",
+      "note": "用等差方塊柱狀圖複製倒置拼成矩形，直觀推導 (首項 + 末項) × 項數 ÷ 2 的意義。",
+      "primitives": "參數化柱狀方塊階梯 SVG（藍＝原級數，淡橘＝複製倒置 180° 的鏡像級數）",
+      "motion": "點擊『複製翻轉拼合』讓倒置階梯飛落嵌合成完全填滿的矩陣（每列長度均等於 首＋末）",
+      "dualSync": "同步高亮：矩形高＝項數 n、寬＝首項＋末項，最後說明為何除以 2",
+      "trap": "計算項數時忘記 `+1`（例：第 3 項到第 10 項誤算成 7 項而非 8 項）",
+      "control": "「複製倒置拼矩形」動畫按鈕＋「調整項數 n」滑桿"
+    },
+    {
+      "id": "J11",
+      "cat": "幾何證明",
+      "label": "這題想不到要畫哪條輔助線，逐步提示我",
+      "visual": "分階段逐步亮起的虛線輔助線幾何圖",
+      "note": "不要一次畫出所有線條！等回答引導問題後，再讓對應的關鍵輔助線用虛線動畫描繪出來。",
+      "primitives": "精準頂點字典 `const P = {A:[x,y], ...}` 生成多邊形，輔助線獨立為虛線 `<line>` 圖層",
+      "motion": "透過 stroke-dashoffset 逐條繪出輔助線，每條解鎖後標記對應直角/平行/等長記號",
+      "dualSync": "右側同步解鎖該輔助線『為何要這樣畫』的解題關鍵理由卡",
+      "trap": "死記某題輔助線畫法，沒先觀察題目缺了哪個幾何條件（高、平行、半徑或中點）",
+      "control": "「給一點輔助線提示（逐步解鎖 1/2/3）」按鈕"
+    },
+    {
+      "id": "J12",
+      "cat": "幾何證明",
+      "label": "平行線截角（同位、內錯、同旁內角）找哪一對？",
+      "visual": "高亮 F 字、Z 字、C 字字母軌跡的平行線圖",
+      "note": "在平行線截線圖上逐一閃爍疊加 F（同位）、Z（內錯）、C（同旁內角）線段幫助辨識。",
+      "primitives": "雙平行線（附平行雙箭頭記號）＋斜截線＋獨立粗線 `<path>` 疊層表示 F / Z / C 軌跡",
+      "motion": "切換按鈕時以發光粗線描繪對應字母輪廓並填滿目標角扇形弧",
+      "dualSync": "同步提示關係：F/Z 角度相等、C 角互補相加為 180°",
+      "trap": "看到圖中有截線沒先確認『兩線是否真的平行』就套用相等",
+      "control": "三模式切換鈕：「F 同位角」「Z 內錯角」「C 同旁內角」"
+    },
+    {
+      "id": "J13",
+      "cat": "幾何證明",
+      "label": "三角形全等（SSS/SAS/ASA/AAS/RHS）怎麼對應？",
+      "visual": "三角形平移／旋轉／翻轉剛體疊合驗證動畫",
+      "note": "以動畫移動並旋轉其中一個三角形疊到另一個上，並依序標記相等的邊與夾角符號。",
+      "primitives": "兩組頂點精準計算的三角形 `<polygon>`（附刻度邊符號＋角度圓弧記號）",
+      "motion": "CSS/SVG transform 組合平移＋旋轉／翻轉，讓第二個三角形平滑滑入與第一個完全重疊",
+      "dualSync": "依序亮起三個條件標籤（例：S → A 夾角 → S），驗證是否為合法全等判別",
+      "trap": "誤把 SSA（兩邊與非夾角）或 AAA 當成全等判別條件",
+      "control": "「疊合驗證動畫」與「翻面鏡射」按鈕"
+    },
+    {
+      "id": "J14",
+      "cat": "幾何證明",
+      "label": "三角形相似與比例線段（平行截比例）怎麼看？",
+      "visual": "可滑動縮放疊合的相似三角形與對應邊變色圖",
+      "note": "用縮放滑桿或同色對應邊線條標記，把大、小兩個重疊的三角形拆開並排比較邊長比。",
+      "primitives": "可分離的大△與小△（對應邊同色：底綠、左藍、右橘，對應等角同弧數）",
+      "motion": "拖曳分離／縮放滑桿，小三角形從重疊位置平滑移至旁邊並放大至與大三角形同比例",
+      "dualSync": "同步計算並顯示三組對應邊比例式與面積比＝邊長平方比",
+      "trap": "重疊圖形中把『一段截邊』誤當成『完整大三角形的邊』列比例式",
+      "control": "「拆開並排對比」按鈕＋「縮放倍率 k」滑桿"
+    },
+    {
+      "id": "J15",
+      "cat": "幾何證明",
+      "label": "畢氏定理（勾股定理）斜邊與直角邊怎麼判讀？",
+      "visual": "三邊外接正方形面積填滿驗證動畫＋斜邊高亮",
+      "note": "先讓學生在圖中點出直角正對的『斜邊』，再用三邊正方形色塊面積相等的視覺輔助計算。",
+      "primitives": "精準直角三角形＋外接三正方形（使用向量旋轉/法向量公式精準貼合三邊，不歪斜）",
+      "motion": "先閃爍直角符號指向正對斜邊，再將兩股正方形色塊淡入並提示總面積等於斜邊正方形",
+      "dualSync": "即時呈現 a² + b² = c²，明確標出求『斜邊(加)』vs 求『股(減)』",
+      "trap": "不管三角形怎麼擺放，無腦把兩個已知數相加（求股長時沒用斜邊平方減股平方）",
+      "control": "點擊選出斜邊按鈕＋切換「求斜邊 / 求一股」演示"
+    },
+    {
+      "id": "J16",
+      "cat": "幾何證明",
+      "label": "圓心角、圓周角、弦切角與切線怎麼找同一條弧？",
+      "visual": "用發光色弧高亮所對圓弧並連線至角頂點的圓形圖",
+      "note": "先高亮題目中那條關鍵『圓弧』，再由弧的兩端點拉出虛線分別連到圓心或圓周角頂點對比度數。",
+      "primitives": "圓 SVG（圓心標 O、精準極座標定位圓上各點）＋可高亮的粗弧 `<path>` 與角度弧標記",
+      "motion": "點擊『追蹤同弧』由弧端點延伸兩組虛線射線分別至圓心與圓周頂點，展示 2 倍關係",
+      "dualSync": "即時顯示角度數值對比：`圓心角 ＝ 弧度數 ＝ 2 × 圓周角`",
+      "trap": "找錯該角實際『夾住』的是優弧還是劣弧",
+      "control": "可拖曳「圓周角頂點位置滑桿」觀察度數不變"
+    },
+    {
+      "id": "J17",
+      "cat": "進階綜合",
+      "label": "三角形三心（外心、內心、重心）性質容易混",
+      "visual": "可切換顯示外接圓／內切圓／中線比例 2:1 的圖形",
+      "note": "透過按鈕切換外心（到頂點等距）、內心（到邊等距）、重心（中線 2:1）的動態輔助線與圓形。",
+      "primitives": "精準座標三角形（支援數學公式算出外心/內心/重心坐標與對應外接圓／內切圓半徑）",
+      "motion": "切換三心按鈕時平滑淡出前組輔助線，描繪新線條（中垂線/角平分線/中線）與圓弧",
+      "dualSync": "對照表即時亮起：誰交點？到哪等距？直角三角形特例位置？",
+      "trap": "混淆外心（到三頂點等距）與內心（到三邊等距），或重心 2:1 方向寫反",
+      "control": "三顆並排切換按鈕：「外心」「內心」「重心」"
+    },
+    {
+      "id": "J18",
+      "cat": "進階綜合",
+      "label": "立體幾何展開圖、表面積與兩點最短路徑",
+      "visual": "立體側面展開為平面矩形並連接直線的動畫",
+      "note": "求立體表面兩點最短距離時，演示將相關兩個面攤平展開成同一平面後畫直線連起。",
+      "primitives": "左側立體示意圖（含折線表面路徑）＋右側攤平 2D 展開矩形（兩點直線段標示直角股）",
+      "motion": "按『攤平展開』時曲面/折面轉平並以 stroke-dashoffset 畫出最短直線斜邊",
+      "dualSync": "對應邊標上已知長寬並銜接畢氏定理算式求解直線距離",
+      "trap": "直接把長寬相加走折線，忘了『兩點之間直線最短』且要考慮不同展開組合",
+      "control": "「立體 ⇄ 展開攤平」切換鈕＋「比較展開方向 A/B」"
+    },
+    {
+      "id": "J19",
+      "cat": "進階綜合",
+      "label": "機率與統計（樹狀圖、盒狀圖四分位距）怎麼讀？",
+      "visual": "逐步分枝的樹狀圖／標註 Q1, Q2, Q3 的盒狀圖動畫",
+      "note": "機率題逐步展開樹狀圖並標記符合條件的路徑；統計題高亮排序後的關鍵百分位區間。",
+      "primitives": "機率：階層等距樹狀分枝 `<line>`＋葉節點結果；統計：精準數線刻度上的盒狀圖箱體",
+      "motion": "樹狀圖逐層向右伸展，符合事件路徑亮綠色發光；盒狀圖分段閃爍每段 25% 區塊",
+      "dualSync": "統計圖標明 Q1/Q2/Q3 與『箱子寬度＝IQR (Q3−Q1)』，機率圖計算分子/總分枝數",
+      "trap": "看到盒狀圖『箱子比較寬』誤以為資料筆數比較多（每段都是 25%）",
+      "control": "條件篩選勾選盒（即時亮起符合條件路徑/區間）"
+    },
+    {
+      "id": "J20",
+      "cat": "進階綜合",
+      "label": "幫我拆解這題跨單元的綜合素養題／會考題",
+      "visual": "多條件關係流程圖＋逐步解鎖資訊卡",
+      "note": "先把長段文字精簡成『已知條件清單』，拆成 3～4 個子關卡由淺入深逐關提示突破。",
+      "primitives": "上方資訊卡片矩陣（已知 / 隱藏條件 / 目標）＋下方 SVG 依題型動態選配的子圖形畫布",
+      "motion": "每通關一個子任務，流程圖節點亮綠打勾並解鎖箭頭連線至下一步核心模型",
+      "dualSync": "將長題幹去雜訊精簡成關鍵條列，再串聯各單元幾何或代數式",
+      "trap": "看到長題目慌張放棄，漏看角落隱藏限制條件（例如整數解、範圍限制、單位換算）",
+      "control": "「過濾干擾文字」開關＋分關卡逐步解鎖面板"
+    }
+  ]
+};
+
+    const SUBGRADES = {
+      low: ["小一", "小二"],
+      mid: ["小三", "小四", "小五", "小六"],
+      junior: ["國一", "國二", "國三"]
+    };
+
+    const TIER_INFO = {
+      low: {
+        name: "國小低年級",
+        tone: "請用溫暖、鼓勵、短句且孩子好讀的繁體中文，關鍵數字與『多多少／少多少／合起來／剩下』用醒目色塊區分。",
+        defaultVisual: "可愛且數量 100% 精準的 SVG 具象圖示（十格陣湊十法、對齊積木條、數線青蛙跳格或可撥動指針鐘面）。",
+        defaultControl: "大按鈕點擊操作（>=44px）＋重播動畫按鈕",
+        palette: "暖紙米白底(#FFFBF5)、琥珀橘主色(#EA580C)、天空藍對比(#2563EB)、薄荷綠答對(#0D9488)、玫紅提示(#E11D48)"
+      },
+      mid: {
+        name: "國小中高年級",
+        tone: "請用清晰有條理的教學口吻，明確提醒單位換算、基準量變化與幾何『高／半徑』等常見陷阱。",
+        defaultVisual: "精準比例計算的 SVG 動態圖解（逐段生長線段圖、可切塊移出的分數條、剪貼平移幾何動畫或雙車速率進度條）。",
+        defaultControl: "雙視角切換按鈕／參數滑桿＋重播動畫按鈕",
+        palette: "柔白灰底(#F4F8FA)、青綠主色(#0D9488)、琥珀重點(#D97706)、靛藍對比(#4F46E5)、玫紅陷阱(#E11D48)"
+      },
+      junior: {
+        name: "國中",
+        tone: "請維持邏輯嚴謹但友善的引導語氣，一步一步建立代數推演、函數變換觀察與幾何證明思維。",
+        defaultVisual: "精準可操作的數學視覺模型（動態等臂天平、含格線與滑桿的直角坐標平面、逐步亮起的虛線輔助線，或剛體旋轉縮放三角形）。",
+        defaultControl: "滑桿（range input）即時變形＋輔助線逐步解鎖按鈕",
+        palette: "冷白書卷底(#F5F7FC)、靛藍主色(#4338CA)、青綠驗證(#0D9488)、琥珀重點(#D97706)、玫紅錯誤(#E11D48)"
+      }
+    };
+
+    const STYLE_DESC = {
+      playful: "視覺風格：溫暖手繪教學感（圓角卡片、柔和陰影、圖示親和、重點數字加底色高亮，字體清朗易讀）。",
+      lab: "視覺風格：互動數學實驗室（精密格線、動態參數儀表板、滑桿即時連動數值標籤、重播/暫停/還原完整控制列）。",
+      minimal: "視覺風格：極簡低干擾（留白充足、每頁只呈現單一圖形與單一問句、只保留 3 個關鍵語意色，降低視覺負荷）。",
+      theater: "視覺風格：四幕劇場藍橘方格紙（頂部藍標題列 #2563EB＋黃底進度膠囊 #FACC15、淡黃題目區 #FEFCE8、三色圖例：藍 #2563EB 已知量 / 橘 #EA580C 變化提示 / ? 未知量、白底疊加 #EEF2F7 細方格紙 SVG 舞台）。"
+    };
+
+    const HINT_DESC = {
+      gentle: "提示策略：溫柔拆解（答錯或提示時把該步驟切得更細，直接高亮圖形對應區域並用數數或生活比喻陪推算）。",
+      socratic: "提示策略：蘇格拉底反問（答錯或提問時絕不直接給修正答案，改用圖形虛線框閃爍高亮提示，反問一個小問題讓學生自己發現）。",
+      challenge: "提示策略：挑戰思考（只亮起最小關鍵線索與對應已知條件，引導學生獨立列式與驗證）。"
+    };
+
+    const RESCUE_PACK = [
+      {
+        id: "fixtheater",
+        isTheater: true,
+        name: "🎭 劇場標籤壓線／同幕暴雷修復",
+        sub: "拉開膠囊與虛線框 >=12px 間距、提問幕改回 = ? 不暴雷",
+        text: "圖形中標籤壓到虛線框或出現同幕暴雷。請做以下修復：① 把所有膠囊標籤與虛線框／數線／相鄰膠囊之間拉開至少 12px 安全間距，文字統一加 text-anchor='middle' ② 檢查每一幕底部提示卡：凡是該幕正在提問的數值，圖上膠囊與標籤必須先顯示「= ?」，直到下一幕才揭曉答案 ③ 維持五鍵播放列單行橫排不掉行，並只輸出完整修復版單檔 HTML。"
+      },
+      {
+        id: "cont",
+        name: "✂️ 輸出到一半斷掉了",
+        sub: "無縫接續剛才截斷的那一行，不從頭浪費額度",
+        text: "你剛才的程式碼輸出被截斷了。請直接從斷掉的那一行往後繼續輸出剩下的程式碼，直到 </html> 結束，不要重新開場或重複前面已經寫過的段落。"
+      },
+      {
+        id: "fixbug",
+        name: "🛠️ 網頁白畫面／按鈕沒反應",
+        sub: "檢查 JS 語法、ID 對應、括號與 SVG 命名空間",
+        text: "剛才生成的單檔 HTML 打開後畫面異常或按鈕沒有反應。請逐項自我檢查：① 是否有未閉合的引號／括號／標籤 ② getElementById 的每個 ID 是否都真實存在 ③ SVG 元素是否正確使用 document.createElementNS('http://www.w3.org/2000/svg', tag) ④ 點擊事件有無報錯。找出原因後，請直接輸出精簡但完整可獨立運作的修復版單檔 HTML。"
+      },
+      {
+        id: "fixsvg",
+        name: "📐 圖形裁切／文字重疊跑版",
+        sub: "放大 viewBox 安全留白、錯開標籤、手機不換行",
+        text: "剛才 SVG 圖形有文字重疊、邊緣裁切或手機上按鈕換行跑版。請做以下排版修復：① 加大 SVG viewBox 四周留白（至少 20px 安全邊距），確保所有圖形與文字座標都在範圍內 ② 為文字加上 text-anchor='middle' 與足夠行距，避開圖形邊線 ③ 選項與播放列按鈕維持單行橫向並排不換行 ④ 重新輸出完整 HTML。"
+      },
+      {
+        id: "upgrade",
+        name: "✨ 動畫太陽春 → 升級 Pro 質感",
+        sub: "補上雙表徵同步、平滑過渡動畫、滑桿與重播鍵",
+        text: "請把剛才的解題網頁升級到 Pro 級視覺教學水準，但保持零外部依賴單檔 HTML：① 加入「雙表徵同步動畫」（左/上具象圖形變化時，右/下分數條、數線或方程式同步變色聯動）② 加入平滑 CSS transition / SVG stroke-dashoffset 動態描線動畫 ③ 加入「重播動畫」與至少 1 個互動控制（滑桿或視角切換鈕）④ 答錯或重點處觸發 SVG 動態虛線框高亮提示。"
+      },
+      {
+        id: "reverify",
+        name: "🔍 懷疑算錯或看錯題目數字",
+        sub: "逐字重讀圖片、驗算兩遍後同步修正動畫比例",
+        text: "請停下來重新逐字檢查我最初上傳的題目圖片，確認所有數字、負號、分數線、小數點、單位與幾何頂點標籤。接著用兩種獨立方法重新驗算一遍。若有發現錯誤，請明確指出哪裡原本看錯或算錯，再輸出所有比例與文字都已修正的完整單檔 HTML。"
+      }
+    ];
+
+    const state = {
+      tier: "mid",
+      subgrade: "小五",
+      category: "全部",
+      search: "",
+      selectedIds: [],
+      mode: "twoturn",
+      theaterTurns: 2,
+      theaterSec: 2.8,
+      hint: "socratic",
+      style: "playful",
+      proBoost: true,
+      activeTurn: 1,
+      targetPos: "",
+      extraNote: "",
+      verifyFirst: true,
+      noSpoiler: true,
+      safeSvg: true,
+      editedTurn1: false,
+      editedTurn2: false,
+      customTurn1: "",
+      customTurn2: ""
+    };
+
+    // Load saved prefs (v3 with graceful fallback from v2)
+    try {
+      const saved = JSON.parse(localStorage.getItem("math_prompt_v3_prefs") || localStorage.getItem("math_prompt_v2_prefs") || "null");
+      if (saved && SUBGRADES[saved.tier]) {
+        state.tier = saved.tier;
+        state.subgrade = saved.subgrade || SUBGRADES[saved.tier][0];
+        if (["theater", "twoturn", "html", "chatvisual", "voice"].includes(saved.mode)) state.mode = saved.mode;
+        if ([1, 2].includes(saved.theaterTurns)) state.theaterTurns = saved.theaterTurns;
+        if ([2.2, 2.8, 3.6].includes(saved.theaterSec)) state.theaterSec = saved.theaterSec;
+        if (["gentle", "socratic", "challenge"].includes(saved.hint)) state.hint = saved.hint;
+        if (["playful", "lab", "minimal", "theater"].includes(saved.style)) state.style = saved.style;
+        if (typeof saved.proBoost === "boolean") state.proBoost = saved.proBoost;
+      }
+    } catch (e) {}
+
+    function savePrefs() {
+      try {
+        localStorage.setItem("math_prompt_v3_prefs", JSON.stringify({
+          tier: state.tier,
+          subgrade: state.subgrade,
+          mode: state.mode,
+          theaterTurns: state.theaterTurns,
+          theaterSec: state.theaterSec,
+          hint: state.hint,
+          style: state.style,
+          proBoost: state.proBoost
+        }));
+      } catch (e) {}
+    }
+
+    // Elements
+    const body = document.body;
+    const proBoostChk = document.getElementById("proBoostChk");
+    const tierBtns = document.querySelectorAll("[data-tier].seg-btn");
+    const tierBadge = document.getElementById("tierBadge");
+    const subgradeRow = document.getElementById("subgradeRow");
+    const catRow = document.getElementById("catRow");
+    const qList = document.getElementById("qList");
+    const searchInput = document.getElementById("searchInput");
+    const recommendBtn = document.getElementById("recommendBtn");
+    const selectedTray = document.getElementById("selectedTray");
+    const selCountBadge = document.getElementById("selCountBadge");
+    const bottomCount = document.getElementById("bottomCount");
+    const clearSelBtn = document.getElementById("clearSelBtn");
+    const modeRow = document.getElementById("modeRow");
+    const theaterPanel = document.getElementById("theaterPanel");
+    const theaterTurnsRow = document.getElementById("theaterTurnsRow");
+    const theaterSecRow = document.getElementById("theaterSecRow");
+    const hintRow = document.getElementById("hintRow");
+    const styleRow = document.getElementById("styleRow");
+    const targetPosInput = document.getElementById("targetPosInput");
+    const extraNoteInput = document.getElementById("extraNoteInput");
+    const verifyFirstChk = document.getElementById("verifyFirstChk");
+    const noSpoilerChk = document.getElementById("noSpoilerChk");
+    const safeSvgChk = document.getElementById("safeSvgChk");
+    const turnTabs = document.getElementById("turnTabs");
+    const turnExplain = document.getElementById("turnExplain");
+    const promptOutput = document.getElementById("promptOutput");
+    const promptLenText = document.getElementById("promptLenText");
+    const promptModeBadge = document.getElementById("promptModeBadge");
+    const copyBtn = document.getElementById("copyBtn");
+    const bottomCopyBtn = document.getElementById("bottomCopyBtn");
+    const resetPromptBtn = document.getElementById("resetPromptBtn");
+    const jumpOutputBtn = document.getElementById("jumpOutputBtn");
+    const outputSection = document.getElementById("outputSection");
+    const rescueGrid = document.getElementById("rescueGrid");
+    const topBtn = document.getElementById("topBtn");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function getCurrentList() { return QUESTIONS[state.tier] || []; }
+    function getSelectedObjects() {
+      const list = getCurrentList();
+      return state.selectedIds.map(id => list.find(q => q.id === id)).filter(Boolean);
+    }
+
+    function isTwoTurnActive() {
+      return state.mode === "twoturn" || (state.mode === "theater" && state.theaterTurns === 2);
+    }
+
+    function renderSubgrades() {
+      const list = SUBGRADES[state.tier];
+      if (!list.includes(state.subgrade)) {
+        state.subgrade = list[Math.min(2, list.length - 1)] || list[0];
+      }
+      subgradeRow.innerHTML = "";
+      list.forEach(sg => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn" + (state.subgrade === sg ? " active" : "");
+        btn.textContent = sg;
+        btn.addEventListener("click", () => {
+          state.subgrade = sg;
+          savePrefs();
+          renderSubgrades();
+          syncOutput();
+        });
+        subgradeRow.appendChild(btn);
+      });
+    }
+
+    function renderCategories() {
+      const list = getCurrentList();
+      const cats = ["全部", ...Array.from(new Set(list.map(q => q.cat)))];
+      if (!cats.includes(state.category)) state.category = "全部";
+      catRow.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (state.category === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.category = cat;
+          renderCategories();
+          renderQuestions();
+        });
+        catRow.appendChild(btn);
+      });
+    }
+
+    function renderSelectedTray() {
+      const selected = getSelectedObjects();
+      selCountBadge.textContent = "已選 " + selected.length + " / 3";
+      bottomCount.textContent = String(selected.length);
+      selectedTray.innerHTML = "";
+      if (selected.length === 0) {
+        const span = document.createElement("span");
+        span.className = "sel-empty";
+        span.textContent = "點選下方問題（最多複選 3 題，也可不選直接產生通用版）";
+        selectedTray.appendChild(span);
+        return;
+      }
+      selected.forEach(q => {
+        const chip = document.createElement("span");
+        chip.className = "sel-chip";
+        const t = document.createElement("span");
+        t.textContent = q.label;
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.setAttribute("aria-label", "移除 " + q.label);
+        rm.textContent = "×";
+        rm.addEventListener("click", () => toggleQuestion(q.id));
+        chip.appendChild(t);
+        chip.appendChild(rm);
+        selectedTray.appendChild(chip);
+      });
+    }
+
+    function renderQuestions() {
+      const kw = state.search.trim().toLowerCase();
+      const list = getCurrentList().filter(q => {
+        if (state.category !== "全部" && q.cat !== state.category) return false;
+        if (!kw) return true;
+        return [q.label, q.cat, q.visual, q.note, q.primitives, q.trap, q.control].join(" ").toLowerCase().includes(kw);
+      });
+
+      tierBadge.textContent = "共 " + getCurrentList().length + " 題含藍圖";
+      qList.innerHTML = "";
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "padding:18px;text-align:center;color:#64748B;font-size:13px;";
+        empty.textContent = "找不到符合關鍵字的問題，試試清除搜尋詞。";
+        qList.appendChild(empty);
+        return;
+      }
+
+      list.forEach(q => {
+        const isSel = state.selectedIds.includes(q.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-item" + (isSel ? " selected" : "");
+        btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+
+        const check = document.createElement("div");
+        check.className = "q-check";
+        check.textContent = "✓";
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "q-body";
+        const lbl = document.createElement("div");
+        lbl.className = "q-label";
+        lbl.textContent = q.label;
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        const catTag = document.createElement("span");
+        catTag.className = "q-cat-tag";
+        catTag.textContent = q.cat;
+        const proTag = document.createElement("span");
+        proTag.className = "q-pro-tag";
+        proTag.textContent = "互動：" + q.control.slice(0, 14) + (q.control.length > 14 ? "…" : "");
+        const visTag = document.createElement("span");
+        visTag.textContent = q.visual;
+
+        meta.appendChild(catTag);
+        meta.appendChild(proTag);
+        meta.appendChild(visTag);
+        bodyDiv.appendChild(lbl);
+        bodyDiv.appendChild(meta);
+        btn.appendChild(check);
+        btn.appendChild(bodyDiv);
+        btn.addEventListener("click", () => toggleQuestion(q.id));
+        qList.appendChild(btn);
+      });
+    }
+
+    function toggleQuestion(id) {
+      const idx = state.selectedIds.indexOf(id);
+      if (idx >= 0) {
+        state.selectedIds.splice(idx, 1);
+      } else {
+        if (state.selectedIds.length >= 3) {
+          showToast("最多同時選擇 3 題，確保動畫聚焦不混亂！");
+          return;
+        }
+        state.selectedIds.push(id);
+      }
+      state.editedTurn1 = false;
+      state.editedTurn2 = false;
+      renderSelectedTray();
+      renderQuestions();
+      syncOutput();
+    }
+
+    function buildVisualSpecBlock(selected, info, forTheater) {
+      const lines = [];
+      if (selected.length > 0) {
+        lines.push("【學生最卡關的問題】");
+        selected.forEach((q, i) => lines.push((i + 1) + ". " + q.label));
+        lines.push("");
+        lines.push(forTheater ? "【中層 SVG 舞台模型規格（藍 #2563EB＝已知 / 橘 #EA580C＝變化）】" : "【Pro 級圖形與動畫工程藍圖】");
+        selected.forEach((q, i) => {
+          lines.push("▪ 模型 " + (i + 1) + "：" + q.visual);
+          lines.push("  - 視覺重點：" + q.note);
+          if (state.proBoost) {
+            lines.push("  - 參數化 SVG 繪圖積木：" + q.primitives);
+            lines.push("  - 動態物理與轉場：" + q.motion);
+            lines.push("  - 雙表徵同步：" + q.dualSync);
+            lines.push("  - 必考迷思陷阱（設計進其中一幕／關卡）：" + q.trap);
+            if (!forTheater) lines.push("  - 互動控制元件：" + q.control);
+          }
+        });
+      } else {
+        lines.push(forTheater ? "【中層 SVG 舞台模型規格（藍 #2563EB＝已知 / 橘 #EA580C＝變化）】" : "【Pro 級圖形與動畫工程藍圖】");
+        lines.push("▪ 請依題型自動選用最適合模型：" + info.defaultVisual);
+        if (state.proBoost) {
+          lines.push("  - 參數化繪圖：禁止手寫雜亂死座標，所有刻度、點位、比例、長度與角度必須用 JS 數學公式算出。");
+          lines.push("  - 雙表徵同步：具象圖形變化時，抽象算式／分數條／數線／坐標標籤必須同步變色聯動。");
+          if (!forTheater) lines.push("  - 互動控制：" + info.defaultControl + "。");
+        }
+      }
+      return lines;
+    }
+
+    function buildTheaterLayoutSpec() {
+      const lines = [];
+      lines.push("【一、固定版面結構（四幕式方格紙數學劇場，外層 max-width: 760px，圓角白卡＋柔和陰影）】");
+      lines.push("1. 頂部藍色標題列（#2563EB）：左側白底膠囊顯示「單元名稱」、中間白字粗體題目標題、右側黃底膠囊（#FACC15，深棕字）顯示「第 X 幕 / 共 4 幕」。");
+      lines.push("2. 淡黃色題目區（#FEFCE8）：完整題文（已知關鍵數字用 #2563EB 粗體上色）；若原題有選擇題，在下方橫排圓角白底黃框選項膠囊（支援點選試答，第 4 幕高亮正解）。");
+      lines.push("3. 藍色幕次副標＋三色圖例列：");
+      lines.push("   - 副標：「第 X 幕：橘色變化——（本幕重點）」");
+      lines.push("   - 緊接圖例：藍色線段「已知量（#2563EB）」、橘色線段「變化／步驟提示（#EA580C）」、橘色圓形問號「未知量」。");
+      lines.push("4. 淡方格紙 SVG 主舞台（白底疊加 #EEF2F7 細方格 CSS background-image，SVG 固定 viewBox='0 0 640 250' 或 '0 0 640 340'）：");
+      lines.push("   - 上層：橫排藍框淡藍底膠囊，放本題已知條件（最多 2～4 個）。");
+      lines.push("   - 中層：用 JS 數學公式精準繪製本題視覺模型，藍＝已知量、橘＝本幕變化與虛線提示框。");
+      lines.push("   - 下層（白底灰框圓角提示卡，可放在 SVG 正下方以確保手機清晰換行）：第 1 行橘色粗體（#EA580C）寫「橘色變化：核心公式或步驟」，第 2 行深色粗體寫一句引導提問。");
+      lines.push("5. 底部淡藍底控制列（#EFF6FF）：固定單行橫排 5 顆按鈕（白底「⏮ 上一幕」、綠底 #059669「▶ 播放」、黃底 #F59E0B「⏸ 暫停」、藍底 #2563EB「🔄 重播」、橘底 #EA580C「下一幕 ⏭」），手機窄螢幕維持 nowrap 不掉行。");
+      return lines;
+    }
+
+    function buildTheaterActsSpec() {
+      const lines = [];
+      lines.push("【二、四幕分鏡與防同幕暴雷規則】");
+      lines.push("- 將解題拆成 4 幕收進 `const ACTS = [...]` 陣列，共用單一繪圖函式 `renderAct(index)`（精簡資料驅動防輸出截斷）。");
+      lines.push("- 第 1 幕：只亮起藍色已知量與目標問號「?」，建立題意畫面。");
+      if (state.noSpoiler) {
+        lines.push("- 第 2 幕：加入第 1 個關鍵橘色變化並提出引導問句；**嚴禁同幕暴雷：本幕提示卡正在提問的數值，圖上膠囊與標籤必須先顯示「= ?」，直到第 3 幕才揭曉！**");
+      } else {
+        lines.push("- 第 2 幕：加入第 1 個關鍵橘色變化並呈現公式步驟提示。");
+      }
+      lines.push("- 第 3 幕：揭曉第 2 幕數值，並展開第 2 個關鍵推導（例如標準差、輔助線、基準量切換或等量消去），搭配動畫高亮。");
+      lines.push("- 第 4 幕：完整呈現最終結果、核心規則回顧與正確選項高亮。");
+      lines.push("- 播放控制：按「▶ 播放」自動每隔約 " + state.theaterSec + " 秒推進下一幕（含 CSS transition / SVG stroke-dashoffset 動畫）；按「⏸ 暫停」與手動切換幕次時確實清除計時器；「🔄 重播」從第 1 幕重新自動播放。");
+      return lines;
+    }
+
+    function buildSafeEngineeringBlock(info, forTheater) {
+      const lines = [];
+      lines.push("【免費版防爆＋SVG 零重疊硬性規範】");
+      lines.push("1. 單檔零依賴：純 HTML + CSS + SVG + Vanilla JS（禁用任何 CDN、外鏈字型、圖片 URL 或第三方套件），離線與手機皆可直接執行。");
+      lines.push("2. 精簡資料驅動架構（防止輸出截斷）：CSS 簡潔緊湊使用 CSS 變數；" + (forTheater ? "4 幕收進 `ACTS = [...]` 陣列共用 `renderAct()`。" : "3～4 關收進 `STAGES = [...]` 陣列共用 `renderStage()`。"));
+      lines.push("3. 手機直式優先與防換行：所有多欄按鈕列固定 `minmax(0, 1fr)` 且 `white-space: nowrap`、觸控友善高度；" + (forTheater ? "5 鍵播放列在手機寬度 360px 仍維持單行橫排。" : "3 選 1 按鈕維持單行 3 欄橫排。"));
+      if (state.safeSvg) {
+        lines.push("4. SVG 零裁切零重疊契約：動態 SVG 元素一律用 `document.createElementNS('http://www.w3.org/2000/svg', tag)` 建立；`viewBox` 四周留白 >= 20px；所有膠囊標籤與虛線框／數線／相鄰膠囊至少保持 12px 間距（避免文字蓋線或壓框）；文字統一加 `text-anchor='middle'`。");
+      }
+      if (!forTheater) {
+        lines.push("5. Pro 級動態與色彩：配色採用 " + info.palette + "；加入 CSS `transition` 平滑移動、`stroke-dashoffset` 動態描線、答錯時啟動虛線框閃爍高亮提示、答對才播放變化動畫並解鎖下一步，並附「↻ 重播動畫」按鈕。");
+      }
+      lines.push((forTheater ? "5" : "6") + ". 輸出前靜默自我檢查（不要把檢查過程印出）：確認算式與選項正確、所有 `getElementById` ID 完全匹配、括號引號閉合、無同幕暴雷。直接輸出完整 ```html ... ``` 單一程式碼區塊。");
+      return lines;
+    }
+
+    function buildTheaterPromptTurn1() {
+      const info = TIER_INFO[state.tier];
+      const selected = getSelectedObjects();
+      const lines = [];
+      lines.push("你是一位精通臺灣課綱與 SVG 動態視覺設計的頂尖數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
+      lines.push("我們要製作**「四幕式方格紙數學劇場」**互動播放器（藍 #2563EB＝已知量、橘 #EA580C＝變化／提示、?＝未知量、底部五鍵播放列）。為了讓免費版也能穩定做出 Pro 級零重疊畫面，我們採**「雙回合分工」**：這回合**先不要寫 HTML**！");
+      lines.push("");
+      if (state.targetPos.trim()) {
+        lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
+      }
+      lines.push(state.verifyFirst
+        ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、負號、分數線、小數點、單位與選擇題選項。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
+        : "【任務 1：識別題目】列出這題的核心已知條件、單位與選項。");
+      lines.push("【任務 2：雙重獨立驗算】用「兩種方法」交叉計算並標註正確答案，確認所有中間數字一致。");
+      lines.push("");
+      lines.push(...buildVisualSpecBlock(selected, info, true));
+      if (state.extraNote.trim()) {
+        lines.push("");
+        lines.push("【學生補充與想法】" + state.extraNote.trim());
+      }
+      lines.push("");
+      lines.push("【任務 3：規劃四幕分鏡與不重疊座標表（極簡條列）】");
+      lines.push("1. 頂部單元膠囊名稱、標題文字，以及上方藍框「已知條件膠囊」要放哪 2～4 個。");
+      lines.push("2. 中層 SVG 數學模型座標規劃（明確指定 `viewBox` 尺寸、上下層 y 座標區間，確保膠囊與虛線框／數線至少留白 12px 不壓線）。");
+      lines.push("3. 第 1～4 幕各自：副標 / 橘色公式變化 / 深色引導提問 / 該幕圖上哪些標籤顯示「= ?」（**確認提問幕絕不同幕暴雷！**）。");
+      lines.push("");
+      lines.push("輸出後請問我：「分鏡與數字確認無誤嗎？沒問題就貼上第 2 回合指令，我立刻為你生成四幕劇場 HTML！」然後停在這裡。");
+      return lines.join("\n");
+    }
+
+    function buildTheaterPromptTurn2() {
+      const info = TIER_INFO[state.tier];
+      const lines = [];
+      lines.push("分鏡與數字確認無誤！現在請把 **100% 輸出額度與注意力** 放在寫出零 Bug、零重疊、Pro 級質感的**「四幕式方格紙數學劇場」單檔互動 HTML**。");
+      lines.push("");
+      lines.push(...buildTheaterLayoutSpec());
+      lines.push("");
+      lines.push(...buildTheaterActsSpec());
+      lines.push("");
+      lines.push("【語氣與引導】" + info.tone + " " + HINT_DESC[state.hint]);
+      lines.push("");
+      if (state.proBoost) {
+        lines.push(...buildSafeEngineeringBlock(info, true));
+      } else {
+        lines.push("請產出純 HTML/CSS/SVG/JS 零外部依賴單檔，直接輸出完整 ```html ... ``` 區塊。");
+      }
+      return lines.join("\n");
+    }
+
+    function buildTheaterSingleTurn() {
+      const info = TIER_INFO[state.tier];
+      const selected = getSelectedObjects();
+      const lines = [];
+      if (state.targetPos.trim()) {
+        lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
+      }
+      lines.push(state.verifyFirst
+        ? "請先核對圖片中的【" + state.subgrade + "】數學題目、數字、符號與選項（若有模糊處請立刻停下問我，不要硬猜），確認清楚後在心裡用兩種方法驗算。"
+        : "請辨識圖片中的【" + state.subgrade + "】數學題目、條件與選項，在心裡用兩種方法驗算。");
+      lines.push("");
+      lines.push("接著請輸出一個**零外部依賴的單檔互動 HTML 教學播放器**（純 HTML + CSS + SVG + Vanilla JS，禁用任何 CDN），版面與互動嚴格模仿「四幕式方格紙數學劇場」：");
+      lines.push("");
+      lines.push(...buildTheaterLayoutSpec());
+      lines.push("");
+      lines.push(...buildVisualSpecBlock(selected, info, true));
+      if (state.extraNote.trim()) {
+        lines.push("");
+        lines.push("【學生補充與想法】" + state.extraNote.trim());
+      }
+      lines.push("");
+      lines.push(...buildTheaterActsSpec());
+      lines.push("");
+      lines.push("【語氣與引導】" + info.tone + " " + HINT_DESC[state.hint]);
+      lines.push("");
+      if (state.proBoost) {
+        lines.push(...buildSafeEngineeringBlock(info, true));
+      } else {
+        lines.push("請確保 SVG 元素用 createElementNS 建立、標籤與線段留白 >= 12px，直接輸出完整 ```html ... ``` 區塊。");
+      }
+      return lines.join("\n");
+    }
+
+    function buildPromptTurn1() {
+      if (state.mode === "theater") {
+        return state.theaterTurns === 2 ? buildTheaterPromptTurn1() : buildTheaterSingleTurn();
+      }
+
+      const info = TIER_INFO[state.tier];
+      const selected = getSelectedObjects();
+      const lines = [];
+
+      if (state.mode === "twoturn") {
+        lines.push("你是一位精通臺灣課綱與 SVG 動態視覺設計的頂尖數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
+        lines.push("為了讓品質達到 Pro 等級且絕不出錯，我們採用**「雙回合分工」**：這回合你**先不要寫 HTML 程式碼**，專心把題目核對、數學驗算、陷阱分析與 SVG 動畫腳本鎖定清楚！");
+        lines.push("");
+        if (state.targetPos.trim()) {
+          lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
+        }
+        lines.push(state.verifyFirst
+          ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、負號、分數線、小數點、單位與附圖條件。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
+          : "【任務 1：識別題目】列出這題的核心已知條件與單位。");
+        lines.push("【任務 2：雙重獨立驗算（放在給家長／老師核對的折疊區，不要寫進未來學生介面）】用「兩種獨立解法」交叉計算，確認所有中間數字與最終答案一致。");
+        if (state.noSpoiler) {
+          lines.push("【重要原則】未來給學生的互動頁面必須**隱藏最終答案**，通關後才揭曉完整解法。");
+        }
+        lines.push("");
+        lines.push(...buildVisualSpecBlock(selected, info, false));
+        if (state.extraNote.trim()) {
+          lines.push("");
+          lines.push("【學生補充與想法】" + state.extraNote.trim());
+        }
+        lines.push("");
+        lines.push("【任務 3：鎖定互動動畫腳本（極簡條列）】請用清楚條列寫出：");
+        lines.push("- SVG 畫布大小（如 `viewBox='0 0 420 260'`）與各物件座標區域規劃（留白 >=12px 確保不重疊）");
+        lines.push("- 3～4 個關卡的腳本（每關：提問句 / 3 個選項 / 答錯時的圖形高亮提示 / 答對後觸發的動畫變化 / 雙表徵同步數字）");
+        lines.push("- 這題最容易踩的 1 個迷思陷阱如何設計成其中一關");
+        lines.push("");
+        lines.push("輸出上述藍圖後，最後請問我：「題目與藍圖確認無誤嗎？沒問題就貼上第 2 回合指令，我立刻為你生成 Pro 級動畫網頁！」然後停在這裡。");
+        return lines.join("\n");
+      }
+
+      if (state.mode === "html") {
+        lines.push("你是一位精通臺灣課綱與 SVG 動態視覺設計的頂尖數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
+        if (state.targetPos.trim()) {
+          lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，忽略其他題目或紅筆舊算式。");
+        }
+        lines.push(state.verifyFirst
+          ? "【前置確認】請先用 3 行簡潔列出你讀到的題目、關鍵數字與單位（若有模糊請立刻停下詢問不要寫網頁）；確認清晰後，再在 HTML 頂端簡潔標示完整題文並先於心裡雙重驗算完所有比例。"
+          : "【讀題】辨識圖片中的數學題目與單位，並在心裡雙重驗算正確比例與數字。");
+        if (state.noSpoiler) {
+          lines.push("【禁止暴雷】互動介面必須隱藏最終答案，答對所有關卡後才顯示完整算式與答案回顧。");
+        }
+        lines.push("");
+        lines.push(...buildVisualSpecBlock(selected, info, false));
+        if (state.extraNote.trim()) {
+          lines.push("");
+          lines.push("【學生補充與想法】" + state.extraNote.trim());
+        }
+        lines.push("");
+        lines.push("【教學引導設定】");
+        lines.push("- " + info.tone);
+        lines.push("- " + HINT_DESC[state.hint]);
+        lines.push("- " + STYLE_DESC[state.style]);
+        if (state.proBoost) {
+          lines.push("");
+          lines.push(...buildSafeEngineeringBlock(info, false));
+        } else {
+          lines.push("- 請產出零外部依賴的單檔互動 HTML（含 CSS、SVG 動畫與 JS 問答），適合手機直式閱讀且按鈕 3 欄橫向並排。");
+        }
+        return lines.join("\n");
+      }
+
+      if (state.mode === "chatvisual") {
+        lines.push("你是一位擅長純文字＋結構化圖解的臺灣數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
+        lines.push("【免開網頁模式】請直接在對話視窗裡，打造**有如動畫分鏡般的視覺解題體驗**（不要只給純文字算式！）。");
+        if (state.targetPos.trim()) {
+          lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，忽略其他題目。");
+        }
+        lines.push(state.verifyFirst
+          ? "【第 1 步：核對題目】先列出讀到的完整題文、數字與單位（若模糊請先問我），確認後只進入第 1 個小關卡。"
+          : "【讀題確認】簡短複述題意後立即開始第 1 關引導。");
+        if (state.noSpoiler) {
+          lines.push("【禁止暴雷】一次只問 1 個小問題，等我回覆後才畫下一格分鏡並推進下一步。");
+        }
+        lines.push("");
+        lines.push(...buildVisualSpecBlock(selected, info, false));
+        if (state.extraNote.trim()) {
+          lines.push("");
+          lines.push("【學生補充與想法】" + state.extraNote.trim());
+        }
+        lines.push("");
+        lines.push("【對話圖解視覺規範（媲美動畫感）】");
+        lines.push("1. 每一步都先用**等寬程式碼區塊畫出精準 ASCII / Unicode 比例示意圖**（例如線段圖 `[██████|░░░]`、十格陣 `[● ● ● ● ○]`、天平平衡 `[2x + 3] === [11]`、數線跳格箭頭）。");
+        lines.push("2. 用「🎬 畫面變化：…」一句話描述物件怎麼移動／切塊／發亮，幫助學生在腦中播動畫。");
+        lines.push("3. 用 **A / B / C 三個簡短選項**讓我選，答錯時只高亮圖示提示再反問。");
+        lines.push("4. " + info.tone + " " + HINT_DESC[state.hint]);
+        lines.push("5. 全部通關後，再附上「完整分鏡回顧」與「避開陷阱小卡」。");
+        return lines.join("\n");
+      }
+
+      // voice mode
+      lines.push("接下來我會用 **Gemini Live 語音（或麥克風）** 邊看題目邊跟你對話，指導對象是【" + state.subgrade + "（" + info.name + "）】學生。");
+      if (state.targetPos.trim()) {
+        lines.push("請只專注在圖片中的「" + state.targetPos.trim() + "」，忽略其他題目。");
+      }
+      if (state.verifyFirst) {
+        lines.push("開口第一步：先用簡短口語唸出你看到的題目條件與數字，問我有沒有看錯，確認後再開始。");
+      }
+      if (state.noSpoiler) {
+        lines.push("絕對不要直接唸出最後答案，也不要一次講超過 3 句。");
+      }
+      lines.push("");
+      if (selected.length > 0) {
+        lines.push("【我卡關的地方】" + selected.map(q => q.label).join("；"));
+        lines.push("【口頭引導重點】" + selected.map(q => "引導我在紙上畫「" + q.visual + "」").join("；"));
+      } else {
+        lines.push("【口頭引導重點】請引導我在草稿紙上自己畫出最適合的圖形（如：" + info.defaultVisual + "）。");
+      }
+      if (state.extraNote.trim()) lines.push("【補充想法】" + state.extraNote.trim());
+      lines.push("");
+      lines.push("【語音互動規則】");
+      lines.push("1. 每次回覆控制在 2～3 句短口語，適合直接唸出來聽。");
+      lines.push("2. 用「你現在試著在紙上畫…，畫好跟我說看到了什麼？」的方式互動。");
+      lines.push("3. " + info.tone + " " + HINT_DESC[state.hint]);
+      return lines.join("\n");
+    }
+
+    function buildPromptTurn2() {
+      if (state.mode === "theater") {
+        return buildTheaterPromptTurn2();
+      }
+      const info = TIER_INFO[state.tier];
+      const selected = getSelectedObjects();
+      const lines = [];
+      lines.push("題目與藍圖確認無誤！現在請把 **100% 輸出額度與注意力** 放在寫出一個令人驚豔、Pro 級質感、**完全零 Bug** 的「單檔互動 HTML 數學解題網頁」。");
+      lines.push("");
+      lines.push("【互動與教學要求】");
+      lines.push("- 嚴格依照上一回合鎖定的題目數字、雙重驗算結果與 3～4 關腳本製作，**隱藏最終答案**直到全部關卡通關才顯示完整雙解法回顧。");
+      lines.push("- " + info.tone);
+      lines.push("- " + HINT_DESC[state.hint]);
+      lines.push("- " + STYLE_DESC[state.style]);
+      if (selected.length > 0) {
+        lines.push("- 必須實作對應的互動控制：" + selected.map(q => q.control).join("、") + "。");
+      } else {
+        lines.push("- 必須實作對應的互動控制：" + info.defaultControl + "。");
+      }
+      lines.push("");
+      if (state.proBoost) {
+        lines.push(...buildSafeEngineeringBlock(info, false));
+      } else {
+        lines.push("【程式要求】純 HTML/CSS/SVG/JS 零外部依賴單檔版，手機直式清晰不換行，含「重播動畫」與錯誤高亮提示。");
+      }
+      lines.push("");
+      lines.push("請直接輸出完整 ```html ... ``` 單一程式碼區塊（不要在中途插入長篇解說浪費輸出長度），讓我能一鍵預覽或下載存成 `.html` 直接在手機上玩！");
+      return lines.join("\n");
+    }
+
+    function syncTheaterUI() {
+      const isTheater = state.mode === "theater";
+      theaterPanel.classList.toggle("show", isTheater);
+      theaterTurnsRow.querySelectorAll(".seg-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.tturns) === state.theaterTurns);
+      });
+      theaterSecRow.querySelectorAll(".seg-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.tsec) === state.theaterSec);
+      });
+      copyBtn.classList.toggle("theater-primary", isTheater);
+      bottomCopyBtn.classList.toggle("theater-primary", isTheater);
+      turnExplain.classList.toggle("theater-exp", isTheater);
+      turnTabs.querySelectorAll(".turn-tab").forEach(t => {
+        t.classList.toggle("theater-tab", isTheater);
+      });
+    }
+
+    function syncOutput() {
+      syncTheaterUI();
+      const twoTurn = isTwoTurnActive();
+      const isTheater = state.mode === "theater";
+      turnTabs.style.display = twoTurn ? "grid" : "none";
+
+      if (twoTurn) {
+        turnTabs.querySelectorAll(".turn-tab").forEach(t => {
+          t.classList.toggle("active", Number(t.dataset.turn) === state.activeTurn);
+        });
+        if (state.activeTurn === 1) {
+          turnExplain.textContent = isTheater
+            ? "👉 劇場第 1 回合：上傳裁切單題圖＋這段指令，先核對數字、雙重驗算並規劃 4 幕藍橘方格紙分鏡（不浪費算力先寫爛程式）。"
+            : "👉 先上傳裁切單題圖＋這段第 1 回合，鎖死數字、雙重驗算、列出 SVG 座標與動畫腳本。";
+          promptOutput.value = state.editedTurn1 ? state.customTurn1 : buildPromptTurn1();
+          promptModeBadge.textContent = isTheater ? "🎭 劇場・第 1 回合（分鏡）" : "雙回合・第 1 回合（藍圖）";
+          copyBtn.textContent = isTheater ? "📋 複製劇場第 1 回合" : "📋 複製第 1 回合";
+          bottomCopyBtn.textContent = isTheater ? "📋 劇場第 1 回合" : "📋 複製第 1 回合";
+        } else {
+          turnExplain.textContent = isTheater
+            ? "👉 劇場第 2 回合：確認分鏡正確後，在同一個對話貼上這段，生成藍標題列＋淡黃題區＋方格紙 SVG＋五鍵播放列的完整 HTML！"
+            : "👉 確認 Gemini 讀的題目與藍圖正確後，在同一個對話貼上這段第 2 回合，集中 100% 輸出額度刻出 Pro 級動畫！";
+          promptOutput.value = state.editedTurn2 ? state.customTurn2 : buildPromptTurn2();
+          promptModeBadge.textContent = isTheater ? "🎭 劇場・第 2 回合（HTML）" : "雙回合・第 2 回合（生網頁）";
+          copyBtn.textContent = isTheater ? "📋 複製劇場第 2 回合" : "📋 複製第 2 回合";
+          bottomCopyBtn.textContent = isTheater ? "📋 劇場第 2 回合" : "📋 複製第 2 回合";
+        }
+      } else {
+        const modeNames = {
+          theater: "🎭 劇場・單回合直出",
+          html: "單回合互動網頁",
+          chatvisual: "純對話動畫分鏡",
+          voice: "Live 語音伴學"
+        };
+        turnExplain.textContent = isTheater
+          ? "👉 適合簡單清楚的單題：上傳題圖並一次貼上，直接輸出含「防同幕暴雷＋>=12px 間距」的四幕方格紙播放器！"
+          : state.mode === "html"
+            ? "👉 適合簡短清楚的題目，一貼上就同時驗題並生成防裁切、防截斷的單檔動畫網頁。"
+            : state.mode === "chatvisual"
+              ? "👉 不用下載或開預覽器！直接用精準 ASCII 圖解＋逐格分鏡帶學生一題一答。"
+              : "👉 開啟手機 Gemini Live 語音或相機時使用，強制每句不超過 3 句、引導手繪思考。";
+        promptOutput.value = state.editedTurn1 ? state.customTurn1 : buildPromptTurn1();
+        promptModeBadge.textContent = modeNames[state.mode];
+        copyBtn.textContent = isTheater ? "📋 複製劇場 Prompt" : "📋 一鍵複製 Prompt";
+        bottomCopyBtn.textContent = isTheater ? "📋 複製劇場 Prompt" : "📋 複製 Prompt";
+      }
+
+      promptLenText.textContent = "長度：" + promptOutput.value.length + " 字" + (state.proBoost ? "（已注入 Pro 強效指令）" : "");
+    }
+
+    function renderRescueKit() {
+      rescueGrid.innerHTML = "";
+      RESCUE_PACK.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "rescue-item" + (item.isTheater ? " rescue-theater" : "");
+        const info = document.createElement("div");
+        info.className = "rescue-info";
+        const name = document.createElement("div");
+        name.className = "rescue-name";
+        name.textContent = item.name;
+        const sub = document.createElement("div");
+        sub.className = "rescue-sub";
+        sub.textContent = item.sub;
+        info.appendChild(name);
+        info.appendChild(sub);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rescue-copy-btn";
+        btn.textContent = "複製指令";
+        btn.addEventListener("click", () => copyText(item.text, "已複製「" + item.name.replace(/^[^\s]+\s*/, "") + "」救援指令！"));
+        row.appendChild(info);
+        row.appendChild(btn);
+        rescueGrid.appendChild(row);
+      });
+    }
+
+    function switchTier(newTier) {
+      if (state.tier === newTier) return;
+      state.tier = newTier;
+      state.selectedIds = [];
+      state.category = "全部";
+      state.search = "";
+      searchInput.value = "";
+      state.editedTurn1 = false;
+      state.editedTurn2 = false;
+      body.setAttribute("data-tier", newTier);
+      tierBtns.forEach(b => b.classList.toggle("active", b.dataset.tier === newTier));
+      savePrefs();
+      renderSubgrades();
+      renderCategories();
+      renderSelectedTray();
+      renderQuestions();
+      syncOutput();
+    }
+
+    // Event bindings
+    proBoostChk.checked = state.proBoost;
+    proBoostChk.addEventListener("change", () => {
+      state.proBoost = proBoostChk.checked;
+      state.editedTurn1 = false;
+      state.editedTurn2 = false;
+      savePrefs();
+      syncOutput();
+      showToast(state.proBoost ? "⚡ 已開啟 Pro 級強效防錯指令" : "已切換為精簡版指令");
+    });
+
+    tierBtns.forEach(btn => btn.addEventListener("click", () => switchTier(btn.dataset.tier)));
+    searchInput.addEventListener("input", () => { state.search = searchInput.value; renderQuestions(); });
+
+    recommendBtn.addEventListener("click", () => {
+      const list = getCurrentList();
+      const cats = Array.from(new Set(list.map(q => q.cat))).sort(() => Math.random() - 0.5);
+      const picked = [];
+      for (const c of cats) {
+        if (picked.length >= 2) break;
+        const pool = list.filter(q => q.cat === c);
+        if (pool.length) picked.push(pool[Math.floor(Math.random() * pool.length)].id);
+      }
+      state.selectedIds = picked;
+      state.editedTurn1 = false;
+      state.editedTurn2 = false;
+      renderSelectedTray();
+      renderQuestions();
+      syncOutput();
+      showToast("已隨機挑選 2 題高頻卡點與 SVG 藍圖！");
+    });
+
+    clearSelBtn.addEventListener("click", () => {
+      state.selectedIds = [];
+      state.editedTurn1 = false;
+      state.editedTurn2 = false;
+      renderSelectedTray();
+      renderQuestions();
+      syncOutput();
+      showToast("已清除已選問題");
+    });
+
+    function bindGroup(rowEl, key, attr) {
+      rowEl.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset[attr] === state[key]);
+        btn.addEventListener("click", () => {
+          state[key] = btn.dataset[attr];
+          rowEl.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+          if (key === "mode") {
+            state.activeTurn = 1;
+            if (state.mode === "theater") {
+              state.style = "theater";
+              styleRow.querySelectorAll(".seg-btn").forEach(sb => {
+                sb.classList.toggle("active", sb.dataset.style === "theater");
+              });
+              showToast("🎭 已切換至「四幕劇場播放模式」！");
+            }
+          }
+          state.editedTurn1 = false;
+          state.editedTurn2 = false;
+          savePrefs();
+          syncOutput();
+        });
+      });
+    }
+    bindGroup(modeRow, "mode", "mode");
+    bindGroup(hintRow, "hint", "hint");
+    bindGroup(styleRow, "style", "style");
+
+    theaterTurnsRow.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.theaterTurns = Number(btn.dataset.tturns);
+        state.activeTurn = 1;
+        state.editedTurn1 = false;
+        state.editedTurn2 = false;
+        savePrefs();
+        syncOutput();
+      });
+    });
+
+    theaterSecRow.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.theaterSec = Number(btn.dataset.tsec);
+        state.editedTurn1 = false;
+        state.editedTurn2 = false;
+        savePrefs();
+        syncOutput();
+      });
+    });
+
+    turnTabs.querySelectorAll(".turn-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.activeTurn = Number(tab.dataset.turn);
+        syncOutput();
+      });
+    });
+
+    targetPosInput.addEventListener("input", () => { state.targetPos = targetPosInput.value; state.editedTurn1 = false; syncOutput(); });
+    extraNoteInput.addEventListener("input", () => { state.extraNote = extraNoteInput.value; state.editedTurn1 = false; syncOutput(); });
+    verifyFirstChk.addEventListener("change", () => { state.verifyFirst = verifyFirstChk.checked; state.editedTurn1 = false; syncOutput(); });
+    noSpoilerChk.addEventListener("change", () => { state.noSpoiler = noSpoilerChk.checked; state.editedTurn1 = false; state.editedTurn2 = false; syncOutput(); });
+    safeSvgChk.addEventListener("change", () => { state.safeSvg = safeSvgChk.checked; state.editedTurn1 = false; state.editedTurn2 = false; syncOutput(); });
+
+    promptOutput.addEventListener("input", () => {
+      if (isTwoTurnActive() && state.activeTurn === 2) {
+        state.editedTurn2 = true;
+        state.customTurn2 = promptOutput.value;
+      } else {
+        state.editedTurn1 = true;
+        state.customTurn1 = promptOutput.value;
+      }
+      promptLenText.textContent = "長度：" + promptOutput.value.length + " 字（已手動微調）";
+    });
+
+    resetPromptBtn.addEventListener("click", () => {
+      state.editedTurn1 = false;
+      state.editedTurn2 = false;
+      syncOutput();
+      showToast("已還原自動組合的 Prompt");
+    });
+
+    // Dual-mode copy (Clipboard API + textarea execCommand fallback for Google Sites iframe / iOS Safari)
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0;";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyText(text, successMsg) {
+      const cleaned = (text || "").trim();
+      if (!cleaned) return;
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(cleaned);
+          ok = true;
+        } catch (e) {
+          ok = fallbackCopy(cleaned);
+        }
+      } else {
+        ok = fallbackCopy(cleaned);
+      }
+      if (ok) {
+        showToast(successMsg);
+      } else {
+        promptOutput.focus();
+        promptOutput.select();
+        showToast("已全選文字，請長按或按 Ctrl+C 複製");
+      }
+    }
+
+    function copyCurrentPrompt() {
+      const twoTurn = isTwoTurnActive();
+      const msg = (twoTurn && state.activeTurn === 1)
+        ? "✅ 已複製第 1 回合！上傳題圖送出後，再回來複製第 2 回合"
+        : (twoTurn && state.activeTurn === 2)
+          ? "✅ 已複製第 2 回合！貼回同一個對話生出 Pro 級 HTML"
+          : "✅ 已複製 Prompt！去 Gemini 貼上並上傳題圖吧";
+      copyText(promptOutput.value, msg);
+    }
+
+    copyBtn.addEventListener("click", copyCurrentPrompt);
+    bottomCopyBtn.addEventListener("click", copyCurrentPrompt);
+    jumpOutputBtn.addEventListener("click", () => outputSection.scrollIntoView({ behavior: "smooth", block: "start" }));
+
+    window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > 360), { passive: true });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Apply initial theme & render
+    body.setAttribute("data-tier", state.tier);
+    tierBtns.forEach(b => b.classList.toggle("active", b.dataset.tier === state.tier));
+    renderSubgrades();
+    renderCategories();
+    renderSelectedTray();
+    renderQuestions();
+    renderRescueKit();
+    syncOutput();
+  </script>
+</body>
+</html>
