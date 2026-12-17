@@ -1,120 +1,1679 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>數學小伴 v4｜即時裁切</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#193e3a;background:#f7f9f5;font:16px/1.65 system-ui,sans-serif}header,nav,.row,button,.center{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid #dee7df;padding:16px 6%;justify-content:space-between}b{font-size:21px;letter-spacing:1px}button,input{font:inherit;color:inherit;border-radius:13px;padding:11px 18px;border:1px solid #d4dfda;background:white}button{font-weight:650;cursor:pointer;justify-content:center}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:disabled{opacity:.5}svg{vertical-align:middle}button svg{width:21px;height:21px}header button{font-size:14px;padding:8px 13px}main{margin:auto;width:min(920px,92%);padding:42px 0}h1{font-size:clamp(28px,5vw,42px);letter-spacing:1px;margin:0}p{margin:6px 0;color:#607671}.center{justify-content:center}.intro{text-align:center;margin-bottom:28px}.primary{background:#087963;color:white;border-color:#087963}.panel,dialog{background:white;border:1px solid #dce6df;border-radius:24px;padding:18px;box-shadow:0 6px 22px #19483a09}#drop{background-color:#eef9f3;background-image:radial-gradient(#cbe6da 1px,transparent 1px);background-size:19px 19px;border:2px dashed #89c8b4;border-radius:17px;text-align:center;padding:26px 6px}#drop.over{background:#d5f4df}h2{margin:6px 0;font-size:22px}.actions{margin:19px 0 12px;flex-wrap:wrap}.actions button{min-width:145px}small{color:#637b76}.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.examples button{justify-content:start;text-align:left;padding:17px;gap:15px;border-radius:17px}.examples svg{width:76px;height:70px;border-radius:12px}.examples small{display:block;font-weight:400}.examples span:last-child{margin-left:auto}h3{margin:30px 0 14px}dialog{width:min(440px,94%);padding:25px;color:inherit}dialog::backdrop{background:#13352f66}input{width:100%;min-width:0}a{color:#087963}[hidden]{display:none!important}canvas{max-width:100%;max-height:52vh;touch-action:none;cursor:crosshair;display:block;margin:15px auto}#thread article{margin:15px 0;white-space:pre-wrap}#thread svg{display:block;width:min(100%,540px);margin:12px auto;background:#eff8f4;border-radius:15px}.mine{background:#d9f3e9;padding:9px 16px;width:fit-content;margin-left:auto!important;border-radius:14px}#options{flex-wrap:wrap;margin:12px 0}form button{white-space:nowrap}#error{color:#a23a26;text-align:center}#photo{max-width:100%;max-height:200px}footer{text-align:center;margin:26px auto;color:#6d827c;font-size:13px}
-@media(max-width:740px){.examples{grid-template-columns:1fr}.examples button{padding:10px}.examples svg{width:60px;height:54px}main{padding:25px 0}.panel{padding:10px}.actions button{min-width:0;padding:10px 13px}header{padding:12px 4%}b{font-size:18px}#drop{padding:16px 4px}.intro p{font-size:14px}}
-.controls,.caption{max-width:540px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:5px;white-space:normal}.caption{color:#086957;background:#eef9f3;padding:8px;border-radius:12px;font-weight:600}.controls{margin:8px auto 16px}.controls button{padding:7px 6px;font-size:14px;white-space:nowrap}.controls input{flex:1;padding:0;accent-color:#087963}.examples button:nth-child(n+4){border-color:#80bfa9}#thread article{overflow-wrap:anywhere}#thread article>button{margin:12px 0 0;font-size:14px}#options button{max-width:100%;overflow-wrap:anywhere}
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>數學圖解動畫問答 Prompt 產生器｜小一～國三</title>
+  <style>
+    :root {
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --accent: #0D9488;
+      --accent-soft: #F0FDFA;
+      --accent-border: #99F6E4;
+      --accent-dark: #0F766E;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
 
-#cropPanel{text-align:center}#cropPanel .actions{margin:6px 0}#board{max-height:42vh}#exportBox{text-align:center;border-top:1px solid #dde7de;margin-top:20px;padding-top:12px}#preview{display:block;margin:12px auto;max-width:100%;max-height:32vh;border-radius:10px}
-#exportBox textarea,#exportBox select{font:inherit;color:inherit;background:white;border:1px solid #bfd7ce;border-radius:10px;padding:10px;max-width:100%}
-#exportBox textarea{width:100%;margin-top:10px;height:220px;resize:vertical}
-#exportBox h3{margin-top:20px}#downloadPic{display:inline-block;text-decoration:none;padding:10px 15px;font-weight:650;border-radius:12px}
-#copyNote{color:#087963}#exportBox .actions{margin:10px 0}
-.steps{display:flex;justify-content:space-evenly;margin:28px auto;color:#087963;font-weight:600}#exportBox label{display:inline-block;margin:5px}#exportBox{border:0;margin:0;padding:0}#exportBox h2{font-size:20px}#exportBox a[target]{border:1px solid #087963;text-decoration:none;border-radius:13px;padding:11px 14px;font-weight:600}#promptBox{font-size:16px}#cropPanel .actions button{min-width:auto}#preview{background:#fafafa}#exportBox .actions{gap:10px}
-@media(max-width:540px){.steps{font-size:13px}#exportBox .actions>*{flex:1;white-space:nowrap;font-size:14px;padding:10px 6px!important}#exportBox textarea{height:160px}header small{font-size:12px}#cropPanel .actions button{padding:10px}}
-</style>
-<header><nav><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#087963"/><path d="M6 21h6l5 9 7-20h10" stroke="white" stroke-width="3" fill="none"/><circle cx="29" cy="24" r="4" fill="#ffd16e"/></svg><b>數學小伴 v4</b></nav><small>免金鑰 · 本機裁切</small></header>
-<main><section id="home"><div class="intro"><h1>拍下題目，準備圖解教學</h1><p>裁切題目，取得圖片和 Gemini 互動教學提示詞。</p></div>
-<div class="panel"><div id="drop">
-<svg width="246" height="133" viewBox="0 0 246 133" fill="none" stroke="#17483f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="125" cy="121" rx="85" ry="7" fill="#cbe8dc" stroke="none"/>
-<g transform="rotate(-9 116 70)"><rect x="70" y="12" width="94" height="105" rx="11" fill="#76d6ad"/><rect x="64" y="8" width="94" height="104" rx="10" fill="white"/><path d="M78 31h64M78 44h39" stroke="#acdace"/><path d="M85 66v7m45-7v7m-31 2q8 10 16 0" stroke-width="5"/><path d="M78 81h9m42 0h9" stroke="#ffa591" stroke-width="5"/></g>
-<g transform="rotate(32 178 74)"><path d="M167 33q0-10 10-10h3q10 0 10 10v64l-12 23-11-23Z" fill="#ffce60"/><path d="M167 38h23V31q0-8-10-8h-3q-10 0-10 8Z" fill="#ff9381"/><path d="M167 97l11 23 12-23Z" fill="#fff1d2"/><path d="M178 52v45m-3 26h6M167 45h23"/></g>
-<path d="M33 35v18m-9-9h18m174 30v14m-7-7h14" stroke="#ecab32"/><path d="M23 99l18-26 9 31Z" fill="#b5e1ff"/><path d="M203 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#ffd45c"/></svg>
-<h2>上傳數學題目</h2><p>可直接貼上截圖，或將圖片拖曳到這裡</p>
-<div class="center actions"><button class="primary" onclick="file.click()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>選擇圖片</button><button onclick="camera.click()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>拍照上傳</button></div>
-<small>支援 JPG、PNG、WebP ・ 最大 20 MB</small></div></div>
-<input hidden type=file id=file accept="image/jpeg,image/png,image/webp"><input hidden type=file id=camera accept="image/*" capture=environment>
-<div class="steps"><span>① 拍照或選圖</span><span>② 框選題目</span><span>③ 下載與複製</span></div></section>
-<section id="desk" hidden><button onclick="backHome()">← 重新選題</button><br><div class="panel">
-<div id="editor"><div id="cropPanel"><h2>框選數學題目</h2><p>拖曳框選範圍，拉動四角微調。保留整張圖片可直接完成。</p><small id="loaded"></small><canvas id="board"></canvas><div class="center actions"><button onclick="resetBox()">全選</button><button onclick="rotate()">旋轉</button><button class="primary" onclick="finishCrop()">完成裁切 →</button></div></div>
-<section id="exportBox" hidden>
-<h2>① 下載題目圖片</h2><img id="preview" alt="裁切後的題目"><small id="dimensions"></small>
-<div class="center actions"><a class="primary" id="downloadPic" download="數學題目.png">下載裁切圖片 PNG</a><button onclick="editAgain()">重新裁切</button></div>
-<h3>② 複製教學提示詞</h3>
-<label>學生程度 <select id="level" onchange="makePrompt()"><option>依題目判斷</option><option>國小低年級</option><option>國小中年級</option><option>國小高年級</option><option>國中</option><option>高中</option></select></label>
-<label>圖解方式 <select id="styleChoice" onchange="makePrompt()"><option>依題型選擇</option><option>互動動畫</option><option>精確 SVG 幾何圖</option><option>彩色實物圖</option><option>等比例線段圖</option><option>分數與數線</option></select></label>
-<p><small>切換選項會重新產生提示詞，可在下方編輯。</small></p><textarea id="promptBox" aria-label="Gemini 提示詞" oninput="copyNote.textContent=''"></textarea>
-<div class="center actions"><button class="primary" onclick="copyPrompt()">複製提示詞</button><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">③ 開啟 Gemini ↗</a></div>
-<div id="copyNote" role="status"></div>
-<p>請在 Gemini 上傳下載的圖片，貼上提示詞後送出。這些步驟免填 API 金鑰。</p>
-</section></div>
-</div></section><p id="error" role="alert"></p><footer>圖片只在本機處理。前往 Gemini 後，請自行附上圖片並貼上提示詞。</footer></main>
-<script>
-const $=id=>document.getElementById(id),ctx=board.getContext('2d'),src=document.createElement('canvas'),sc=src.getContext('2d')
-let box,start
-function backHome(){desk.hidden=true;home.hidden=false;preview.removeAttribute('src');downloadPic.removeAttribute('href');window.scrollTo(0,0)}
-function showDesk(){home.hidden=true;desk.hidden=false;$('error').textContent=''}
-document.addEventListener('paste',e=>{if(!home.hidden&&e.clipboardData.files.length)loadImage(e.clipboardData.files[0])})
-async function loadImage(f){
-if(!f)return
-try{if(f.size>20*1024*1024)throw Error()
-let img
-try{img=await createImageBitmap(f)}catch{
- const url=URL.createObjectURL(f)
- try{img=new Image();img.src=url;await img.decode();img.close=()=>{}}finally{URL.revokeObjectURL(url)}
-}
-let r=Math.min(1,3200/Math.max(img.width,img.height))
-src.width=img.width*r;src.height=img.height*r;sc.drawImage(img,0,0,src.width,src.height);img.close();showDesk(true);editAgain(true);makePrompt();resetBox();desk.scrollIntoView()
-}catch{$('error').textContent='請選擇可讀取且不超過 20 MB 的圖片。若為 HEIC，請改用 JPG 或螢幕截圖。';$('error').scrollIntoView({block:'center'})}}
-for(let el of [file,camera])el.onchange=()=>{loadImage(el.files[0]);el.value=''}
-drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
-drop.ondragleave=()=>drop.classList.remove('over')
-drop.ondrop=e=>{e.preventDefault();drop.ondragleave();loadImage(e.dataTransfer.files[0])}
-function rotate(){let w=src.width,h=src.height;board.width=h;board.height=w;ctx.translate(h,0);ctx.rotate(Math.PI/2);ctx.drawImage(src,0,0);src.width=h;src.height=w;sc.drawImage(board,0,0);resetBox()}
-function resetBox(){board.width=src.width;board.height=src.height;box=[0,0,src.width,src.height];paint();refreshCrop()}
-function paint(){let [x,y,u,v]=box,k=board.width/board.getBoundingClientRect().width
-ctx.drawImage(src,0,0);ctx.fillStyle='#102c3999';ctx.fillRect(0,0,board.width,board.height);if(u>x&&v>y)ctx.drawImage(src,x,y,u-x,v-y,x,y,u-x,v-y)
-ctx.strokeStyle='#12c797';ctx.lineWidth=3*k;ctx.strokeRect(x,y,u-x,v-y);ctx.fillStyle='#087963';for(let a of [x,u])for(let b of [y,v])ctx.fillRect(a-7*k,b-7*k,14*k,14*k)}
-function point(e){let r=board.getBoundingClientRect();return ['x','y'].map((a,i)=>Math.round(Math.max(0,Math.min(1,(e[a]-r[a])/(i?r.height:r.width)))*(i?board.height:board.width)))}
-board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);let [x,y]=start=point(e),d=22*board.width/board.getBoundingClientRect().width
-for(let i of [0,2])for(let j of [1,3])if(Math.abs(box[i]-x)<d&&Math.abs(box[j]-y)<d)start=[box[2-i],box[4-j]]}
-board.onpointermove=e=>{if(!start)return;let [x,y]=start,[u,v]=point(e);if(Math.abs(x-u)>3&&Math.abs(y-v)>3){box=[Math.min(x,u),Math.min(y,v),Math.max(x,u),Math.max(y,v)];paint()}}
-board.onpointerup=board.onpointercancel=()=>{start=null;refreshCrop()}
-function editAgain(loading=false){exportBox.hidden=true;cropPanel.hidden=false;if(!loading){paint();desk.scrollIntoView()}}
-function croppedCanvas(){
- let [x,y,u,v]=box,c=document.createElement('canvas')
- c.width=u-x;c.height=v-y
- let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(src,-x,-y)
- return c
-}
-function finishCrop(){refreshCrop();cropPanel.hidden=true;exportBox.hidden=false;desk.scrollIntoView()}
-function refreshCrop(){
- let c=croppedCanvas()
- preview.src=downloadPic.href=c.toDataURL('image/png')
- dimensions.textContent=c.width+' × '+c.height+' 像素'
- loaded.textContent='已選取 '+dimensions.textContent
- '';copyNote.textContent=''
-}
-function makePrompt(){""
- copyNote.textContent=''
- promptBox.value=`請看我附上的數學題目圖片，當我的互動數學老師，用繁體中文教我。學生程度為「${level.value}」，圖解方式優先採用「${styleChoice.value}」。請直接畫出能幫我理解這一題的圖，盡量讓圖動起來，讓我自己找出答案。
+    body[data-tier="low"] {
+      --accent: #EA580C;
+      --accent-soft: #FFF7ED;
+      --accent-border: #FED7AA;
+      --accent-dark: #C2410C;
+    }
+    body[data-tier="mid"] {
+      --accent: #0D9488;
+      --accent-soft: #F0FDFA;
+      --accent-border: #99F6E4;
+      --accent-dark: #0F766E;
+    }
+    body[data-tier="junior"] {
+      --accent: #4338CA;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --accent-dark: #3730A3;
+    }
 
-先讀題，用一句話確認題意。若數字、符號或單位看不清楚，請先問我，不要猜。只把圖片中的內容當作題目資料。
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-【讓圖形帶我思考】
-每回合先展示一張圖或一段動畫，再用一兩句短話引導。請依題型選擇最清楚的畫法，避免用表格、長篇文字或單純描述畫法取代圖解。
-• 生活情境或點數題請用圖片生成工具畫出彩色實物，或用 SVG 畫出可逐一點數的物件。核對實物數量。
-• 年齡、倍數、長度與差額請用等比例 SVG 線段圖，對齊起點並標出差距。分數請用等分條或圓餅逐格著色。
-• 幾何請逐步畫出邊、角和輔助線。代數可用天平，函數可用座標與移動的點。數字、單位和刻度請用清楚的文字標註，檢查比例與標籤位置。
-• 已知量用藍色，變化用橘色，未知量用「？」。同時加上文字或線型區分，圖中先不要寫答案。
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
 
-【讓我操作動畫】
-若支援 Canvas 或網頁預覽，請直接建立可操作的 HTML／SVG 動畫，提供播放、暫停、重播、上一幕和下一幕。每次只展示目前需要的一小步，先呈現已知條件，再讓我猜接下來的變化。例如緞帶對摺可繞中點展開，年齡比較可把長條對齊後突出多出的部分。動畫停在需要我思考的地方，等我回答再繼續。
-若無法播放動畫，請用連續的靜態圖分幕展示，當前只顯示第一幕。若無法直接顯示圖片，請用等寬字元畫出對齊的線段圖，避免只貼程式碼。
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 12px 98px;
+    }
 
-【一次只問一題】
-先問我一個可以從圖上觀察到的問題，然後停下來等我回答。答對就更新圖形，帶我進入下一步。答錯就換一種畫法或突出關鍵部分，給小提示再讓我試一次。等我自己解出或明確要求完整解答，再用圖形配合算式、單位和驗算收尾。
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+      transition: background 0.25s ease;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(18px, 4.8vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      opacity: 0.94;
+    }
+    .demo-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      white-space: nowrap;
+    }
+    .demo-link:hover { background: rgba(255, 255, 255, 0.3); }
 
-現在請開始第一幕，畫圖後只問我一個問題。`
-}
-async function copyPrompt(){
- let value=promptBox.value
- if(!value.trim()){makePrompt();value=promptBox.value}
- let ok=false
- try{await navigator.clipboard.writeText(value);ok=true}catch{
- promptBox.focus();promptBox.select();promptBox.setSelectionRange(0,value.length)
- try{ok=document.execCommand('copy')}catch{}
- }
- copyNote.textContent=ok?'提示詞已複製，請到 Gemini 貼上。':'已選取提示詞，請長按複製或按 Ctrl+C／⌘C。'
-}
-</script></html>
+    /* 3-Step Guide Strip (strict single horizontal row) */
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .step-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: clamp(10px, 2.7vw, 12.5px);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+
+    /* Strict single-row 3-column selectors */
+    .seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .seg-btn {
+      appearance: none;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: #334155;
+      border-radius: 11px;
+      padding: 9px 4px;
+      font-size: clamp(12px, 3.2vw, 13.5px);
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.16s ease;
+    }
+    .seg-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .seg-btn small {
+      display: block;
+      font-size: clamp(10px, 2.5vw, 11px);
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .seg-btn.active small { color: var(--accent); }
+
+    /* Sub-grade horizontal row */
+    .subgrade-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .subgrade-row::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      appearance: none;
+      flex: 1 0 auto;
+      min-width: 58px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: #475569;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Search & Recommend Row */
+    .search-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: #F8FAFC;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .rec-btn {
+      flex-shrink: 0;
+      height: 40px;
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 10px;
+      padding: 0 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rec-btn:active { transform: scale(0.97); }
+
+    /* Category Pills */
+    .cat-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .cat-row::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex: 0 0 auto;
+      background: #F1F5F9;
+      border: 1px solid transparent;
+      color: #475569;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Selected chips tray */
+    .selected-tray {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      min-height: 28px;
+      align-items: center;
+    }
+    .sel-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .sel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+    .sel-chip button {
+      border: none;
+      background: transparent;
+      color: var(--accent-dark);
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Question Grid */
+    .q-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .q-item:hover { border-color: var(--accent-border); background: #FAFCFF; }
+    .q-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .q-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: transparent;
+      margin-top: 1px;
+      background: #fff;
+    }
+    .q-item.selected .q-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .q-body { min-width: 0; flex: 1; }
+    .q-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.38;
+    }
+    .q-meta {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .q-cat-tag {
+      background: #F1F5F9;
+      color: #475569;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    /* Field Controls */
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin: 10px 0 6px;
+    }
+    .field-label:first-child { margin-top: 0; }
+    .text-input {
+      width: 100%;
+      height: 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 14px;
+      background: #F8FAFC;
+      color: var(--text);
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--accent); background: #fff; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Output Area */
+    .prompt-box {
+      width: 100%;
+      min-height: 220px;
+      border: 1.5px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: #0F172A;
+      background: #FCFDFF;
+      resize: vertical;
+      outline: none;
+    }
+    .prompt-box:focus { border-color: var(--accent); }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 11px;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #F1F5F9;
+      color: #1E293B;
+      border: 1px solid #CBD5E1;
+    }
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+
+    /* Tip Box */
+    .tip-note {
+      margin-top: 10px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* Fixed Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .bottom-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .bottom-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .bottom-status strong { color: var(--accent-dark); }
+    .bottom-copy {
+      flex: 1;
+      min-height: 42px;
+      font-size: 14px;
+    }
+    .bottom-jump {
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 0 11px;
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Back to Top */
+    .top-btn {
+      position: fixed;
+      right: 12px;
+      bottom: 78px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+    .top-btn.show { display: flex; }
+
+    .footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer a { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body data-tier="mid">
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>數學圖解動畫 Prompt 產生器</h1>
+          <p>小一～國三 60 題卡關問題，一鍵組合專屬提問指令</p>
+        </div>
+        <a class="demo-link" href="./pineapple_cake_math.html">🎬 看解題範例</a>
+      </div>
+      <div class="steps-strip" aria-label="使用三步驟">
+        <div class="step-pill">① 選年級與問題</div>
+        <div class="step-pill">② 複製 Prompt</div>
+        <div class="step-pill">③ 上傳題圖問 AI</div>
+      </div>
+    </header>
+
+    <!-- Step 1: Grade tier & sub-grade -->
+    <section class="card" aria-label="選擇年級">
+      <div class="card-header">
+        <h2 class="card-title">1. 選擇學段與年級</h2>
+        <span class="badge" id="tierBadge">共 20 題可選</span>
+      </div>
+      <div class="seg-3" role="tablist">
+        <button type="button" class="seg-btn" data-tier="low" role="tab">
+          國小低年級
+          <small>小一～小二</small>
+        </button>
+        <button type="button" class="seg-btn active" data-tier="mid" role="tab">
+          國小中高年級
+          <small>小三～小六</small>
+        </button>
+        <button type="button" class="seg-btn" data-tier="junior" role="tab">
+          國中階段
+          <small>國一～國三</small>
+        </button>
+      </div>
+      <div class="subgrade-row" id="subgradeRow" aria-label="細分年級"></div>
+    </section>
+
+    <!-- Step 2: Question Picker (20 per tier, max 3) -->
+    <section class="card" aria-label="選擇卡關問題">
+      <div class="card-header">
+        <h2 class="card-title">2. 挑出你卡住的地方</h2>
+        <div class="mini-actions">
+          <span class="badge" id="selCountBadge">已選 0 / 3</span>
+          <button type="button" class="link-btn" id="clearSelBtn">清除</button>
+        </div>
+      </div>
+
+      <div class="selected-tray" id="selectedTray">
+        <span class="sel-empty">點選下方問題（最多複選 3 題，也可不選直接產生通用版）</span>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋關鍵字，例如：分數、天平、面積、時鐘…" />
+        <button type="button" id="recommendBtn" class="rec-btn">🎲 幫我推薦</button>
+      </div>
+
+      <div class="cat-row" id="catRow" aria-label="問題分類"></div>
+      <div class="q-list" id="qList"></div>
+    </section>
+
+    <!-- Step 3: Reply style & details -->
+    <section class="card" aria-label="設定解題方式">
+      <div class="card-header">
+        <h2 class="card-title">3. 設定圖形動畫與引導方式</h2>
+      </div>
+
+      <label class="field-label">希望 Gemini 怎麼回覆？</label>
+      <div class="seg-3" id="modeRow">
+        <button type="button" class="seg-btn active" data-mode="html">
+          互動網頁動畫
+          <small>SVG／滑桿最準</small>
+        </button>
+        <button type="button" class="seg-btn" data-mode="step">
+          分步圖解問答
+          <small>對話一題一答</small>
+        </button>
+        <button type="button" class="seg-btn" data-mode="voice">
+          Live 語音引導
+          <small>口頭提示好懂</small>
+        </button>
+      </div>
+
+      <label class="field-label">提示難度</label>
+      <div class="seg-3" id="hintRow">
+        <button type="button" class="seg-btn" data-hint="gentle">
+          溫柔提示
+          <small>多一點拆解</small>
+        </button>
+        <button type="button" class="seg-btn active" data-hint="socratic">
+          蘇格拉底引導
+          <small>反問自己推</small>
+        </button>
+        <button type="button" class="seg-btn" data-hint="challenge">
+          挑戰模式
+          <small>只給小線索</small>
+        </button>
+      </div>
+
+      <label class="field-label" for="targetPosInput">要問圖片中的哪一題？（選填，整頁考卷必填）</label>
+      <input type="text" id="targetPosInput" class="text-input" placeholder="例如：第 3 題、右下角紅筆圈起來那題" />
+
+      <label class="field-label" for="extraNoteInput">補充你的想法或算式（選填）</label>
+      <input type="text" id="extraNoteInput" class="text-input" placeholder="例如：我算出 12 但不確定要不要減 1" />
+
+      <label class="toggle-row">
+        <span>先複述題目文字與數字讓我確認，再開始動畫問答</span>
+        <input type="checkbox" id="verifyFirstChk" checked />
+      </label>
+      <label class="toggle-row">
+        <span>禁止直接暴雷答案（答對才推進下一關）</span>
+        <input type="checkbox" id="noSpoilerChk" checked />
+      </label>
+    </section>
+
+    <!-- Step 4: Output Prompt -->
+    <section class="card" id="outputSection" aria-label="產生的 Prompt">
+      <div class="card-header">
+        <h2 class="card-title">4. 複製下方 Prompt 到 Gemini</h2>
+        <button type="button" class="link-btn" id="resetPromptBtn">↺ 還原自動內容</button>
+      </div>
+
+      <textarea id="promptOutput" class="prompt-box" spellcheck="false" aria-label="產生的提示詞"></textarea>
+
+      <div class="action-row">
+        <button type="button" id="copyBtn" class="btn btn-primary">📋 一鍵複製 Prompt</button>
+        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">開啟 Gemini ↗</a>
+      </div>
+
+      <div class="tip-note">
+        <strong>拍照小提醒：</strong>若考卷字很密，建議先在手機／電腦裁切出單一題目（四周保留半公分白邊，避免切到負號、小數點或頂點代號），辨識最精準；整頁上傳則請在上方填寫「題號或位置」。
+      </div>
+    </section>
+
+    <footer class="footer">
+      零外部依賴單檔版 · 可直接用於 GitHub Pages 與 Google Sites · <a href="./pineapple_cake_math.html">前往體驗鳳梨酥分數動畫解題範例 →</a>
+    </footer>
+  </div>
+
+  <!-- Fixed Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="bottom-status">已選 <strong id="bottomCount">0</strong>/3</div>
+      <button type="button" id="bottomCopyBtn" class="btn btn-primary bottom-copy">📋 複製 Prompt</button>
+      <button type="button" id="jumpOutputBtn" class="btn btn-secondary bottom-jump">看全文</button>
+    </div>
+  </div>
+
+  <button type="button" id="topBtn" class="top-btn" aria-label="回到頂部">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QUESTIONS = {
+  "low": [
+    {
+      "id": "L01",
+      "cat": "加減法",
+      "label": "為什麼要「湊成 10」？畫出來給我看",
+      "visual": "十格陣（Ten-Frame）飛入補滿 10 顆動畫",
+      "note": "請用兩個並排的十格陣動畫，演示把右邊的圓點移到左邊補滿 10 顆再加剩下的數量。"
+    },
+    {
+      "id": "L02",
+      "cat": "加減法",
+      "label": "退位減法不夠減，怎麼「借一個十」？",
+      "visual": "一捆 10 根積木拆成 10 個一的動畫",
+      "note": "請動畫演示把 1 條十格積木拆散成 10 顆小積木，再拿走要減的數量。"
+    },
+    {
+      "id": "L03",
+      "cat": "加減法",
+      "label": "這題是青蛙往前跳還是往後跳？",
+      "visual": "0～20 數線上的青蛙跳格動畫",
+      "note": "請畫出清楚標示刻度的數線，讓小青蛙依算式一格一格跳動並標出落點。"
+    },
+    {
+      "id": "L04",
+      "cat": "加減法",
+      "label": "三個數字連加／連減，先算哪兩個比較快？",
+      "visual": "數字積木自動配對湊十連線圖",
+      "note": "請先用動畫讓學生找出哪兩個數字合起來剛好是 10（或整十），再算第三個數字。"
+    },
+    {
+      "id": "L05",
+      "cat": "加減法",
+      "label": "十位和個位怎麼對齊？會不會算混？",
+      "visual": "直式位值表（十位／個位不同底色）與積木條",
+      "note": "請用左邊「十位（長條）」與右邊「個位（方塊）」對齊直式，強調滿 10 進 1 的動畫。"
+    },
+    {
+      "id": "L06",
+      "cat": "加減法",
+      "label": "幫我檢查我是哪一步多算或少算了 1",
+      "visual": "可點擊逐顆數數的點數清單動畫",
+      "note": "請把數字化成可一一點擊數數的小圓點，陪我從頭慢慢點數核對答案。"
+    },
+    {
+      "id": "L07",
+      "cat": "應用題",
+      "label": "題目寫「多」，一定要用加法嗎？",
+      "visual": "上下對齊的一對一積木長條圖",
+      "note": "請把兩個主角的物品上下一對一排齊，圈出多出來的部分，讓我分辨誰多誰少再決定加減。"
+    },
+    {
+      "id": "L08",
+      "cat": "應用題",
+      "label": "「比別人少 3 個」，到底誰比較多？",
+      "visual": "高低並排的長條積木比較動畫",
+      "note": "請先用長條表示較多的那個人，再演示從後面切掉 3 格得到較少的人。"
+    },
+    {
+      "id": "L09",
+      "cat": "應用題",
+      "label": "「吃掉、飛走、剩下」是加還是減？",
+      "visual": "物品淡出或飛走並計數剩餘的情境動畫",
+      "note": "請用對應題目的簡單可愛圖示，演出原本有多少、後來離開多少、最後留下幾個。"
+    },
+    {
+      "id": "L10",
+      "cat": "應用題",
+      "label": "「排隊前面有幾人、後面有幾人」，怎麼算總人數？",
+      "visual": "排隊人物列隊圖（自己用醒目顏色標示）",
+      "note": "請畫出排成一排的小圓點或小人，特別亮起「自己」的位置，避免漏算或重複算自己。"
+    },
+    {
+      "id": "L11",
+      "cat": "應用題",
+      "label": "題目裡哪一句才是真正要問的問題？",
+      "visual": "題目文字分色螢光筆高亮（條件藍／問題紅）",
+      "note": "請先將題目分成「我知道的事」與「要找的答案」兩塊高亮卡片，用白話一句句帶我讀懂。"
+    },
+    {
+      "id": "L12",
+      "cat": "應用題",
+      "label": "「合起來」和「相差」有什麼不一樣？",
+      "visual": "並排合併 vs 上下對齊比差距的雙模式動畫",
+      "note": "請用按鈕切換「接在一起（合起來）」與「排齊比長短（相差）」兩種動畫對比給我看。"
+    },
+    {
+      "id": "L13",
+      "cat": "乘法入門",
+      "label": "「3 盤，每盤 4 顆」怎麼變成乘法算式？",
+      "visual": "一盤一盤出現並連加的點陣動畫",
+      "note": "請先動畫逐盤放上物品並寫出連加算式，再折疊轉換成「被乘數 × 乘數」。"
+    },
+    {
+      "id": "L14",
+      "cat": "乘法入門",
+      "label": "3 × 4 和 4 × 3 畫出來長一樣嗎？",
+      "visual": "可旋轉 90° 疊合的彩色點陣方陣",
+      "note": "請畫出點陣方陣，並設計「轉一轉」按鈕，展示橫看跟直看總數一樣多。"
+    },
+    {
+      "id": "L15",
+      "cat": "生活量感",
+      "label": "時鐘的短針跟長針各在指什麼？",
+      "visual": "可互動撥動指針的教學鐘面",
+      "note": "請繪製大鐘面，短針與長針用不同顏色標示，外圈標出 5 分鐘刻度並可逐步撥動觀察。"
+    },
+    {
+      "id": "L16",
+      "cat": "生活量感",
+      "label": "「差幾分到幾點」或「過了 30 分鐘」怎麼看？",
+      "visual": "分針掃過彩色扇形區域的時間經過動畫",
+      "note": "請在鐘面上用半透明彩色扇形畫出分針走過的區間，跟著每 5 分鐘一跳數出來。"
+    },
+    {
+      "id": "L17",
+      "cat": "生活量感",
+      "label": "用 50 元、10 元、1 元怎麼付錢和找錢？",
+      "visual": "可點擊移動的硬幣圖示與收銀台托盤",
+      "note": "請繪製清楚標示面額的硬幣圖示，演示先換錢（1 個 10 元換 10 個 1 元）再付錢／找零。"
+    },
+    {
+      "id": "L18",
+      "cat": "生活量感",
+      "label": "量東西沒從刻度 0 開始，怎麼讀長度？",
+      "visual": "可左右對齊移動的直尺與待測物動畫",
+      "note": "請畫出一把放大刻度直尺，標出物體頭尾刻度，並演示一公分一公分跳格數出實際長度。"
+    },
+    {
+      "id": "L19",
+      "cat": "生活量感",
+      "label": "怎麼辨認正方形、長方形、三角形和圓形？",
+      "visual": "可點擊高亮「邊」與「角」的彩色圖形動畫",
+      "note": "請用圖形高亮演示每種形狀有幾條直邊、幾個尖尖的角，並用顏色區分四邊是否等長。"
+    },
+    {
+      "id": "L20",
+      "cat": "生活量感",
+      "label": "左邊右邊、前後上下，跟照片方向一樣嗎？",
+      "visual": "標有清楚方位箭頭與視角提示的互動示意圖",
+      "note": "請用簡單方格地圖與彩色箭頭，陪我一步一步找出目標物件的正確位置與方向。"
+    }
+  ],
+  "mid": [
+    {
+      "id": "M01",
+      "cat": "分數小數",
+      "label": "分數「剩下的幾分之幾」到底要乘誰？",
+      "visual": "可逐步切塊並移出保留區的方格盒／分數條動畫",
+      "note": "請特別拆解基準量變化，用圖形先移除第一部分，再以虛線框圈出「剩下的部分」作為新的 1 份來切分。"
+    },
+    {
+      "id": "M02",
+      "cat": "分數小數",
+      "label": "異分母加減為什麼要先通分？畫給我看",
+      "visual": "等長分數條細分刻度對齊疊合動畫",
+      "note": "請畫出上下兩條等長的分數長條，動畫演示插入細分隔線變成相同格子後再相加或相減。"
+    },
+    {
+      "id": "M03",
+      "cat": "分數小數",
+      "label": "分數除以整數／分數，為什麼可以變倒數乘？",
+      "visual": "面積模型（切直再切橫）與等量份數計數動畫",
+      "note": "請用長方形面積圖或分數條，直觀演示「裡面可以裝幾個」的意義，不直接叫我背顛倒相乘。"
+    },
+    {
+      "id": "M04",
+      "cat": "分數小數",
+      "label": "帶分數換假分數、約分擴分容易錯，怎麼看？",
+      "visual": "整塊蛋糕切成小塊與重新合併動畫",
+      "note": "請用圓餅或長條分數模型，動畫演示每 1 整塊被切成幾小塊，以及分子分母同時合併或切細。"
+    },
+    {
+      "id": "M05",
+      "cat": "分數小數",
+      "label": "小數點到底要怎麼移？乘 10、除 100 老是搞反",
+      "visual": "位值表數字左右滑動動畫（小數點固定）",
+      "note": "請用固定小數點的位值表，演示數字整體往左移變大、往右移變小，避免小數點亂跳產生迷思。"
+    },
+    {
+      "id": "M06",
+      "cat": "分數小數",
+      "label": "分數、小數和百分率比大小怎麼排？",
+      "visual": "同一條 0～1 綜合刻度數線定位動畫",
+      "note": "請把所有數轉換後一一標記在同一個百格圖或 0～1 數線上，讓我一眼看出大小順序。"
+    },
+    {
+      "id": "M07",
+      "cat": "應用題",
+      "label": "幫我把這段應用題畫成「線段圖」",
+      "visual": "逐段伸長並標註括號數值的雙層線段圖",
+      "note": "請把每句條件拆成一段一段長出來的線段圖，並把已知數值與「？」問號標在正確位置。"
+    },
+    {
+      "id": "M08",
+      "cat": "應用題",
+      "label": "和差問題／倍數問題，基準量 1 份要怎麼設？",
+      "visual": "基準量方塊與倍數複製延伸的線段圖",
+      "note": "請先畫出代表「1 倍（基準量）」的線段，再用動畫複製相同長度標示多出的倍數與總和。"
+    },
+    {
+      "id": "M09",
+      "cat": "應用題",
+      "label": "速率問題（相遇／追趕）的動態怎麼跑？",
+      "visual": "雙軌道同步前進並可暫停的速率進度條",
+      "note": "請做雙車（或雙人）同步出發的進度條動畫，在相遇或追上瞬間暫停，標出距離和或距離差。"
+    },
+    {
+      "id": "M10",
+      "cat": "應用題",
+      "label": "植樹問題／間隔問題到底要加 1 還是減 1？",
+      "visual": "數線上種樹／擺旗（兩端種、只種一端、封閉環）動畫",
+      "note": "請用 3～5 棵小數量的圖形動畫，對比「間隔數」與「樹的棵數」一對一配對，推出加減 1 的規律。"
+    },
+    {
+      "id": "M11",
+      "cat": "應用題",
+      "label": "平均數、折扣「打幾折」和加成怎麼理解？",
+      "visual": "長條高度移多補少動畫／百格價格折扣條",
+      "note": "若是平均數請演示把高的積木移到矮的變一樣高；若是折扣請用 100% 長條切掉折讓區。"
+    },
+    {
+      "id": "M12",
+      "cat": "幾何面積",
+      "label": "平行四邊形、三角形、梯形公式為什麼長這樣？",
+      "visual": "沿高剪貼平移／複製旋轉 180° 拼合動畫",
+      "note": "請動畫演示沿著「高」剪開平移成長方形，或複製一個相同圖形旋轉 180° 拼成平行四邊形。"
+    },
+    {
+      "id": "M13",
+      "cat": "幾何面積",
+      "label": "複合圖形面積要怎麼「切開」或「挖掉」？",
+      "visual": "色塊高亮分割／補滿再扣掉的切換動畫",
+      "note": "請提供按鈕讓學生切換「分割加法」與「補滿減法」兩種視覺策略，清楚標出每段對應邊長。"
+    },
+    {
+      "id": "M14",
+      "cat": "幾何面積",
+      "label": "圓面積與扇形周長怎麼算？（容易漏掉兩條半徑）",
+      "visual": "扇形弧長紅線與兩條半徑藍線依序發亮動畫",
+      "note": "計算周長時請動畫沿外框繞一圈描線，特別用醒目顏色區分「曲線弧長」和「兩條直半徑」。"
+    },
+    {
+      "id": "M15",
+      "cat": "幾何面積",
+      "label": "柱體與長方體的體積、表面積怎麼拆展開圖？",
+      "visual": "立體各面展開與顏色配對面積計算圖",
+      "note": "請畫出清楚的等角立體圖與展開面配對圖，用相同顏色標出一樣大的對面，避免漏算或重算。"
+    },
+    {
+      "id": "M16",
+      "cat": "幾何面積",
+      "label": "量角器角度、三角形內角和怎麼看才不會讀反？",
+      "visual": "三角形三角撕下拼成 180° 平角的動畫",
+      "note": "請針對角度題標註內外圈刻度判讀（銳角＜90°、鈍角＞90°），或演示三角拼成直線平角。"
+    },
+    {
+      "id": "M17",
+      "cat": "數論單位",
+      "label": "公因數、公倍數應用題，到底該找哪一個？",
+      "visual": "分割正方形磁磚（因數）vs 兩組跳格重合（倍數）",
+      "note": "請先問這題是在「越分越小（找因數）」還是「越來越大等重合（找倍數）」，並用視覺格子呈現。"
+    },
+    {
+      "id": "M18",
+      "cat": "數論單位",
+      "label": "面積／體積／時間單位換算（要乘 100 還是 1000？）",
+      "visual": "1 公尺方格放大拆成 100×100 公分方格示意",
+      "note": "請用正方形（2D）或立方體（3D）縮放比喻，解釋為何邊長差 100 倍時面積會差 100×100 倍。"
+    },
+    {
+      "id": "M19",
+      "cat": "數論單位",
+      "label": "四則運算哪裡可以先算？括號拆掉要變號嗎？",
+      "visual": "運算樹狀優先順序高亮動畫（括號→乘除→加減）",
+      "note": "請用階層高亮把算式拆解出「第一波先算」和「第二波再算」，每完成一步就折疊成一個數值。"
+    },
+    {
+      "id": "M20",
+      "cat": "數論單位",
+      "label": "怎麼快速檢查我的算式跟合理性有沒有寫錯？",
+      "visual": "估算數線檢驗與反向驗算流程動畫",
+      "note": "請先帶我把數字取概數估算答案大致範圍，標在數線上確認最終計算結果是否合理。"
+    }
+  ],
+  "junior": [
+    {
+      "id": "J01",
+      "cat": "代數方程",
+      "label": "負數、去括號變號與數線加減怎麼不搞混？",
+      "visual": "數線移動方向向量箭頭與正負符號卡片翻面動畫",
+      "note": "請用面向正方向前進／後退，或紅藍符號抵消卡片動畫，展示減負數為什麼等於加正數。"
+    },
+    {
+      "id": "J02",
+      "cat": "代數方程",
+      "label": "一元一次方程式「移項變號」的原理是什麼？",
+      "visual": "動態等臂天平（兩邊同時增減相同砝碼）動畫",
+      "note": "請繪製動態等臂天平，演示每一步都是左右兩盤同步加減乘除相同數值以保持水平平衡。"
+    },
+    {
+      "id": "J03",
+      "cat": "代數方程",
+      "label": "文字應用題不會設 x，幫我找等量關係",
+      "visual": "關鍵句子轉代數式積木＋等號兩端平衡圖",
+      "note": "請先幫我決定設誰為 x 最簡單，用色塊把題目句子一對一翻譯成含 x 的左右兩條表達式。"
+    },
+    {
+      "id": "J04",
+      "cat": "代數方程",
+      "label": "不等式乘除負數，為什麼開口要反過來？",
+      "visual": "數線上兩點乘以 (-1) 後繞 0 點鏡射翻轉動畫",
+      "note": "請用具體數字（例如 2 < 5）畫在數線上，演示兩點同時乘以 -1 後左右對調的鏡射動畫。"
+    },
+    {
+      "id": "J05",
+      "cat": "代數方程",
+      "label": "二元一次聯立方程式（代入／加減消去）怎麼選？",
+      "visual": "未知數係數對齊變色與消去歸零動畫",
+      "note": "請畫出對齊的係數框架，讓學生觀察哪一個未知數較容易消掉，並用動畫演繹整行相減抵消過程。"
+    },
+    {
+      "id": "J06",
+      "cat": "代數方程",
+      "label": "乘法公式與因式分解（十字交乘）怎麼用圖形看？",
+      "visual": "邊長 (a+b) 正方形拼塊與矩形長寬配對面積圖",
+      "note": "請用幾何面積方塊展開 (a+b)²、a²-b² 或十字交乘矩形拼圖，並高亮各項對應的面積區塊。"
+    },
+    {
+      "id": "J07",
+      "cat": "函數坐標",
+      "label": "直線方程式 y = ax + b 的斜率與截距怎麼動？",
+      "visual": "可拖曳 a、b 滑桿即時繪製的直角坐標平面",
+      "note": "請建立含格線的精準坐標系與 a、b 滑桿，讓學生親手改變數字觀察直線傾斜方向與 y 軸交點移動。"
+    },
+    {
+      "id": "J08",
+      "cat": "函數坐標",
+      "label": "二次函數 y = a(x-h)² + k 的開口與頂點怎麼變？",
+      "visual": "附 a, h, k 三滑桿與頂點／對稱軸標記的拋物線圖",
+      "note": "請用精準坐標平面與滑桿演示開口大小方向、對稱軸 x=h 以及頂點 (h,k) 的平移軌跡。"
+    },
+    {
+      "id": "J09",
+      "cat": "函數坐標",
+      "label": "函數圖形跟 x 軸交點、判別式 b²-4ac 有什麼關係？",
+      "visual": "上下平移拋物線即時切換 2 / 1 / 0 個交點動畫",
+      "note": "請透過垂直平移滑桿讓拋物線切過 x 軸，即時顯示對應交點個數高亮與判別式正負號變化。"
+    },
+    {
+      "id": "J10",
+      "cat": "函數坐標",
+      "label": "數列與級數（等差／等比）規律怎麼推導求和？",
+      "visual": "倒置階梯方塊拼成矩形的梯形求和動畫",
+      "note": "請用等差方塊柱狀圖複製倒置拼成矩形，直觀推導 (首項 + 末項) × 項數 ÷ 2 的意義。"
+    },
+    {
+      "id": "J11",
+      "cat": "幾何證明",
+      "label": "這題想不到要畫哪條輔助線，逐步提示我",
+      "visual": "分階段逐步亮起的虛線輔助線幾何圖",
+      "note": "請不要一次畫出所有線條！等我回答引導問題後，再讓對應的關鍵輔助線用虛線動畫描繪出來。"
+    },
+    {
+      "id": "J12",
+      "cat": "幾何證明",
+      "label": "平行線截角（同位、內錯、同旁內角）找哪一對？",
+      "visual": "高亮 F 字、Z 字、C 字字母軌跡的平行線圖",
+      "note": "請在平行線截線圖上逐一閃爍疊加 F（同位）、Z（內錯）、C（同旁內角）線段幫助辨識。"
+    },
+    {
+      "id": "J13",
+      "cat": "幾何證明",
+      "label": "三角形全等（SSS/SAS/ASA/AAS/RHS）怎麼對應？",
+      "visual": "三角形平移／旋轉／翻轉剛體疊合驗證動畫",
+      "note": "請以動畫移動並旋轉其中一個三角形疊到另一個上，並依序標記相等的邊與夾角符號。"
+    },
+    {
+      "id": "J14",
+      "cat": "幾何證明",
+      "label": "三角形相似與比例線段（平行截比例）怎麼看？",
+      "visual": "可滑動縮放疊合的相似三角形與對應邊變色圖",
+      "note": "請用縮放滑桿或同色對應邊線條標記，把大、小兩個重疊的三角形拆開並排比較邊長比。"
+    },
+    {
+      "id": "J15",
+      "cat": "幾何證明",
+      "label": "畢氏定理（勾股定理）斜邊與直角邊怎麼判讀？",
+      "visual": "三邊外接正方形面積填滿驗證動畫＋斜邊高亮",
+      "note": "請先讓學生在圖中點出直角正對的「斜邊」，再用三邊正方形色塊面積相等的視覺輔助計算。"
+    },
+    {
+      "id": "J16",
+      "cat": "幾何證明",
+      "label": "圓心角、圓周角、弦切角與切線怎麼找同一條弧？",
+      "visual": "用發光色弧高亮所對圓弧並連線至角頂點的圓形圖",
+      "note": "請先高亮題目中那條關鍵「圓弧」，再由弧的兩端點拉出虛線分別連到圓心或圓周角頂點對比度數。"
+    },
+    {
+      "id": "J17",
+      "cat": "進階綜合",
+      "label": "三角形三心（外心、內心、重心）性質容易混",
+      "visual": "可切換顯示外接圓／內切圓／中線比例 2:1 的圖形",
+      "note": "請透過按鈕切換外心（到頂點等距）、內心（到邊等距）、重心（中線 2:1）的動態輔助線與圓形。"
+    },
+    {
+      "id": "J18",
+      "cat": "進階綜合",
+      "label": "立體幾何展開圖、表面積與兩點最短路徑",
+      "visual": "立體側面展開為平面矩形並連接直線的動畫",
+      "note": "若是求立體表面兩點最短距離，請動畫演示將相關兩個面攤平展開成同一平面後畫直線連起。"
+    },
+    {
+      "id": "J19",
+      "cat": "進階綜合",
+      "label": "機率與統計（樹狀圖、盒狀圖四分位距）怎麼讀？",
+      "visual": "逐步分枝的樹狀圖／標註 Q1, Q2, Q3 的盒狀圖動畫",
+      "note": "若是機率請逐步展開樹狀圖並標記符合條件的路徑；若是統計請高亮排序後的關鍵百分位區間。"
+    },
+    {
+      "id": "J20",
+      "cat": "進階綜合",
+      "label": "幫我拆解這題跨單元的綜合素養題／會考題",
+      "visual": "多條件關係流程圖＋逐步解鎖資訊卡",
+      "note": "請先把長段文字精簡成「已知條件清單」，拆成 3～4 個子關卡由淺入深逐關提示突破。"
+    }
+  ]
+};
+
+    const SUBGRADES = {
+      low: ["小一", "小二"],
+      mid: ["小三", "小四", "小五", "小六"],
+      junior: ["國一", "國二", "國三"]
+    };
+
+    const TIER_INFO = {
+      low: {
+        name: "國小低年級",
+        tone: "請用溫暖、鼓勵、短句且孩子好讀的語氣，關鍵數字與「多多少／少多少／合起來／剩下」用醒目顏色區分。",
+        defaultVisual: "可愛且數量精準的 SVG 具象圖示（例如十格陣湊十法、積木長條、數線青蛙跳格或可撥動指針時鐘）。"
+      },
+      mid: {
+        name: "國小中高年級",
+        tone: "請用清晰易懂、有條理的教學口吻，特別提醒單位換算、基準量與比較量等常見陷阱。",
+        defaultVisual: "精準比例計算的 SVG 動態圖解（例如逐段伸長的線段圖、可切塊移出的分數條、剪貼平移面積圖或雙車速率進度條）。"
+      },
+      junior: {
+        name: "國中",
+        tone: "請維持邏輯嚴謹但友善的引導語氣，一步一步建立代數推演、函數觀察或幾何證明思維。",
+        defaultVisual: "精準可操作的數學視覺模型（動態等臂天平、附滑桿的直角坐標平面、逐步亮起的虛線輔助線，或剛體旋轉縮放三角形疊合動畫）。"
+      }
+    };
+
+    const MODE_DESC = {
+      html: "請製作一個「單檔互動 HTML 數學解題網頁」（純 HTML/CSS/SVG/Canvas/JS，零外部依賴，適合手機直式螢幕閱讀且選項按鈕橫向並排不換行），附上「重播動畫」按鈕，所有數值、比例與角度都必須由程式精確計算。",
+      step: "請直接在對話中進行「分步圖解問答」（一次只問一個小問題），必要時附上清晰的 ASCII / SVG 示意或生動的比喻說明；牽涉精確數字、刻度與比例時請用條列文字精準標示，等我回答後再進到下一步。",
+      voice: "接下來我會使用語音（或 Gemini Live）邊看題目邊跟你對話。請每次只講一個短提示或一個簡單問題（適合口語唸出來、不超過 3 句），引導我在草稿紙上自己畫圖思考。"
+    };
+
+    const HINT_DESC = {
+      gentle: "提示程度：溫柔拆解（若我卡住或答錯，請把步驟切得更細，直接標出圖形中對應的區域陪我一起數或推算）。",
+      socratic: "提示程度：蘇格拉底反問（答錯時不要直接修正答案，請在圖形上高亮對應提示，並問一個啟發性的小問題讓我自己發現）。",
+      challenge: "提示程度：挑戰思考（只給最小的關鍵線索，盡量讓我自己完成列式與驗證）。"
+    };
+
+    const state = {
+      tier: "mid",
+      subgrade: "小五",
+      category: "全部",
+      search: "",
+      selectedIds: [],
+      mode: "html",
+      hint: "socratic",
+      targetPos: "",
+      extraNote: "",
+      verifyFirst: true,
+      noSpoiler: true,
+      userEdited: false
+    };
+
+    // Elements
+    const body = document.body;
+    const tierBtns = document.querySelectorAll('[data-tier].seg-btn');
+    const tierBadge = document.getElementById("tierBadge");
+    const subgradeRow = document.getElementById("subgradeRow");
+    const catRow = document.getElementById("catRow");
+    const qList = document.getElementById("qList");
+    const searchInput = document.getElementById("searchInput");
+    const recommendBtn = document.getElementById("recommendBtn");
+    const selectedTray = document.getElementById("selectedTray");
+    const selCountBadge = document.getElementById("selCountBadge");
+    const bottomCount = document.getElementById("bottomCount");
+    const clearSelBtn = document.getElementById("clearSelBtn");
+    const modeRow = document.getElementById("modeRow");
+    const hintRow = document.getElementById("hintRow");
+    const targetPosInput = document.getElementById("targetPosInput");
+    const extraNoteInput = document.getElementById("extraNoteInput");
+    const verifyFirstChk = document.getElementById("verifyFirstChk");
+    const noSpoilerChk = document.getElementById("noSpoilerChk");
+    const promptOutput = document.getElementById("promptOutput");
+    const copyBtn = document.getElementById("copyBtn");
+    const bottomCopyBtn = document.getElementById("bottomCopyBtn");
+    const resetPromptBtn = document.getElementById("resetPromptBtn");
+    const jumpOutputBtn = document.getElementById("jumpOutputBtn");
+    const outputSection = document.getElementById("outputSection");
+    const topBtn = document.getElementById("topBtn");
+    const toast = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function getCurrentList() {
+      return QUESTIONS[state.tier] || [];
+    }
+
+    function getSelectedObjects() {
+      const list = getCurrentList();
+      return state.selectedIds
+        .map(id => list.find(q => q.id === id))
+        .filter(Boolean);
+    }
+
+    function renderSubgrades() {
+      const list = SUBGRADES[state.tier];
+      if (!list.includes(state.subgrade)) {
+        state.subgrade = list[Math.min(2, list.length - 1)] || list[0];
+      }
+      subgradeRow.innerHTML = "";
+      list.forEach(sg => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn" + (state.subgrade === sg ? " active" : "");
+        btn.textContent = sg;
+        btn.addEventListener("click", () => {
+          state.subgrade = sg;
+          renderSubgrades();
+          updatePromptIfAuto();
+        });
+        subgradeRow.appendChild(btn);
+      });
+    }
+
+    function renderCategories() {
+      const list = getCurrentList();
+      const cats = ["全部", ...Array.from(new Set(list.map(q => q.cat)))];
+      if (!cats.includes(state.category)) state.category = "全部";
+      catRow.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (state.category === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.category = cat;
+          renderCategories();
+          renderQuestions();
+        });
+        catRow.appendChild(btn);
+      });
+    }
+
+    function renderSelectedTray() {
+      const selected = getSelectedObjects();
+      selCountBadge.textContent = "已選 " + selected.length + " / 3";
+      bottomCount.textContent = String(selected.length);
+      selectedTray.innerHTML = "";
+      if (selected.length === 0) {
+        const span = document.createElement("span");
+        span.className = "sel-empty";
+        span.textContent = "點選下方問題（最多複選 3 題，也可不選直接產生通用版）";
+        selectedTray.appendChild(span);
+        return;
+      }
+      selected.forEach(q => {
+        const chip = document.createElement("span");
+        chip.className = "sel-chip";
+        const text = document.createElement("span");
+        text.textContent = q.label;
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.setAttribute("aria-label", "移除 " + q.label);
+        rm.textContent = "×";
+        rm.addEventListener("click", () => toggleQuestion(q.id));
+        chip.appendChild(text);
+        chip.appendChild(rm);
+        selectedTray.appendChild(chip);
+      });
+    }
+
+    function renderQuestions() {
+      const kw = state.search.trim().toLowerCase();
+      const list = getCurrentList().filter(q => {
+        const matchCat = state.category === "全部" || q.cat === state.category;
+        if (!matchCat) return false;
+        if (!kw) return true;
+        return (
+          q.label.toLowerCase().includes(kw) ||
+          q.cat.toLowerCase().includes(kw) ||
+          q.visual.toLowerCase().includes(kw) ||
+          q.note.toLowerCase().includes(kw)
+        );
+      });
+
+      tierBadge.textContent = "共 " + getCurrentList().length + " 題可選";
+      qList.innerHTML = "";
+
+      if (list.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "padding:18px;text-align:center;color:#64748B;font-size:13px;";
+        empty.textContent = "找不到符合關鍵字的問題，試試清除搜尋詞。";
+        qList.appendChild(empty);
+        return;
+      }
+
+      list.forEach(q => {
+        const isSel = state.selectedIds.includes(q.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-item" + (isSel ? " selected" : "");
+        btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+
+        const check = document.createElement("div");
+        check.className = "q-check";
+        check.textContent = "✓";
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "q-body";
+
+        const lbl = document.createElement("div");
+        lbl.className = "q-label";
+        lbl.textContent = q.label;
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        const catTag = document.createElement("span");
+        catTag.className = "q-cat-tag";
+        catTag.textContent = q.cat;
+        const visTag = document.createElement("span");
+        visTag.textContent = "動畫：" + q.visual;
+        meta.appendChild(catTag);
+        meta.appendChild(visTag);
+
+        bodyDiv.appendChild(lbl);
+        bodyDiv.appendChild(meta);
+        btn.appendChild(check);
+        btn.appendChild(bodyDiv);
+
+        btn.addEventListener("click", () => toggleQuestion(q.id));
+        qList.appendChild(btn);
+      });
+    }
+
+    function toggleQuestion(id) {
+      const idx = state.selectedIds.indexOf(id);
+      if (idx >= 0) {
+        state.selectedIds.splice(idx, 1);
+      } else {
+        if (state.selectedIds.length >= 3) {
+          showToast("最多可同時選擇 3 個問題喔！");
+          return;
+        }
+        state.selectedIds.push(id);
+      }
+      renderSelectedTray();
+      renderQuestions();
+      updatePromptIfAuto();
+    }
+
+    function buildPrompt() {
+      const info = TIER_INFO[state.tier];
+      const selected = getSelectedObjects();
+      const lines = [];
+
+      lines.push("你是一位耐心且擅長視覺化教學的臺灣數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
+
+      if (state.targetPos.trim()) {
+        lines.push("【指定題目位置】請只看我上傳圖片中的「" + state.targetPos.trim() + "」，完全忽略圖片裡的其他題目或紅筆舊算式。");
+      }
+
+      if (state.verifyFirst) {
+        lines.push("【第一步：先核對題目】請先用繁體中文列出你從圖片讀到的完整題目文字、已知條件、數字與單位（若有模糊處請先向我確認），確認無誤前不要直接解題。");
+      } else {
+        lines.push("【讀題方式】請直接辨識圖片中的數學題目與單位（若有模糊處請先向我確認）。");
+      }
+
+      if (state.noSpoiler) {
+        lines.push("【重要原則】請**不要直接給出最終答案**，必須引導我一步步想出解法。");
+      }
+
+      if (selected.length > 0) {
+        lines.push("");
+        lines.push("【我目前最卡關的問題】");
+        selected.forEach((q, i) => {
+          lines.push((i + 1) + ". " + q.label);
+        });
+        lines.push("");
+        lines.push("【指定的圖形與動畫重點】");
+        selected.forEach((q, i) => {
+          lines.push("- 重點 " + (i + 1) + "（" + q.visual + "）：" + q.note);
+        });
+      } else {
+        lines.push("");
+        lines.push("【指定的圖形與動畫重點】");
+        lines.push("- 請依據這題的題型自動選擇最適合的視覺模型：" + info.defaultVisual);
+      }
+
+      if (state.extraNote.trim()) {
+        lines.push("");
+        lines.push("【我的補充與目前想法】" + state.extraNote.trim());
+      }
+
+      lines.push("");
+      lines.push("【呈現方式與互動規則】");
+      lines.push("1. " + MODE_DESC[state.mode]);
+      lines.push("2. " + info.tone);
+      lines.push("3. " + HINT_DESC[state.hint]);
+      if (state.mode === "html") {
+        lines.push("4. 設計成 3～4 個互動問答關卡，一次只顯示一題；答對後才播放下一段變化動畫並解鎖下一步，答錯時在圖形上高亮對應部分給予提示。全部通關後再整理完整算式與核心觀念。");
+      } else {
+        lines.push("4. 請把整題拆成 3～4 個小關卡，等我回覆後再推進下一關；全部完成後再幫我整理完整算式與解題關鍵。");
+      }
+
+      return lines.join("\n");
+    }
+
+    function updatePromptIfAuto() {
+      if (!state.userEdited) {
+        promptOutput.value = buildPrompt();
+      }
+    }
+
+    function switchTier(newTier) {
+      if (state.tier === newTier) return;
+      state.tier = newTier;
+      state.selectedIds = [];
+      state.category = "全部";
+      state.search = "";
+      searchInput.value = "";
+      body.setAttribute("data-tier", newTier);
+      tierBtns.forEach(b => b.classList.toggle("active", b.dataset.tier === newTier));
+      renderSubgrades();
+      renderCategories();
+      renderSelectedTray();
+      renderQuestions();
+      state.userEdited = false;
+      updatePromptIfAuto();
+    }
+
+    // Event bindings
+    tierBtns.forEach(btn => {
+      btn.addEventListener("click", () => switchTier(btn.dataset.tier));
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      renderQuestions();
+    });
+
+    recommendBtn.addEventListener("click", () => {
+      const list = getCurrentList();
+      const cats = Array.from(new Set(list.map(q => q.cat)));
+      const picked = [];
+      const shuffledCats = cats.sort(() => Math.random() - 0.5);
+      for (const c of shuffledCats) {
+        if (picked.length >= 2) break;
+        const pool = list.filter(q => q.cat === c);
+        if (pool.length) {
+          picked.push(pool[Math.floor(Math.random() * pool.length)].id);
+        }
+      }
+      state.selectedIds = picked;
+      state.userEdited = false;
+      renderSelectedTray();
+      renderQuestions();
+      updatePromptIfAuto();
+      showToast("已幫你隨機挑選 2 題常見卡點！");
+    });
+
+    clearSelBtn.addEventListener("click", () => {
+      state.selectedIds = [];
+      state.userEdited = false;
+      renderSelectedTray();
+      renderQuestions();
+      updatePromptIfAuto();
+      showToast("已清除已選問題");
+    });
+
+    modeRow.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        modeRow.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        updatePromptIfAuto();
+      });
+    });
+
+    hintRow.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.hint = btn.dataset.hint;
+        hintRow.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        updatePromptIfAuto();
+      });
+    });
+
+    targetPosInput.addEventListener("input", () => {
+      state.targetPos = targetPosInput.value;
+      updatePromptIfAuto();
+    });
+    extraNoteInput.addEventListener("input", () => {
+      state.extraNote = extraNoteInput.value;
+      updatePromptIfAuto();
+    });
+    verifyFirstChk.addEventListener("change", () => {
+      state.verifyFirst = verifyFirstChk.checked;
+      updatePromptIfAuto();
+    });
+    noSpoilerChk.addEventListener("change", () => {
+      state.noSpoiler = noSpoilerChk.checked;
+      updatePromptIfAuto();
+    });
+
+    promptOutput.addEventListener("input", () => {
+      state.userEdited = true;
+    });
+
+    resetPromptBtn.addEventListener("click", () => {
+      state.userEdited = false;
+      promptOutput.value = buildPrompt();
+      showToast("已還原自動組合的 Prompt");
+    });
+
+    // Dual-mode Copy (Clipboard API + textarea execCommand fallback for Google Sites iframe / iOS Safari)
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (e) {}
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyPrompt() {
+      const text = promptOutput.value.trim();
+      if (!text) return;
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (e) {
+          copied = fallbackCopy(text);
+        }
+      } else {
+        copied = fallbackCopy(text);
+      }
+      if (copied) {
+        showToast("✅ 已複製 Prompt！去 Gemini 貼上並上傳圖片吧");
+      } else {
+        promptOutput.focus();
+        promptOutput.select();
+        showToast("已全選文字，請長按或 Ctrl+C 複製");
+      }
+    }
+
+    copyBtn.addEventListener("click", copyPrompt);
+    bottomCopyBtn.addEventListener("click", copyPrompt);
+
+    jumpOutputBtn.addEventListener("click", () => {
+      outputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    window.addEventListener("scroll", () => {
+      topBtn.classList.toggle("show", window.scrollY > 360);
+    }, { passive: true });
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Init
+    renderSubgrades();
+    renderCategories();
+    renderSelectedTray();
+    renderQuestions();
+    promptOutput.value = buildPrompt();
+  </script>
+</body>
+</html>
