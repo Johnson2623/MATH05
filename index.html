@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>數學圖解動畫 Prompt 產生器 v3｜含四幕劇場播放模式</title>
+  <title>數學圖解動畫 Prompt 產生器 v4｜小一～高三（含四幕劇場）</title>
   <style>
     :root {
       --bg: #F3F6FB;
@@ -22,6 +22,9 @@
       --theater-blue-soft: #EFF6FF;
       --theater-orange: #EA580C;
       --theater-yellow: #FEFCE8;
+      --high-rose: #BE185D;
+      --high-soft: #FDF2F8;
+      --high-border: #FBCFE8;
       --radius: 15px;
       --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
@@ -43,6 +46,12 @@
       --accent-soft: #EEF2FF;
       --accent-border: #C7D2FE;
       --accent-dark: #3730A3;
+    }
+    body[data-tier="high"] {
+      --accent: #BE185D;
+      --accent-soft: #FDF2F8;
+      --accent-border: #FBCFE8;
+      --accent-dark: #9D174D;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -81,10 +90,13 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 11px;
+      font-size: clamp(10px, 2.7vw, 11.2px);
       font-weight: 800;
       margin-bottom: 6px;
       white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .hero h1 {
       margin: 0;
@@ -183,16 +195,9 @@
       border: 1px solid var(--accent-border);
       white-space: nowrap;
     }
-    .badge-gold {
-      background: var(--gold-soft);
-      color: #B45309;
-      border-color: var(--gold-border);
-    }
-    .badge-blue {
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border-color: #BFDBFE;
-    }
+    .badge-gold { background: var(--gold-soft); color: #B45309; border-color: var(--gold-border); }
+    .badge-blue { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+    .badge-high { background: var(--high-soft); color: #9D174D; border-color: var(--high-border); }
 
     /* Pro-on-Free boost */
     .boost-switch-row {
@@ -230,26 +235,10 @@
     }
 
     /* Strict horizontal button grids (no wrapping on mobile) */
-    .seg-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .seg-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .seg-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-    }
-    .seg-5 {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-    }
+    .seg-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .seg-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .seg-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .seg-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
     .seg-btn {
       appearance: none;
       background: #F8FAFC;
@@ -267,6 +256,21 @@
       text-overflow: ellipsis;
       transition: all 0.15s ease;
     }
+    /* Tier 4-column strict single-row tuning so '國小中高年級' fits crisply on 320px-390px phones */
+    .tier-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .tier-row .seg-btn {
+      padding: 8px 1px;
+      font-size: clamp(9px, 2.55vw, 13px);
+      letter-spacing: -0.02em;
+    }
+    .tier-row .seg-btn small {
+      font-size: clamp(8.5px, 2.1vw, 10.6px);
+      letter-spacing: 0;
+    }
     .seg-5 .seg-btn {
       font-size: clamp(10px, 2.65vw, 12.6px);
       padding: 8px 1px;
@@ -283,6 +287,12 @@
       color: #1D4ED8;
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16);
     }
+    .seg-btn.high-btn.active {
+      background: var(--high-soft);
+      border-color: var(--high-rose);
+      color: #9D174D;
+      box-shadow: 0 2px 8px rgba(190, 24, 93, 0.14);
+    }
     .seg-btn small {
       display: block;
       font-size: clamp(8.8px, 2.15vw, 10.5px);
@@ -295,6 +305,35 @@
     }
     .seg-btn.active small { color: var(--accent); }
     .seg-btn.theater-btn.active small { color: var(--theater-blue); }
+    .seg-btn.high-btn.active small { color: var(--high-rose); }
+
+    /* Dedicated High School Options Panel */
+    .high-panel {
+      display: none;
+      margin-top: 10px;
+      background: linear-gradient(180deg, #FDF2F8 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--high-border);
+      border-radius: 13px;
+      padding: 10px;
+    }
+    .high-panel.show { display: block; }
+    .high-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12.8px;
+      font-weight: 800;
+      color: #9D174D;
+    }
+    .high-panel-head a {
+      font-size: 11.4px;
+      color: #BE185D;
+      text-decoration: none;
+      font-weight: 800;
+      white-space: nowrap;
+    }
 
     /* Theater Quick Config Box + Wireframe Mini Preview */
     .theater-panel {
@@ -522,7 +561,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
-      max-height: 400px;
+      max-height: 410px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -724,6 +763,7 @@
       padding: 8px 10px;
     }
     .rescue-item.rescue-theater { background: #EFF6FF; border-color: #BFDBFE; }
+    .rescue-item.rescue-high { background: #FDF2F8; border-color: #FBCFE8; }
     .rescue-info { min-width: 0; flex: 1; }
     .rescue-name { font-size: 13px; font-weight: 800; color: #1E293B; }
     .rescue-sub { font-size: 11.5px; color: var(--muted); }
@@ -829,12 +869,12 @@
 <body data-tier="mid">
   <div class="container">
     <header class="hero">
-      <span class="hero-kicker">🚀 v3 新增：🎭 四幕劇場播放模式（方格紙 SVG＋五鍵播放列）</span>
+      <span class="hero-kicker">🚀 v4 新增：🎓 高中階段（高一～高三・80 題完整藍圖）</span>
       <h1>數學圖解動畫 Prompt 產生器</h1>
-      <p>小一～國三 60 題精準 SVG 藍圖＋四幕劇場播放器＋免費版救援包</p>
+      <p>小一～高三 80 題精準 SVG 藍圖＋四幕劇場播放器＋免費版救援包</p>
       <div class="hero-links">
-        <a class="demo-link" href="./theater_coin_demo.html">🎭 四幕劇場範例</a>
-        <a class="demo-link" href="./pineapple_cake_math.html">🍍 鳳梨酥互動範例</a>
+        <a class="demo-link" href="./theater_coin_demo.html">🎭 高中機率劇場範例</a>
+        <a class="demo-link" href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
       </div>
       <div class="steps-strip" aria-label="使用三步驟">
         <div class="step-pill">① 選年級與卡點</div>
@@ -860,13 +900,13 @@
       </div>
     </section>
 
-    <!-- Step 1: Grade -->
+    <!-- Step 1: Grade (4 tiers in one strict horizontal row) -->
     <section class="card" aria-label="選擇年級">
       <div class="card-header">
         <h2 class="card-title">1. 選擇學段與年級</h2>
         <span class="badge" id="tierBadge">共 20 題含藍圖</span>
       </div>
-      <div class="seg-3" role="tablist">
+      <div class="tier-row" role="tablist">
         <button type="button" class="seg-btn" data-tier="low" role="tab">
           國小低年級
           <small>小一～小二</small>
@@ -879,8 +919,77 @@
           國中階段
           <small>國一～國三</small>
         </button>
+        <button type="button" class="seg-btn high-btn" data-tier="high" role="tab">
+          高中階段
+          <small>高一～高三</small>
+        </button>
       </div>
       <div class="subgrade-row" id="subgradeRow" aria-label="細分年級"></div>
+
+      <!-- High School Dedicated Options Panel -->
+      <div class="high-panel" id="highPanel" aria-label="高中階段專屬進階選項">
+        <div class="high-panel-head">
+          <span>🎓 高中階段專屬設定（108 課綱）</span>
+          <a href="./theater_coin_demo.html">看高中機率劇場範例 ↗</a>
+        </div>
+
+        <label class="field-label" style="margin-top:0;">課程分流</label>
+        <div class="seg-4" id="hsTrackRow">
+          <button type="button" class="seg-btn high-btn active" data-hstrack="general">
+            不分流
+            <small>高一／共同</small>
+          </button>
+          <button type="button" class="seg-btn high-btn" data-hstrack="mathA">
+            數 A
+            <small>偏理工資工</small>
+          </button>
+          <button type="button" class="seg-btn high-btn" data-hstrack="mathB">
+            數 B
+            <small>偏人文商管</small>
+          </button>
+          <button type="button" class="seg-btn high-btn" data-hstrack="mathJia">
+            選修數甲
+            <small>高三／分科</small>
+          </button>
+        </div>
+
+        <label class="field-label">練習目標／題型</label>
+        <div class="seg-4" id="hsGoalRow">
+          <button type="button" class="seg-btn high-btn active" data-hsgoal="exam">
+            段考觀念
+            <small>完整步驟</small>
+          </button>
+          <button type="button" class="seg-btn high-btn" data-hsgoal="gsat">
+            學測素養
+            <small>情境建模</small>
+          </button>
+          <button type="button" class="seg-btn high-btn" data-hsgoal="ast">
+            分科進階
+            <small>嚴謹推證</small>
+          </button>
+          <button type="button" class="seg-btn high-btn" data-hsgoal="multi">
+            多選除錯
+            <small>(A)~(E)排查</small>
+          </button>
+        </div>
+
+        <label class="toggle-row">
+          <span>嚴謹標註定義域與限制條件（分母≠0、真數&gt;0、角度／端點範圍）</span>
+          <input type="checkbox" id="hsDomainChk" checked />
+        </label>
+        <label class="toggle-row">
+          <span>通關後／第 4 幕附「LaTeX 公式＋推導理由」雙欄回顧</span>
+          <input type="checkbox" id="hsLatexChk" checked />
+        </label>
+        <label class="toggle-row">
+          <span>若為 (A)～(E) 多選／單選題，拆解每個選項的反例或驗證理由</span>
+          <input type="checkbox" id="hsMultiChk" checked />
+        </label>
+        <label class="toggle-row">
+          <span>涉及近似值／68-95-99.7 經驗法則時，補充精確值差異提醒</span>
+          <input type="checkbox" id="hsApproxChk" checked />
+        </label>
+      </div>
     </section>
 
     <!-- Step 2: Question Picker -->
@@ -910,10 +1019,10 @@
     <section class="card" aria-label="設定生成與引導方式">
       <div class="card-header">
         <h2 class="card-title">3. 選擇模式與動畫風格</h2>
-        <span class="badge badge-blue" id="theaterNewBadge">NEW 劇場播放</span>
+        <span class="badge badge-blue" id="theaterNewBadge">🎭 含四幕劇場</span>
       </div>
 
-      <label class="field-label">輸出模式（點「劇場播放」即可生成附圖同款四幕播放器）</label>
+      <label class="field-label">輸出模式（點「劇場播放」即可生成高中範例同款四幕播放器）</label>
       <div class="seg-5" id="modeRow">
         <button type="button" class="seg-btn theater-btn" data-mode="theater">
           劇場播放
@@ -950,7 +1059,7 @@
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">藍底白字粗體標題</span>
             <span class="tp-pill-y">第 2 幕 / 4</span>
           </div>
-          <div class="tp-prob">淡黃題目區：已知條件用 <b>藍色粗體</b> 標示，下方橫排選項膠囊</div>
+          <div class="tp-prob">淡黃題目區：已知條件用 <b>藍色粗體</b> 標示，下方橫排選項膠囊（高中支援 (A)～(E)）</div>
           <div class="tp-legend">
             <span><i class="tp-dot" style="background:#2563EB"></i>已知量</span>
             <span><i class="tp-dot" style="background:#EA580C"></i>變化／步驟提示</span>
@@ -1030,10 +1139,10 @@
       </div>
 
       <label class="field-label" for="targetPosInput">要問圖片中的哪一題？（選填，整頁考卷建議填寫）</label>
-      <input type="text" id="targetPosInput" class="text-input" placeholder="例如：第 3 題、右下角紅筆圈起來那題" />
+      <input type="text" id="targetPosInput" class="text-input" placeholder="例如：第 3 題、多選第 8 題、右下角紅筆圈起來那題" />
 
       <label class="field-label" for="extraNoteInput">補充你的想法或目前算式（選填）</label>
-      <input type="text" id="extraNoteInput" class="text-input" placeholder="例如：我算出 12 但不確定基準量有沒有變" />
+      <input type="text" id="extraNoteInput" class="text-input" placeholder="例如：我算出 (B) 但不確定 (D) 有沒有反例" />
 
       <label class="toggle-row">
         <span>先複述題目文字與數字讓我確認，絕不腦補模糊數字</span>
@@ -1075,7 +1184,7 @@
       </div>
 
       <div class="tip-note">
-        <strong>免費版極限用法：</strong>① 先上傳裁切好的單題圖片＋「第 1 回合」→ ② 核對 Gemini 抄出的題目、陷阱與分鏡沒錯 → ③ 同對話貼上「第 2 回合」。拿到程式碼後存成 `.html` 或點預覽即可操作！
+        <strong>免費版極限用法：</strong>① 先上傳裁切好的單題圖片＋「第 1 回合」→ ② 核對 Gemini 抄出的題目、定義域／陷阱與分鏡沒錯 → ③ 同對話貼上「第 2 回合」。拿到程式碼後存成 `.html` 或點預覽即可操作！
       </div>
     </section>
 
@@ -1086,13 +1195,13 @@
         <span class="badge badge-gold">遇到問題直接複製</span>
       </div>
       <p style="margin:0 0 6px;font-size:12.5px;color:#475569;">
-        免費版偶爾會輸出截斷、標籤壓線、同幕暴雷或動畫陽春，不必重來，在同一個對話直接貼上對應救援指令即可：
+        免費版偶爾會輸出截斷、標籤壓線、同幕暴雷或漏看高中限制條件，不必重來，在同一個對話直接貼上對應救援指令即可：
       </p>
       <div class="rescue-grid" id="rescueGrid"></div>
     </section>
 
     <footer class="footer">
-      v3 零外部依賴單檔版 · 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">🎭 四幕劇場範例</a> · <a href="./pineapple_cake_math.html">🍍 鳳梨酥範例</a>
+      v4 零外部依賴單檔版（小一～高三 80 題）· 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">🎭 高中機率劇場範例</a> · <a href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
     </footer>
   </div>
 
@@ -1835,13 +1944,270 @@
       "trap": "看到長題目慌張放棄，漏看角落隱藏限制條件（例如整數解、範圍限制、單位換算）",
       "control": "「過濾干擾文字」開關＋分關卡逐步解鎖面板"
     }
+  ],
+  "high": [
+    {
+      "id": "H01",
+      "cat": "函數指對",
+      "label": "多項式圖形、餘式定理與勘根定理怎麼看？",
+      "visual": "含零點標記、區間正負號帶與轉折點的高次函數坐標圖",
+      "note": "用精準採樣繪製多項式曲線，在 x 軸下方標示各區間正負號 (+/−)，並用異號端點高亮勘根區間。",
+      "primitives": "drawCoordPlane + 80 點 `<polyline>` 曲線＋x 軸實心零點圓＋區間正負色條帶",
+      "motion": "依序亮起 f(a) 與 f(b) 垂直線段並比對異號（紅負藍正），動畫閃爍曲線必穿過 x 軸的交點",
+      "dualSync": "移動區間滑桿 [a, b] 時同步更新 f(a)、f(b) 乘積正負號與『是否有實根』判定徽章",
+      "trap": "f(a)f(b) > 0 誤以為『一定沒有實根』（可能穿過偶數次或相切）",
+      "control": "「區間端點 a / b 滑桿」＋「切換偶次/奇次重根對比」按鈕"
+    },
+    {
+      "id": "H02",
+      "cat": "函數指對",
+      "label": "指數 y=aˣ 與對數 y=logₐx 的圖形和底數怎麼動？",
+      "visual": "對稱於 y=x 虛線的指對數雙曲線與底數 a 滑桿",
+      "note": "在同一坐標平面同時畫出指數曲線、對數曲線與 y=x 鏡射對稱軸，觀察 a>1 與 0<a<1 的翻轉。",
+      "primitives": "雙曲線 `<polyline>`（藍＝指數、橘＝對數）＋對角虛線 y=x＋固定必經點 (0,1) 與 (1,0)",
+      "motion": "拖曳底數 a 滑桿即時連續變形，點擊『鏡射對摺』讓兩點 (p,q) 與 (q,p) 沿 y=x 垂直線互換",
+      "dualSync": "同步顯示漸近線（y=0 vs x=0）、遞增/遞減狀態與兩曲線交點個數提示",
+      "trap": "忽略底數 0 < a < 1 時函數變成嚴格遞減，比較大小沒跟著變號",
+      "control": "底數 a 滑桿（0.2～4，避開 1）＋「顯示 y=x 對稱連線」開關"
+    },
+    {
+      "id": "H03",
+      "cat": "函數指對",
+      "label": "對數律、換底公式與指對數不等式（忘記真數>0）",
+      "visual": "數線定義域交集疊合圖（真數條件綠帶∩不等式紅帶）",
+      "note": "把『原本真數 > 0』與『解出的不等式範圍』畫在上下雙軌數線上取重疊交集，杜絕增根漏檢。",
+      "primitives": "雙軌數線 SVG（上軌＝真數定義域綠射線、中軌＝不等式解橘射線、下軌＝最終交集粗藍帶）",
+      "motion": "答對展開對數後，兩條射線同時向中間滑動取交集，被切除的無效區段淡紅打叉",
+      "dualSync": "對數拆分／合併公式卡片與數線合法區間端點（空心/實心）即時同步",
+      "trap": "直接把對數合併或消去底數求解，卻忘記檢查『所有原題真數 > 0 且底數 > 0, ≠1』",
+      "control": "「套用定義域過濾」開關＋步驟式公式對照卡"
+    },
+    {
+      "id": "H04",
+      "cat": "函數指對",
+      "label": "絕對值方程式／不等式與分段函數怎麼看距離？",
+      "visual": "數線兩點距離標尺＋V/U 型摺線函數同步圖",
+      "note": "用數線上的點到點距離 |x−a| 與上方摺線函數 y = |x−a| + |x−b| 同步對照，找出最低區間與尖點。",
+      "primitives": "上下連動雙畫布：上為直角坐標分段摺線 SVG、下為可拖曳動點 x 的距離標尺數線",
+      "motion": "拖曳動點 x 時，左右兩條距離彈簧線即時伸縮並加總，對應坐標點同步沿著摺線軌跡滑行",
+      "dualSync": "同步標示分段去絕對值區間（x<a / a≤x≤b / x>b）與斜率變化",
+      "trap": "多個絕對值相加求最小值時，以為只代入其中一點卻忽略平底整段區間都是最小值",
+      "control": "可拖曳「動點 x 滑桿」＋水平截線 y=k 求交點個數"
+    },
+    {
+      "id": "H05",
+      "cat": "函數指對",
+      "label": "遞迴數列、數學歸納法與 Σ 級數求和怎麼拆？",
+      "visual": "逐項骨牌／遞迴階梯長條圖與相消項連線動畫",
+      "note": "遞迴題演示『前項 → 後項』滾動生成，分式相消（裂項）或歸納法則用成對抵消或骨牌推倒呈現。",
+      "primitives": "階梯長條序列或等寬 Σ 項卡片矩陣（正項藍底、負項橘底、對角相消虛線）",
+      "motion": "點擊『開始相消』讓中間一正一負成對淡出歸零，只留下頭尾保留項發亮",
+      "dualSync": "左側數列項數 n 變化同步更新右方通項公式 aₙ 與部分和 Sₙ 數值",
+      "trap": "數學歸納法只驗算 n=1 或忘了明確寫出『假設 n=k 成立』推導至 n=k+1 的關鍵步驟；Σ 起始指標非 1 時套錯公式",
+      "control": "「推進下一項 / 骨牌示範」按鈕＋「項數 n 滑桿」"
+    },
+    {
+      "id": "H06",
+      "cat": "三角函數",
+      "label": "單位圓上的廣義角、弧度與三角函數正負怎麼判？",
+      "visual": "單位圓投影連動正弦／餘弦線段與象限 ASTC 四色圖",
+      "note": "用單位圓半徑 r=1 旋轉掃角，即時投影出 sin(y 紅) 與 cos(x 藍) 垂直線段與正負符號。",
+      "primitives": "drawUnitCircle(cx,cy,r,thetaDeg) 含四象限底色淡標、動點 P(cosθ,sinθ)、垂足與有號線段",
+      "motion": "拖曳角度滑桿 θ（0°～360°）時終邊平滑旋轉，參考角直角三角形與 sin/cos 長度即時伸縮",
+      "dualSync": "圓內座標 (cosθ, sinθ) 與右側角度/弧度轉換徽章、象限正負（CAST）同步高亮",
+      "trap": "負角或超過 180° 轉參考角時正負號判錯，或混淆度度量 180° 與弳度量 π",
+      "control": "角度 θ 滑桿（0°～360°）＋「顯示度／弧度切換」按鈕"
+    },
+    {
+      "id": "H07",
+      "cat": "三角函數",
+      "label": "三角函數圖形 y = A sin(B(x−C)) + D 怎麼伸縮平移？",
+      "visual": "單位圓同步展開的波形曲線與 A/B/C/D 四參數滑桿",
+      "note": "保留淡灰色母曲線 y = sin(x) 當對照基準，拖曳參數即時觀察振幅、週期、左右平移與中心軸變化。",
+      "primitives": "含 π 刻度坐標軸＋母曲線淡灰 `<polyline>`＋主曲線粗線＋垂直振幅箭頭與單週期括號",
+      "motion": "參數改變時曲線流暢變形，點擊『標示一週期』以 stroke-dashoffset 描繪區間 2π/|B|",
+      "dualSync": "即時計算並顯示週期 T=2π/|B|、振幅 |A|、最大值 D+|A| 與最小值 D−|A|",
+      "trap": "寫成 y = sin(2x − π/3) 時未先提出係數 2，誤以為向右平移 π/3 而非 π/6",
+      "control": "A（振幅）、B（頻率）、C（平移）、D（鉛直移）滑桿＋重置鈕"
+    },
+    {
+      "id": "H08",
+      "cat": "三角函數",
+      "label": "正弦定理、餘弦定理與 SSA 兩解怎麼不漏解？",
+      "visual": "圓規掃弧動態三角形（交底邊 0 / 1 / 2 個點）",
+      "note": "針對給定兩邊與非夾角 (a, b, ∠A) 的題型，用圓規畫出以 C 為圓心、半徑 a 的圓弧觀察與底邊交點數。",
+      "primitives": "精準頂點三角形＋已知角 ∠A 射線＋以頂點為圓心、邊長 a 為半徑的橘色虛線圓弧",
+      "motion": "拖曳邊長 a 滑桿讓圓弧半徑變長變短，即時出現『無解 / 直角 1 解 / 銳鈍 2 解 / 唯一 1 解』",
+      "dualSync": "上方顯示正弦/餘弦定理公式與對邊對角同色高亮，下方標出高 h = b sinA 比對",
+      "trap": "用正弦定理求角度時只取銳角解，漏掉互補的鈍角解 (180° − θ) 是否仍合法",
+      "control": "邊長 a 滑桿＋「切換銳角解 / 鈍角解」按鈕"
+    },
+    {
+      "id": "H09",
+      "cat": "三角函數",
+      "label": "和差角、二倍角與疊合 a sin x + b cos x 求極值",
+      "visual": "直角三角形合成向量 (a, b) 與相位角 φ 連動波形",
+      "note": "把疊合係數 (a, b) 畫成直角坐標上的向量，讓學生看懂振幅 √(a²+b²) 與平移角 φ 的幾何來源。",
+      "primitives": "左側係數向量三角形 (a,b,R)＋右側疊合前後波形對比圖（附定義域截斷區間帶）",
+      "motion": "調整 x 範圍限制 [α, β] 時，波形合法段高亮描粗並即時移動紅點指出範圍內真正最大/最小值",
+      "dualSync": "同步對照代數式 R sin(x+φ) 與圖形波峰／波谷／端點代入值比較表",
+      "trap": "題目限定 x 區間時，仍無腦回答最大值為 +√(a²+b²)，忘記確認波峰是否在區間內",
+      "control": "係數 a、b 滑桿＋「限定 x 區間邊界」開關"
+    },
+    {
+      "id": "H10",
+      "cat": "向量矩陣",
+      "label": "平面／空間向量線性組合與分點公式怎麼看斜網格？",
+      "visual": "雙基底向量平行四邊形斜網格與係數 (r, s) 滑桿",
+      "note": "將目標向量分解成 r·u + s·v，並以平行四邊形法則動態延伸斜格線標出位置。",
+      "primitives": "向量箭頭 `<line marker-end>`＋由基底 u、v 生成的斜座標平行格線＋係數邊界區",
+      "motion": "拖曳 r、s 滑桿時目標點沿斜網格即時移動，切換『三角形法／平行四邊形法』動畫對比",
+      "dualSync": "同步高亮終點落在△內部／邊上／延長線時的係數條件（r+s=1, r≥0, s≥0）",
+      "trap": "套用分點公式 AP:PB = m:n 時，係數與對邊端點交叉對應寫反",
+      "control": "r、s 係數滑桿＋「顯示 r+s=1 共線區 / 內部區」開關"
+    },
+    {
+      "id": "H11",
+      "cat": "向量矩陣",
+      "label": "向量內積、夾角、正射影與柯西不等式怎麼視覺化？",
+      "visual": "垂直光束正射影陰影動畫＋夾角 θ 餘弦變色圖",
+      "note": "從向量 a 頂端垂直打光到向量 b 所在直線，直觀展示正射影長度與內積正負/垂直歸零瞬間。",
+      "primitives": "雙向量箭頭（藍 a、灰延長線與 b）＋垂直投影虛線＋橘色陰影粗線段（正射影）",
+      "motion": "拖曳夾角滑桿 θ（0°～180°）時陰影即時縮長變短，經過 90° 瞬間亮起直角符號與 a·b=0",
+      "dualSync": "即時更新 `a·b = |a||b|cosθ`、銳/直/鈍角徽章與投影公式向量值",
+      "trap": "求正射影誤除以 |a|² 而非目標方向 |b|²，或把『投影向量』和『投影長度（純量）』混淆",
+      "control": "夾角 θ 滑桿＋「顯示垂直投影光束」開關"
+    },
+    {
+      "id": "H12",
+      "cat": "向量矩陣",
+      "label": "空間平面、法向量、外積與點到平面距離怎麼畫？",
+      "visual": "等角投影 3D 平面薄片、垂直法向量箭頭與垂距投影",
+      "note": "在 2D 畫布使用精準斜/等角投影畫出空間平面與法向量 n=(a,b,c)，演示空間直線方向與平面關係。",
+      "primitives": "等角 3D 投影函式 proj3D(x,y,z) 繪製半透明平面平行四邊形、垂直法向量箭頭與垂足點",
+      "motion": "拖曳『觀察旋轉角』滑桿繞 z 軸旋轉立體視角，讓空間垂直關係與點面垂距清楚呈現",
+      "dualSync": "側欄同步標註方向向量/法向量關係：線面平行 → v·n = 0；兩面夾角 → 法向量夾角（取銳/補）",
+      "trap": "將兩直線的平行／垂直條件與『線和平面』搞反（誤以為線面垂直是 v·n=0）",
+      "control": "「旋轉 3D 視角」滑桿＋「顯示點到面垂足」按鈕"
+    },
+    {
+      "id": "H13",
+      "cat": "向量矩陣",
+      "label": "矩陣乘法、二階反矩陣與線性變換網格怎麼變形？",
+      "visual": "單位正方形與整片格線隨 2×2 矩陣即時線性變換動畫",
+      "note": "把矩陣的兩欄看成新基底 i'、j'，按下變換後整張網格平滑扭曲成平行四邊形，面積倍率即 |det|。",
+      "primitives": "基準淡灰網格＋可變形藍/橘網格線段＋高亮單位平行四邊形面積區塊（含 i' 紅、j' 綠）",
+      "motion": "點擊『套用變換』時以 0→1 插值動畫平滑轉換每個格點座標，det=0 時演示網格壓扁成一條線",
+      "dualSync": "同步顯示矩陣 A 數值、行列式 det(A)（有號面積倍率）與『反矩陣是否存在』判斷",
+      "trap": "誤以為矩陣乘法符合交換律（AB = BA），或旋轉／鏡射矩陣符號位置填反",
+      "control": "預設變換快選鈕（旋轉/鏡射/推移/伸縮）＋「變換進度 t 滑桿」"
+    },
+    {
+      "id": "H14",
+      "cat": "向量矩陣",
+      "label": "圓與直線切線、圓錐曲線（焦點／準線／離心率）",
+      "visual": "動態圓心距 d vs 半徑 r 切換，與焦點距離等式追蹤動畫",
+      "note": "圓線題即時比較圓心到直線距 d 與半徑 r；圓錐曲線用動點 P 連線標示 PF1+PF2=2a 或 |PF1−PF2|=2a。",
+      "primitives": "精準坐標圓/拋物線/橢圓/雙曲線 SVG＋焦點 F1,F2 紅點＋動點 P 兩條拉緊距離虛線",
+      "motion": "拖曳動點 P 滑桿沿曲線移動，即時計算 PF1 與 PF2 長度並驗證和／差／到準線距恆相等",
+      "dualSync": "底部即時顯示幾何定義等式與標準式參數關係（如橢圓 a²=b²+c² vs 雙曲線 c²=a²+b²）",
+      "trap": "橢圓與雙曲線的 a, b, c 大小關係公式記反，或忘記檢查圓心距離公式需先整理成一般式",
+      "control": "「動點 P 沿曲線滑桿」＋曲線類型切換鈕（圓／拋／橢／雙）"
+    },
+    {
+      "id": "H15",
+      "cat": "排組機統",
+      "label": "排列組合（P、C、重複組合 H、排容、分堆）怎麼選？",
+      "visual": "決策流程樹＋『隔板法』圓球與隔板互動排列動畫",
+      "note": "先透過『有順序？可重複？』二分流程圖鎖定工具；重複組合 H 用球＋隔板實際拖曳排開示範。",
+      "primitives": "上方 2 步判斷決策樹 SVG＋下方隔板法（O 球與 | 隔板槽位）或排容三集合交疊文氏圖",
+      "motion": "答對判斷分支後高亮路徑並動畫移入對應隔板組合或依層填色文氏圖交集扣減",
+      "dualSync": "視覺排列結果同步轉換為 C / H 算式與『先分堆再消序（÷k!）』步驟",
+      "trap": "相同物分給不同人誤用 C/P，或『均分給兩組未命名』忘記除以 2! 消序",
+      "control": "「是否有順序？」「可否重複？」切換判斷＋隔板點擊調整"
+    },
+    {
+      "id": "H16",
+      "cat": "排組機統",
+      "label": "條件機率、貝氏定理與獨立事件怎麼用面積圖看？",
+      "visual": "單位正方形面積分割圖（依 P(A)、P(B|A) 等比例切塊）",
+      "note": "把所有樣本空間畫成面積 1 的大正方形，直切條件 A、橫切事件 B，直觀看到縮小後的分母比例。",
+      "primitives": "單位正方形比例矩形分割圖（左欄 A、右欄 A'；各欄內依條件機率橫切 B 與 B' 並標面積）",
+      "motion": "點擊『已知 B 發生（鎖定分母）』時，非 B 區塊淡灰縮小，保留的 B 色塊平移並排計算比例",
+      "dualSync": "面積分子／分母區塊與貝氏公式 `P(A|B) = P(A∩B) / [P(A∩B)+P(A'∩B)]` 完全同色綁定",
+      "trap": "將條件機率 P(A|B) 與 P(B|A) 混淆（所謂檢驗陽性率與實際罹病率反轉陷阱）",
+      "control": "「切換：全部空間 / 已知 B 發生」聚焦按鈕＋先驗機率滑桿"
+    },
+    {
+      "id": "H17",
+      "cat": "排組機統",
+      "label": "期望值、標準差、二項分布與常態近似（68-95-99.7）",
+      "visual": "0～n 數線＋常態鐘形近似曲線＋μ±1σ/2σ/3σ 色帶",
+      "note": "精準算出 μ=np 與 σ=√(npq)，以四幕式動畫逐層展開中心 μ、標準差區間與經驗法則面積占比。",
+      "primitives": "參數化數線＋64 點高斯鐘形曲線 `<path>`＋區間填色陰影＋防重疊膠囊標籤（留白>=12px）",
+      "motion": "逐幕描繪 μ 中心線 → 展開 ±σ/±2σ/±3σ 括號 → 淡入對應機率面積色帶（68%/95%/99.7%）",
+      "dualSync": "標示區間端點對應 z 分數 `(x−μ)/σ` 與經驗法則查表，並註記近似值 vs 精確值差異",
+      "trap": "標準差公式誤用 √(np) 漏乘 (1−p)，或直接把經驗法則當成精確二項機率（提醒『最接近選項』）",
+      "control": "「四幕播放 / ±1σ, ±2σ, ±3σ 切換按鈕」與區間查詢滑桿"
+    },
+    {
+      "id": "H18",
+      "cat": "微積分素養",
+      "label": "極限概念、導數定義與割線逼近切線怎麼動？",
+      "visual": "可縮小 Δx（h）讓動點 Q 滑向定點 P 的割線→切線動畫",
+      "note": "在光滑曲線上固定 P(x₀, f(x₀))，拖曳 h→0 讓橘色割線平滑旋轉貼合綠色切線並觀察斜率收斂。",
+      "primitives": "坐標格線＋曲線 `<polyline>`＋定點 P、動點 Q、差商直角三角形（橫 h、豎 Δy）與延長割線",
+      "motion": "h 滑桿從 2 縮向 0.05 時三角形等比縮小，割線斜率數字連續逼近導數 f'(x₀)",
+      "dualSync": "上方同步更新差商 `[f(x₀+h)−f(x₀)] / h` 數值表與切線點斜式方程式",
+      "trap": "以為曲線在某點切線斜率為 0 就一定是極值點（如 y=x³ 在 x=0 為水平反曲點）",
+      "control": "「步長 h → 0 滑桿」＋「自動逼近切線」播放按鈕"
+    },
+    {
+      "id": "H19",
+      "cat": "微積分素養",
+      "label": "三次函數極值、反曲點與定積分求面積（黎曼和）",
+      "visual": "f(x) 與 f'(x) 上下對齊雙圖＋可調切割數 n 的黎曼矩形",
+      "note": "求極值題畫上下對齊的 f(x) 與 f'(x) 觀察變號；求面積題用滑桿把矩形從 n=4 切到 n=60 貼合曲線。",
+      "primitives": "上下連動函數圖（標記 f'=0 臨界點與 f''=0 反曲點）或等寬矩形面積陣列 `<rect>`",
+      "motion": "調整切割數 n 時矩形數量即時變密，面積誤差條隨 n 變大快速收斂至定積分值",
+      "dualSync": "即時並列『黎曼矩形總和』與『定積分精確值』，提醒 x 軸下方積分負號需加絕對值求面積",
+      "trap": "把『定積分值』直接當成『圍出區域總面積』，忘記分段扣除 x 軸下方的負值區域",
+      "control": "「切割份數 n 滑桿（4～60）」＋「切換：有號積分 / 幾何總面積」"
+    },
+    {
+      "id": "H20",
+      "cat": "微積分素養",
+      "label": "學測／分科跨單元素養題與多選題 (A)～(E) 逐項驗證",
+      "visual": "條件去雜訊資訊卡＋(A)～(E) 獨立驗證卡片矩陣",
+      "note": "先抽出長題幹的關鍵數學模型與定義域限制，再為每個選項建立專屬小圖形或反例驗證卡片。",
+      "primitives": "頂部『題幹摘要＋隱藏限制』雙欄卡＋下方 (A)～(E) 五格展開式驗證卡與核心 SVG 示意圖",
+      "motion": "逐一點擊 (A)～(E) 選項卡後才翻轉顯示對應圖形證據／反例並標記『✓正確 / ✗錯誤』",
+      "dualSync": "同步綁定選項所用的核心定理與檢查清單（定義域、等號成立條件、單位、正負號）",
+      "trap": "多選題未逐項尋找反例，靠直覺代 1 個特例符合就以為『恆正確』",
+      "control": "「逐項翻牌驗證 (A)～(E)」按鈕＋「先隱藏判定自己選」開關"
+    }
   ]
 };
 
     const SUBGRADES = {
       low: ["小一", "小二"],
       mid: ["小三", "小四", "小五", "小六"],
-      junior: ["國一", "國二", "國三"]
+      junior: ["國一", "國二", "國三"],
+      high: ["高一", "高二", "高三"]
+    };
+
+    const DEFAULT_SUBGRADE = {
+      low: "小一",
+      mid: "小五",
+      junior: "國二",
+      high: "高一"
+    };
+
+    const SEARCH_PLACEHOLDERS = {
+      low: "搜尋：湊十、退位、數線、時鐘、硬幣、長度…",
+      mid: "搜尋：分數、線段圖、速率、面積、扇形、公倍數…",
+      junior: "搜尋：天平、不等式、拋物線、輔助線、全等、圓周角…",
+      high: "搜尋：對數、三角、向量、矩陣、二項分布、微積分…"
     };
 
     const TIER_INFO = {
@@ -1865,7 +2231,28 @@
         defaultVisual: "精準可操作的數學視覺模型（動態等臂天平、含格線與滑桿的直角坐標平面、逐步亮起的虛線輔助線，或剛體旋轉縮放三角形）。",
         defaultControl: "滑桿（range input）即時變形＋輔助線逐步解鎖按鈕",
         palette: "冷白書卷底(#F5F7FC)、靛藍主色(#4338CA)、青綠驗證(#0D9488)、琥珀重點(#D97706)、玫紅錯誤(#E11D48)"
+      },
+      high: {
+        name: "高中",
+        tone: "請用清晰嚴謹且符合臺灣 108 課綱的高中數學教學語氣，明確交代定義域限制、定理成立條件，並串聯幾何圖形與代數推導。",
+        defaultVisual: "精密參數化 SVG 視覺模型（單位圓波形連動、指對數對稱圖、動態向量基底網格、矩陣線性變換、條件機率面積分割、常態近似數線或割線逼近切線）。",
+        defaultControl: "多參數滑桿（a, b, θ, h, n）即時變形＋定義域/選項逐項切換鈕",
+        palette: "素雅白灰底(#F8FAFC)、酒紅玫主色(#BE185D)、皇家藍已知(#2563EB)、琥珀橘變化(#EA580C)、翠綠驗證(#059669)"
       }
+    };
+
+    const HS_TRACK_DESC = {
+      general: "不分流（高一共同／基礎核心）",
+      mathA: "數 A（高二偏理工資工，強調向量、空間幾何、矩陣與嚴謹演算）",
+      mathB: "數 B（高二偏人文商管，強調情境建模、比例、圖形判讀與生活統計）",
+      mathJia: "選修數甲（高三／分科測驗，強調極限、微積分、複數與進階空間向量）"
+    };
+
+    const HS_GOAL_DESC = {
+      exam: "段考觀念熟練（重視完整算式步驟與常見計算陷阱提醒）",
+      gsat: "學測素養建模（先把長文字轉譯為已知條件與數學模型，再逐步引導）",
+      ast: "分科測驗進階（重視嚴謹邏輯推證、極值邊界討論與跨單元整合）",
+      multi: "多選／單選選項除錯（逐項驗證 (A)～(E) 真偽並找出關鍵反例）"
     };
 
     const STYLE_DESC = {
@@ -1876,12 +2263,19 @@
     };
 
     const HINT_DESC = {
-      gentle: "提示策略：溫柔拆解（答錯或提示時把該步驟切得更細，直接高亮圖形對應區域並用數數或生活比喻陪推算）。",
+      gentle: "提示策略：溫柔拆解（答錯或提示時把該步驟切得更細，直接高亮圖形對應區域並用生活比喻陪推算）。",
       socratic: "提示策略：蘇格拉底反問（答錯或提問時絕不直接給修正答案，改用圖形虛線框閃爍高亮提示，反問一個小問題讓學生自己發現）。",
       challenge: "提示策略：挑戰思考（只亮起最小關鍵線索與對應已知條件，引導學生獨立列式與驗證）。"
     };
 
     const RESCUE_PACK = [
+      {
+        id: "hs_multi",
+        isHigh: true,
+        name: "🎓 高中多選 (A)～(E) 逐項檢查＋定義域",
+        sub: "逐項給出證明或反例，確認真數>0／分母≠0／端點邊界",
+        text: "請重新檢查這題的所有 (A)～(E) 選項與高中限制條件：① 確認有無漏看定義域（分母≠0、真數>0、底數>0且≠1、根號內≥0、角度範圍限制）② 逐一為 (A)～(E) 給出嚴謹推導或具體反例（不可只代 1 個特例就說恆正確）③ 若有錯誤，請修正後只輸出完整單檔 HTML。"
+      },
       {
         id: "fixtheater",
         isTheater: true,
@@ -1911,13 +2305,13 @@
         id: "upgrade",
         name: "✨ 動畫太陽春 → 升級 Pro 質感",
         sub: "補上雙表徵同步、平滑過渡動畫、滑桿與重播鍵",
-        text: "請把剛才的解題網頁升級到 Pro 級視覺教學水準，但保持零外部依賴單檔 HTML：① 加入「雙表徵同步動畫」（左/上具象圖形變化時，右/下分數條、數線或方程式同步變色聯動）② 加入平滑 CSS transition / SVG stroke-dashoffset 動態描線動畫 ③ 加入「重播動畫」與至少 1 個互動控制（滑桿或視角切換鈕）④ 答錯或重點處觸發 SVG 動態虛線框高亮提示。"
+        text: "請把剛才的解題網頁升級到 Pro 級視覺教學水準，但保持零外部依賴單檔 HTML：① 加入「雙表徵同步動畫」（左/上具象圖形變化時，右/下分數條、數線、方程式或座標值同步變色聯動）② 加入平滑 CSS transition / SVG stroke-dashoffset 動態描線動畫 ③ 加入「重播動畫」與至少 1 個互動控制（滑桿或視角切換鈕）④ 答錯或重點處觸發 SVG 動態虛線框高亮提示。"
       },
       {
         id: "reverify",
         name: "🔍 懷疑算錯或看錯題目數字",
         sub: "逐字重讀圖片、驗算兩遍後同步修正動畫比例",
-        text: "請停下來重新逐字檢查我最初上傳的題目圖片，確認所有數字、負號、分數線、小數點、單位與幾何頂點標籤。接著用兩種獨立方法重新驗算一遍。若有發現錯誤，請明確指出哪裡原本看錯或算錯，再輸出所有比例與文字都已修正的完整單檔 HTML。"
+        text: "請停下來重新逐字檢查我最初上傳的題目圖片，確認所有數字、負號、分數線、小數點、單位、上下標與幾何頂點標籤。接著用兩種獨立方法重新驗算一遍。若有發現錯誤，請明確指出哪裡原本看錯或算錯，再輸出所有比例與文字都已修正的完整單檔 HTML。"
       }
     ];
 
@@ -1932,6 +2326,12 @@
       theaterSec: 2.8,
       hint: "socratic",
       style: "playful",
+      hsTrack: "general",
+      hsGoal: "exam",
+      hsDomain: true,
+      hsLatex: true,
+      hsMulti: true,
+      hsApprox: true,
       proBoost: true,
       activeTurn: 1,
       targetPos: "",
@@ -1945,24 +2345,35 @@
       customTurn2: ""
     };
 
-    // Load saved prefs (v3 with graceful fallback from v2)
+    // Load saved prefs (v4 with graceful fallback from v3 / v2)
     try {
-      const saved = JSON.parse(localStorage.getItem("math_prompt_v3_prefs") || localStorage.getItem("math_prompt_v2_prefs") || "null");
+      const saved = JSON.parse(
+        localStorage.getItem("math_prompt_v4_prefs") ||
+        localStorage.getItem("math_prompt_v3_prefs") ||
+        localStorage.getItem("math_prompt_v2_prefs") ||
+        "null"
+      );
       if (saved && SUBGRADES[saved.tier]) {
         state.tier = saved.tier;
-        state.subgrade = saved.subgrade || SUBGRADES[saved.tier][0];
+        state.subgrade = SUBGRADES[saved.tier].includes(saved.subgrade) ? saved.subgrade : DEFAULT_SUBGRADE[saved.tier];
         if (["theater", "twoturn", "html", "chatvisual", "voice"].includes(saved.mode)) state.mode = saved.mode;
         if ([1, 2].includes(saved.theaterTurns)) state.theaterTurns = saved.theaterTurns;
         if ([2.2, 2.8, 3.6].includes(saved.theaterSec)) state.theaterSec = saved.theaterSec;
         if (["gentle", "socratic", "challenge"].includes(saved.hint)) state.hint = saved.hint;
         if (["playful", "lab", "minimal", "theater"].includes(saved.style)) state.style = saved.style;
+        if (["general", "mathA", "mathB", "mathJia"].includes(saved.hsTrack)) state.hsTrack = saved.hsTrack;
+        if (["exam", "gsat", "ast", "multi"].includes(saved.hsGoal)) state.hsGoal = saved.hsGoal;
+        if (typeof saved.hsDomain === "boolean") state.hsDomain = saved.hsDomain;
+        if (typeof saved.hsLatex === "boolean") state.hsLatex = saved.hsLatex;
+        if (typeof saved.hsMulti === "boolean") state.hsMulti = saved.hsMulti;
+        if (typeof saved.hsApprox === "boolean") state.hsApprox = saved.hsApprox;
         if (typeof saved.proBoost === "boolean") state.proBoost = saved.proBoost;
       }
     } catch (e) {}
 
     function savePrefs() {
       try {
-        localStorage.setItem("math_prompt_v3_prefs", JSON.stringify({
+        localStorage.setItem("math_prompt_v4_prefs", JSON.stringify({
           tier: state.tier,
           subgrade: state.subgrade,
           mode: state.mode,
@@ -1970,6 +2381,12 @@
           theaterSec: state.theaterSec,
           hint: state.hint,
           style: state.style,
+          hsTrack: state.hsTrack,
+          hsGoal: state.hsGoal,
+          hsDomain: state.hsDomain,
+          hsLatex: state.hsLatex,
+          hsMulti: state.hsMulti,
+          hsApprox: state.hsApprox,
           proBoost: state.proBoost
         }));
       } catch (e) {}
@@ -1981,6 +2398,13 @@
     const tierBtns = document.querySelectorAll("[data-tier].seg-btn");
     const tierBadge = document.getElementById("tierBadge");
     const subgradeRow = document.getElementById("subgradeRow");
+    const highPanel = document.getElementById("highPanel");
+    const hsTrackRow = document.getElementById("hsTrackRow");
+    const hsGoalRow = document.getElementById("hsGoalRow");
+    const hsDomainChk = document.getElementById("hsDomainChk");
+    const hsLatexChk = document.getElementById("hsLatexChk");
+    const hsMultiChk = document.getElementById("hsMultiChk");
+    const hsApproxChk = document.getElementById("hsApproxChk");
     const catRow = document.getElementById("catRow");
     const qList = document.getElementById("qList");
     const searchInput = document.getElementById("searchInput");
@@ -2035,7 +2459,7 @@
     function renderSubgrades() {
       const list = SUBGRADES[state.tier];
       if (!list.includes(state.subgrade)) {
-        state.subgrade = list[Math.min(2, list.length - 1)] || list[0];
+        state.subgrade = DEFAULT_SUBGRADE[state.tier] || list[0];
       }
       subgradeRow.innerHTML = "";
       list.forEach(sg => {
@@ -2045,12 +2469,30 @@
         btn.textContent = sg;
         btn.addEventListener("click", () => {
           state.subgrade = sg;
+          if (state.tier === "high" && sg === "高三" && state.hsTrack === "general") {
+            state.hsTrack = "mathJia";
+            syncHighUI();
+          }
+          state.editedTurn1 = false;
+          state.editedTurn2 = false;
           savePrefs();
           renderSubgrades();
           syncOutput();
         });
         subgradeRow.appendChild(btn);
       });
+    }
+
+    function syncHighUI() {
+      const isHigh = state.tier === "high";
+      highPanel.classList.toggle("show", isHigh);
+      hsTrackRow.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.hstrack === state.hsTrack));
+      hsGoalRow.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.hsgoal === state.hsGoal));
+      hsDomainChk.checked = state.hsDomain;
+      hsLatexChk.checked = state.hsLatex;
+      hsMultiChk.checked = state.hsMulti;
+      hsApproxChk.checked = state.hsApprox;
+      searchInput.placeholder = SEARCH_PLACEHOLDERS[state.tier] || SEARCH_PLACEHOLDERS.mid;
     }
 
     function renderCategories() {
@@ -2176,6 +2618,27 @@
       syncOutput();
     }
 
+    function buildHighSchoolSpecBlock(compact) {
+      if (state.tier !== "high") return [];
+      const lines = [];
+      lines.push("【高中階段專屬設定】");
+      lines.push("- 課程分流：" + HS_TRACK_DESC[state.hsTrack]);
+      lines.push("- 練習目標：" + HS_GOAL_DESC[state.hsGoal]);
+      if (state.hsDomain) {
+        lines.push("- 定義域與限制檢查：明確標註所有成立條件（如分母≠0、真數>0、底數>0且≠1、根號內≥0、區間開閉端點與角度範圍），不可漏檢增根。");
+      }
+      if (state.hsMulti) {
+        lines.push("- 選項排查：若題目為 (A)～(E) 單選或多選題，請逐項檢驗真偽並附關鍵反例或推導理由（避免只代特例就認定恆成立）。");
+      }
+      if (state.hsLatex && !compact) {
+        lines.push("- 結尾公式整理：通關後／第 4 幕附上「核心式（可使用清楚數學記號或純文字 LaTeX 語法）＋每步推導理由」雙欄回顧（零外部 CDN，直接以清楚排版呈現）。");
+      }
+      if (state.hsApprox) {
+        lines.push("- 近似值提醒：若題目涉及 68-95-99.7 經驗法則、常態近似或四捨五入，請清楚區分「近似值（選項判斷用）」與「實際精確值」。");
+      }
+      return lines;
+    }
+
     function buildVisualSpecBlock(selected, info, forTheater) {
       const lines = [];
       if (selected.length > 0) {
@@ -2207,17 +2670,20 @@
     }
 
     function buildTheaterLayoutSpec() {
+      const optHint = state.tier === "high"
+        ? "若原題有 (A)～(E) 單選或多選題，在下方單行橫排 5 顆圓角白底黃框選項膠囊（支援點選試答，第 4 幕高亮正解／多選標示所有正確項）。"
+        : "若原題有選擇題，在下方橫排圓角白底黃框選項膠囊（支援點選試答，第 4 幕高亮正解）。";
       const lines = [];
       lines.push("【一、固定版面結構（四幕式方格紙數學劇場，外層 max-width: 760px，圓角白卡＋柔和陰影）】");
       lines.push("1. 頂部藍色標題列（#2563EB）：左側白底膠囊顯示「單元名稱」、中間白字粗體題目標題、右側黃底膠囊（#FACC15，深棕字）顯示「第 X 幕 / 共 4 幕」。");
-      lines.push("2. 淡黃色題目區（#FEFCE8）：完整題文（已知關鍵數字用 #2563EB 粗體上色）；若原題有選擇題，在下方橫排圓角白底黃框選項膠囊（支援點選試答，第 4 幕高亮正解）。");
+      lines.push("2. 淡黃色題目區（#FEFCE8）：完整題文（已知關鍵數字用 #2563EB 粗體上色）；" + optHint);
       lines.push("3. 藍色幕次副標＋三色圖例列：");
       lines.push("   - 副標：「第 X 幕：橘色變化——（本幕重點）」");
       lines.push("   - 緊接圖例：藍色線段「已知量（#2563EB）」、橘色線段「變化／步驟提示（#EA580C）」、橘色圓形問號「未知量」。");
-      lines.push("4. 淡方格紙 SVG 主舞台（白底疊加 #EEF2F7 細方格 CSS background-image，SVG 固定 viewBox='0 0 640 250' 或 '0 0 640 340'）：");
+      lines.push("4. 淡方格紙 SVG 主舞台（白底疊加 #EEF2F7 細方格 CSS background-image，SVG 固定 viewBox='0 0 640 258' 或 '0 0 640 340'）：");
       lines.push("   - 上層：橫排藍框淡藍底膠囊，放本題已知條件（最多 2～4 個）。");
       lines.push("   - 中層：用 JS 數學公式精準繪製本題視覺模型，藍＝已知量、橘＝本幕變化與虛線提示框。");
-      lines.push("   - 下層（白底灰框圓角提示卡，可放在 SVG 正下方以確保手機清晰換行）：第 1 行橘色粗體（#EA580C）寫「橘色變化：核心公式或步驟」，第 2 行深色粗體寫一句引導提問。");
+      lines.push("   - 下層（白底灰框圓角提示卡，放在 SVG 正下方以確保手機清晰換行）：第 1 行橘色粗體（#EA580C）寫「橘色變化：核心公式或步驟」，第 2 行深色粗體寫一句引導提問。");
       lines.push("5. 底部淡藍底控制列（#EFF6FF）：固定單行橫排 5 顆按鈕（白底「⏮ 上一幕」、綠底 #059669「▶ 播放」、黃底 #F59E0B「⏸ 暫停」、藍底 #2563EB「🔄 重播」、橘底 #EA580C「下一幕 ⏭」），手機窄螢幕維持 nowrap 不掉行。");
       return lines;
     }
@@ -2232,7 +2698,7 @@
       } else {
         lines.push("- 第 2 幕：加入第 1 個關鍵橘色變化並呈現公式步驟提示。");
       }
-      lines.push("- 第 3 幕：揭曉第 2 幕數值，並展開第 2 個關鍵推導（例如標準差、輔助線、基準量切換或等量消去），搭配動畫高亮。");
+      lines.push("- 第 3 幕：揭曉第 2 幕數值，並展開第 2 個關鍵推導（例如標準差、定義域交集、輔助線、基準量切換或等量消去），搭配動畫高亮。");
       lines.push("- 第 4 幕：完整呈現最終結果、核心規則回顧與正確選項高亮。");
       lines.push("- 播放控制：按「▶ 播放」自動每隔約 " + state.theaterSec + " 秒推進下一幕（含 CSS transition / SVG stroke-dashoffset 動畫）；按「⏸ 暫停」與手動切換幕次時確實清除計時器；「🔄 重播」從第 1 幕重新自動播放。");
       return lines;
@@ -2243,7 +2709,7 @@
       lines.push("【免費版防爆＋SVG 零重疊硬性規範】");
       lines.push("1. 單檔零依賴：純 HTML + CSS + SVG + Vanilla JS（禁用任何 CDN、外鏈字型、圖片 URL 或第三方套件），離線與手機皆可直接執行。");
       lines.push("2. 精簡資料驅動架構（防止輸出截斷）：CSS 簡潔緊湊使用 CSS 變數；" + (forTheater ? "4 幕收進 `ACTS = [...]` 陣列共用 `renderAct()`。" : "3～4 關收進 `STAGES = [...]` 陣列共用 `renderStage()`。"));
-      lines.push("3. 手機直式優先與防換行：所有多欄按鈕列固定 `minmax(0, 1fr)` 且 `white-space: nowrap`、觸控友善高度；" + (forTheater ? "5 鍵播放列在手機寬度 360px 仍維持單行橫排。" : "3 選 1 按鈕維持單行 3 欄橫排。"));
+      lines.push("3. 手機直式優先與防換行：所有多欄按鈕列固定 `minmax(0, 1fr)` 且 `white-space: nowrap`、觸控友善高度；" + (forTheater ? "5 鍵播放列在手機寬度 360px 仍維持單行橫排。" : "選項按鈕列維持單行橫排。"));
       if (state.safeSvg) {
         lines.push("4. SVG 零裁切零重疊契約：動態 SVG 元素一律用 `document.createElementNS('http://www.w3.org/2000/svg', tag)` 建立；`viewBox` 四周留白 >= 20px；所有膠囊標籤與虛線框／數線／相鄰膠囊至少保持 12px 間距（避免文字蓋線或壓框）；文字統一加 `text-anchor='middle'`。");
       }
@@ -2257,6 +2723,7 @@
     function buildTheaterPromptTurn1() {
       const info = TIER_INFO[state.tier];
       const selected = getSelectedObjects();
+      const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
       lines.push("你是一位精通臺灣課綱與 SVG 動態視覺設計的頂尖數學家教，指導對象為【" + state.subgrade + "（" + info.name + "）】學生。");
       lines.push("我們要製作**「四幕式方格紙數學劇場」**互動播放器（藍 #2563EB＝已知量、橘 #EA580C＝變化／提示、?＝未知量、底部五鍵播放列）。為了讓免費版也能穩定做出 Pro 級零重疊畫面，我們採**「雙回合分工」**：這回合**先不要寫 HTML**！");
@@ -2265,9 +2732,13 @@
         lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
       }
       lines.push(state.verifyFirst
-        ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、負號、分數線、小數點、單位與選擇題選項。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
+        ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、上下標、負號、分數線、小數點、單位與選擇題選項。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
         : "【任務 1：識別題目】列出這題的核心已知條件、單位與選項。");
       lines.push("【任務 2：雙重獨立驗算】用「兩種方法」交叉計算並標註正確答案，確認所有中間數字一致。");
+      if (hsLines.length) {
+        lines.push("");
+        lines.push(...hsLines);
+      }
       lines.push("");
       lines.push(...buildVisualSpecBlock(selected, info, true));
       if (state.extraNote.trim()) {
@@ -2286,12 +2757,17 @@
 
     function buildTheaterPromptTurn2() {
       const info = TIER_INFO[state.tier];
+      const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
       lines.push("分鏡與數字確認無誤！現在請把 **100% 輸出額度與注意力** 放在寫出零 Bug、零重疊、Pro 級質感的**「四幕式方格紙數學劇場」單檔互動 HTML**。");
       lines.push("");
       lines.push(...buildTheaterLayoutSpec());
       lines.push("");
       lines.push(...buildTheaterActsSpec());
+      if (hsLines.length) {
+        lines.push("");
+        lines.push(...hsLines);
+      }
       lines.push("");
       lines.push("【語氣與引導】" + info.tone + " " + HINT_DESC[state.hint]);
       lines.push("");
@@ -2306,6 +2782,7 @@
     function buildTheaterSingleTurn() {
       const info = TIER_INFO[state.tier];
       const selected = getSelectedObjects();
+      const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
       if (state.targetPos.trim()) {
         lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
@@ -2317,6 +2794,10 @@
       lines.push("接著請輸出一個**零外部依賴的單檔互動 HTML 教學播放器**（純 HTML + CSS + SVG + Vanilla JS，禁用任何 CDN），版面與互動嚴格模仿「四幕式方格紙數學劇場」：");
       lines.push("");
       lines.push(...buildTheaterLayoutSpec());
+      if (hsLines.length) {
+        lines.push("");
+        lines.push(...hsLines);
+      }
       lines.push("");
       lines.push(...buildVisualSpecBlock(selected, info, true));
       if (state.extraNote.trim()) {
@@ -2343,6 +2824,7 @@
 
       const info = TIER_INFO[state.tier];
       const selected = getSelectedObjects();
+      const hsLines = buildHighSchoolSpecBlock(state.mode === "voice");
       const lines = [];
 
       if (state.mode === "twoturn") {
@@ -2353,11 +2835,15 @@
           lines.push("【指定題目位置】請只看圖片中的「" + state.targetPos.trim() + "」，完全忽略其他題目或紅筆舊算式。");
         }
         lines.push(state.verifyFirst
-          ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、負號、分數線、小數點、單位與附圖條件。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
+          ? "【任務 1：逐字核對題目】列出圖片讀到的完整題文、數字、上下標、負號、分數線、小數點、單位與附圖條件。若有模糊看不清的地方立刻停下問我，嚴禁猜數字。"
           : "【任務 1：識別題目】列出這題的核心已知條件與單位。");
         lines.push("【任務 2：雙重獨立驗算（放在給家長／老師核對的折疊區，不要寫進未來學生介面）】用「兩種獨立解法」交叉計算，確認所有中間數字與最終答案一致。");
         if (state.noSpoiler) {
           lines.push("【重要原則】未來給學生的互動頁面必須**隱藏最終答案**，通關後才揭曉完整解法。");
+        }
+        if (hsLines.length) {
+          lines.push("");
+          lines.push(...hsLines);
         }
         lines.push("");
         lines.push(...buildVisualSpecBlock(selected, info, false));
@@ -2368,7 +2854,7 @@
         lines.push("");
         lines.push("【任務 3：鎖定互動動畫腳本（極簡條列）】請用清楚條列寫出：");
         lines.push("- SVG 畫布大小（如 `viewBox='0 0 420 260'`）與各物件座標區域規劃（留白 >=12px 確保不重疊）");
-        lines.push("- 3～4 個關卡的腳本（每關：提問句 / 3 個選項 / 答錯時的圖形高亮提示 / 答對後觸發的動畫變化 / 雙表徵同步數字）");
+        lines.push("- 3～4 個關卡的腳本（每關：提問句 / 選項 / 答錯時的圖形高亮提示 / 答對後觸發的動畫變化 / 雙表徵同步數字）");
         lines.push("- 這題最容易踩的 1 個迷思陷阱如何設計成其中一關");
         lines.push("");
         lines.push("輸出上述藍圖後，最後請問我：「題目與藍圖確認無誤嗎？沒問題就貼上第 2 回合指令，我立刻為你生成 Pro 級動畫網頁！」然後停在這裡。");
@@ -2386,6 +2872,10 @@
         if (state.noSpoiler) {
           lines.push("【禁止暴雷】互動介面必須隱藏最終答案，答對所有關卡後才顯示完整算式與答案回顧。");
         }
+        if (hsLines.length) {
+          lines.push("");
+          lines.push(...hsLines);
+        }
         lines.push("");
         lines.push(...buildVisualSpecBlock(selected, info, false));
         if (state.extraNote.trim()) {
@@ -2401,7 +2891,7 @@
           lines.push("");
           lines.push(...buildSafeEngineeringBlock(info, false));
         } else {
-          lines.push("- 請產出零外部依賴的單檔互動 HTML（含 CSS、SVG 動畫與 JS 問答），適合手機直式閱讀且按鈕 3 欄橫向並排。");
+          lines.push("- 請產出零外部依賴的單檔互動 HTML（含 CSS、SVG 動畫與 JS 問答），適合手機直式閱讀且按鈕單行橫向並排。");
         }
         return lines.join("\n");
       }
@@ -2418,6 +2908,10 @@
         if (state.noSpoiler) {
           lines.push("【禁止暴雷】一次只問 1 個小問題，等我回覆後才畫下一格分鏡並推進下一步。");
         }
+        if (hsLines.length) {
+          lines.push("");
+          lines.push(...hsLines);
+        }
         lines.push("");
         lines.push(...buildVisualSpecBlock(selected, info, false));
         if (state.extraNote.trim()) {
@@ -2426,9 +2920,11 @@
         }
         lines.push("");
         lines.push("【對話圖解視覺規範（媲美動畫感）】");
-        lines.push("1. 每一步都先用**等寬程式碼區塊畫出精準 ASCII / Unicode 比例示意圖**（例如線段圖 `[██████|░░░]`、十格陣 `[● ● ● ● ○]`、天平平衡 `[2x + 3] === [11]`、數線跳格箭頭）。");
-        lines.push("2. 用「🎬 畫面變化：…」一句話描述物件怎麼移動／切塊／發亮，幫助學生在腦中播動畫。");
-        lines.push("3. 用 **A / B / C 三個簡短選項**讓我選，答錯時只高亮圖示提示再反問。");
+        lines.push("1. 每一步都先用**等寬程式碼區塊畫出精準 ASCII / Unicode 比例示意圖**（例如數線區間 `[---|μ-σ===μ===μ+σ|---]`、單位圓座標象限、向量投影示意、樹狀面積表）。");
+        lines.push("2. 用「🎬 畫面變化：…」一句話描述物件怎麼移動／變形／發亮，幫助學生在腦中播動畫。");
+        lines.push(state.tier === "high"
+          ? "3. 用 **A / B / C（或多選選項）**讓我選，答錯時只高亮圖示與條件限制再反問。"
+          : "3. 用 **A / B / C 三個簡短選項**讓我選，答錯時只高亮圖示提示再反問。");
         lines.push("4. " + info.tone + " " + HINT_DESC[state.hint]);
         lines.push("5. 全部通關後，再附上「完整分鏡回顧」與「避開陷阱小卡」。");
         return lines.join("\n");
@@ -2444,6 +2940,10 @@
       }
       if (state.noSpoiler) {
         lines.push("絕對不要直接唸出最後答案，也不要一次講超過 3 句。");
+      }
+      if (hsLines.length) {
+        lines.push("");
+        lines.push(...hsLines);
       }
       lines.push("");
       if (selected.length > 0) {
@@ -2467,6 +2967,7 @@
       }
       const info = TIER_INFO[state.tier];
       const selected = getSelectedObjects();
+      const hsLines = buildHighSchoolSpecBlock(false);
       const lines = [];
       lines.push("題目與藍圖確認無誤！現在請把 **100% 輸出額度與注意力** 放在寫出一個令人驚豔、Pro 級質感、**完全零 Bug** 的「單檔互動 HTML 數學解題網頁」。");
       lines.push("");
@@ -2479,6 +2980,10 @@
         lines.push("- 必須實作對應的互動控制：" + selected.map(q => q.control).join("、") + "。");
       } else {
         lines.push("- 必須實作對應的互動控制：" + info.defaultControl + "。");
+      }
+      if (hsLines.length) {
+        lines.push("");
+        lines.push(...hsLines);
       }
       lines.push("");
       if (state.proBoost) {
@@ -2509,9 +3014,11 @@
     }
 
     function syncOutput() {
+      syncHighUI();
       syncTheaterUI();
       const twoTurn = isTwoTurnActive();
       const isTheater = state.mode === "theater";
+      const tierTag = state.tier === "high" ? "🎓 高中・" : "";
       turnTabs.style.display = twoTurn ? "grid" : "none";
 
       if (twoTurn) {
@@ -2523,7 +3030,7 @@
             ? "👉 劇場第 1 回合：上傳裁切單題圖＋這段指令，先核對數字、雙重驗算並規劃 4 幕藍橘方格紙分鏡（不浪費算力先寫爛程式）。"
             : "👉 先上傳裁切單題圖＋這段第 1 回合，鎖死數字、雙重驗算、列出 SVG 座標與動畫腳本。";
           promptOutput.value = state.editedTurn1 ? state.customTurn1 : buildPromptTurn1();
-          promptModeBadge.textContent = isTheater ? "🎭 劇場・第 1 回合（分鏡）" : "雙回合・第 1 回合（藍圖）";
+          promptModeBadge.textContent = tierTag + (isTheater ? "🎭 劇場・第 1 回合（分鏡）" : "雙回合・第 1 回合（藍圖）");
           copyBtn.textContent = isTheater ? "📋 複製劇場第 1 回合" : "📋 複製第 1 回合";
           bottomCopyBtn.textContent = isTheater ? "📋 劇場第 1 回合" : "📋 複製第 1 回合";
         } else {
@@ -2531,7 +3038,7 @@
             ? "👉 劇場第 2 回合：確認分鏡正確後，在同一個對話貼上這段，生成藍標題列＋淡黃題區＋方格紙 SVG＋五鍵播放列的完整 HTML！"
             : "👉 確認 Gemini 讀的題目與藍圖正確後，在同一個對話貼上這段第 2 回合，集中 100% 輸出額度刻出 Pro 級動畫！";
           promptOutput.value = state.editedTurn2 ? state.customTurn2 : buildPromptTurn2();
-          promptModeBadge.textContent = isTheater ? "🎭 劇場・第 2 回合（HTML）" : "雙回合・第 2 回合（生網頁）";
+          promptModeBadge.textContent = tierTag + (isTheater ? "🎭 劇場・第 2 回合（HTML）" : "雙回合・第 2 回合（生網頁）");
           copyBtn.textContent = isTheater ? "📋 複製劇場第 2 回合" : "📋 複製第 2 回合";
           bottomCopyBtn.textContent = isTheater ? "📋 劇場第 2 回合" : "📋 複製第 2 回合";
         }
@@ -2550,7 +3057,7 @@
               ? "👉 不用下載或開預覽器！直接用精準 ASCII 圖解＋逐格分鏡帶學生一題一答。"
               : "👉 開啟手機 Gemini Live 語音或相機時使用，強制每句不超過 3 句、引導手繪思考。";
         promptOutput.value = state.editedTurn1 ? state.customTurn1 : buildPromptTurn1();
-        promptModeBadge.textContent = modeNames[state.mode];
+        promptModeBadge.textContent = tierTag + modeNames[state.mode];
         copyBtn.textContent = isTheater ? "📋 複製劇場 Prompt" : "📋 一鍵複製 Prompt";
         bottomCopyBtn.textContent = isTheater ? "📋 複製劇場 Prompt" : "📋 複製 Prompt";
       }
@@ -2562,7 +3069,10 @@
       rescueGrid.innerHTML = "";
       RESCUE_PACK.forEach(item => {
         const row = document.createElement("div");
-        row.className = "rescue-item" + (item.isTheater ? " rescue-theater" : "");
+        let extraCls = "";
+        if (item.isTheater) extraCls = " rescue-theater";
+        else if (item.isHigh) extraCls = " rescue-high";
+        row.className = "rescue-item" + extraCls;
         const info = document.createElement("div");
         info.className = "rescue-info";
         const name = document.createElement("div");
@@ -2588,6 +3098,7 @@
     function switchTier(newTier) {
       if (state.tier === newTier) return;
       state.tier = newTier;
+      state.subgrade = DEFAULT_SUBGRADE[newTier] || SUBGRADES[newTier][0];
       state.selectedIds = [];
       state.category = "全部";
       state.search = "";
@@ -2596,6 +3107,9 @@
       state.editedTurn2 = false;
       body.setAttribute("data-tier", newTier);
       tierBtns.forEach(b => b.classList.toggle("active", b.dataset.tier === newTier));
+      if (newTier === "high") {
+        showToast("🎓 已切換至高中階段！已展開數A/數B/學測/分科與定義域選項");
+      }
       savePrefs();
       renderSubgrades();
       renderCategories();
@@ -2633,7 +3147,7 @@
       renderSelectedTray();
       renderQuestions();
       syncOutput();
-      showToast("已隨機挑選 2 題高頻卡點與 SVG 藍圖！");
+      showToast(state.tier === "high" ? "已隨機挑選 2 題高中高頻考點與 SVG 藍圖！" : "已隨機挑選 2 題高頻卡點與 SVG 藍圖！");
     });
 
     clearSelBtn.addEventListener("click", () => {
@@ -2672,6 +3186,13 @@
     bindGroup(modeRow, "mode", "mode");
     bindGroup(hintRow, "hint", "hint");
     bindGroup(styleRow, "style", "style");
+    bindGroup(hsTrackRow, "hsTrack", "hstrack");
+    bindGroup(hsGoalRow, "hsGoal", "hsgoal");
+
+    hsDomainChk.addEventListener("change", () => { state.hsDomain = hsDomainChk.checked; state.editedTurn1 = false; state.editedTurn2 = false; savePrefs(); syncOutput(); });
+    hsLatexChk.addEventListener("change", () => { state.hsLatex = hsLatexChk.checked; state.editedTurn1 = false; state.editedTurn2 = false; savePrefs(); syncOutput(); });
+    hsMultiChk.addEventListener("change", () => { state.hsMulti = hsMultiChk.checked; state.editedTurn1 = false; state.editedTurn2 = false; savePrefs(); syncOutput(); });
+    hsApproxChk.addEventListener("change", () => { state.hsApprox = hsApproxChk.checked; state.editedTurn1 = false; state.editedTurn2 = false; savePrefs(); syncOutput(); });
 
     theaterTurnsRow.querySelectorAll(".seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
