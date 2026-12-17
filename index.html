@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>數學圖解動畫 Prompt 產生器 v4｜小一～高三（含四幕劇場）</title>
+  <title>數學圖解動畫 Prompt 產生器 v5｜裁圖＋小一～高三（含四幕劇場）</title>
   <style>
     :root {
       --bg: #F3F6FB;
@@ -792,6 +792,259 @@
       line-height: 1.5;
     }
 
+
+    /* ---- v5 Image Cropper Studio ---- */
+    .crop-card {
+      border: 1.5px solid var(--accent-border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+    }
+    .crop-body { display: block; }
+    .crop-body.collapsed { display: none; }
+    .crop-dropzone {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      background: #F8FAFC;
+      transition: all 0.16s ease;
+    }
+    .crop-dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: scale(1.01);
+    }
+    .crop-dz-icon { font-size: 28px; line-height: 1.1; margin-bottom: 6px; }
+    .crop-dz-title { font-size: 14px; font-weight: 800; color: #1E293B; margin: 0 0 4px; }
+    .crop-dz-sub { font-size: 12px; color: #64748B; margin: 0 0 12px; }
+    .crop-pick-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .crop-pick-btn {
+      appearance: none;
+      border: 1.5px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 11px;
+      min-height: 44px;
+      padding: 8px 8px;
+      font-size: clamp(12.5px, 3.2vw, 13.8px);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .crop-pick-btn.alt {
+      background: #fff;
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .crop-privacy {
+      font-size: 11.4px;
+      color: #64748B;
+      margin: 10px 0 0;
+    }
+    .crop-editor { display: none; }
+    .crop-editor.show { display: block; }
+    .crop-canvas-wrap {
+      background: #0F172A;
+      border-radius: 13px;
+      padding: 8px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .crop-canvas {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      border-radius: 6px;
+      cursor: crosshair;
+    }
+    .crop-canvas-hint {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      margin: 6px 0 0;
+      line-height: 1.4;
+    }
+    .crop-tools-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .crop-tool-btn {
+      appearance: none;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: #1E293B;
+      border-radius: 10px;
+      min-height: 40px;
+      padding: 6px 2px;
+      font-size: clamp(10.5px, 2.75vw, 12.6px);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .crop-tool-btn:active { transform: scale(0.97); }
+    .crop-angle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .crop-angle-label {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .crop-angle-slider {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .crop-angle-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      min-width: 44px;
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .crop-angle-reset {
+      appearance: none;
+      border: 1px solid #CBD5E1;
+      background: #fff;
+      color: #334155;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .crop-enhance-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .crop-enh-btn {
+      appearance: none;
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      color: #334155;
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: clamp(11.2px, 2.9vw, 12.8px);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .crop-enh-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+    .crop-preview-box {
+      margin-top: 10px;
+      border: 1.5px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 10px;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(45deg, #F1F5F9 25%, transparent 25%),
+        linear-gradient(-45deg, #F1F5F9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #F1F5F9 75%),
+        linear-gradient(-45deg, transparent 75%, #F1F5F9 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      text-align: center;
+    }
+    .crop-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .crop-preview-img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 240px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .crop-preview-note {
+      font-size: 11.4px;
+      color: #475569;
+      margin: 7px 0 0;
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      padding: 4px 8px;
+      display: inline-block;
+    }
+    .crop-actions-main {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .crop-actions-sub {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 7px;
+    }
+    .crop-sub-btn {
+      appearance: none;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      border-radius: 10px;
+      min-height: 38px;
+      padding: 6px 8px;
+      font-size: 12.6px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .crop-sub-btn.danger { color: #BE123C; border-color: #FECDD3; background: #FFF1F2; }
+    .crop-file-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+
     /* Fixed Bottom Bar */
     .bottom-bar {
       position: fixed;
@@ -869,17 +1122,17 @@
 <body data-tier="mid">
   <div class="container">
     <header class="hero">
-      <span class="hero-kicker">🚀 v4 新增：🎓 高中階段（高一～高三・80 題完整藍圖）</span>
+      <span class="hero-kicker">🚀 v5 新增：✂️ 內建選圖・拖曳裁切・旋轉・下載 PNG</span>
       <h1>數學圖解動畫 Prompt 產生器</h1>
-      <p>小一～高三 80 題精準 SVG 藍圖＋四幕劇場播放器＋免費版救援包</p>
+      <p>本機裁切單題圖 ＋ 小一～高三 80 題藍圖 ＋ 四幕劇場播放器</p>
       <div class="hero-links">
         <a class="demo-link" href="./theater_coin_demo.html">🎭 高中機率劇場範例</a>
         <a class="demo-link" href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
       </div>
       <div class="steps-strip" aria-label="使用三步驟">
-        <div class="step-pill">① 選年級與卡點</div>
-        <div class="step-pill">② 選劇場／模式</div>
-        <div class="step-pill">③ 貼圖問 Gemini</div>
+        <div class="step-pill">① 選圖裁切下載</div>
+        <div class="step-pill">② 選年級與模式</div>
+        <div class="step-pill">③ 貼圖＋Prompt</div>
       </div>
     </header>
 
@@ -900,10 +1153,91 @@
       </div>
     </section>
 
-    <!-- Step 1: Grade (4 tiers in one strict horizontal row) -->
-    <section class="card" aria-label="選擇年級">
+
+    <!-- Step 1: Image Selection, Drag-Crop, Rotate & Download Studio (v5 NEW) -->
+    <section class="card crop-card" id="cropSection" aria-label="裁切數學題目圖片">
+      <div class="card-header" style="margin-bottom:8px;">
+        <h2 class="card-title">1. 裁切單題圖片 <span class="badge badge-gold">v5 新增</span></h2>
+        <div class="mini-actions">
+          <span class="badge" id="cropStatusBadge">尚未選圖</span>
+          <button type="button" class="link-btn" id="cropCollapseBtn">收合 ▲</button>
+        </div>
+      </div>
+
+      <div class="crop-body" id="cropBody">
+        <input type="file" id="cropFileInput" class="crop-file-hidden" accept="image/*" />
+        <input type="file" id="cropCamInput" class="crop-file-hidden" accept="image/*" capture="environment" />
+
+        <!-- Empty Dropzone -->
+        <div class="crop-dropzone" id="cropDropzone">
+          <div class="crop-dz-icon" aria-hidden="true">✂️</div>
+          <p class="crop-dz-title">選取或拍下整頁考卷，框出單一題目</p>
+          <p class="crop-dz-sub">支援點選相簿／拍照、電腦拖曳圖片，或直接按 Ctrl+V／Cmd+V 貼上截圖</p>
+          <div class="crop-pick-row">
+            <button type="button" class="crop-pick-btn" id="cropPickFileBtn">🖼️ 選相簿／檔案</button>
+            <button type="button" class="crop-pick-btn alt" id="cropPickCamBtn">📷 直接拍照</button>
+          </div>
+          <p class="crop-privacy">🔒 全程在您的瀏覽器本機處理，圖片不會上傳至任何伺服器（選填，可直接往下跳到第 2 步）</p>
+        </div>
+
+        <!-- Active Crop Editor -->
+        <div class="crop-editor" id="cropEditor">
+          <div class="crop-canvas-wrap">
+            <canvas id="cropCanvas" class="crop-canvas" aria-label="互動圖片裁切畫布"></canvas>
+            <p class="crop-canvas-hint">拖曳框內移動 · 拖曳四角／四邊縮放 · 框外拖曳可直接重畫新框</p>
+          </div>
+
+          <div class="crop-tools-4" aria-label="旋轉與選取工具">
+            <button type="button" class="crop-tool-btn" id="cropRotLeftBtn">↺ 左轉 90°</button>
+            <button type="button" class="crop-tool-btn" id="cropRotRightBtn">↻ 右轉 90°</button>
+            <button type="button" class="crop-tool-btn" id="cropFullBtn">⬚ 全選</button>
+            <button type="button" class="crop-tool-btn" id="cropReplaceBtn">🔁 換一張</button>
+          </div>
+
+          <div class="crop-angle-row">
+            <span class="crop-angle-label">📐 微調拉正</span>
+            <input type="range" id="cropAngleSlider" class="crop-angle-slider" min="-15" max="15" step="0.5" value="0" aria-label="傾斜角度微調" />
+            <span class="crop-angle-val" id="cropAngleVal">0.0°</span>
+            <button type="button" class="crop-angle-reset" id="cropAngleResetBtn">歸零</button>
+          </div>
+
+          <div class="crop-enhance-row" role="group" aria-label="清晰度濾鏡">
+            <button type="button" class="crop-enh-btn active" data-enh="orig">原色保留</button>
+            <button type="button" class="crop-enh-btn" data-enh="bright">清晰增亮</button>
+            <button type="button" class="crop-enh-btn" data-enh="gray">灰階去陰影</button>
+          </div>
+
+          <label class="toggle-row">
+            <span>四周自動留白邊（避免 AI 辨識切到負號、小數點與頂點代號）</span>
+            <input type="checkbox" id="cropMarginChk" checked />
+          </label>
+
+          <div class="crop-preview-box">
+            <div class="crop-preview-head">
+              <span>裁切結果即時預覽</span>
+              <span class="badge" id="cropDimBadge">— × — px</span>
+            </div>
+            <img id="cropPreviewImg" class="crop-preview-img" alt="裁切後的數學題目預覽圖" />
+            <p class="crop-preview-note">📱 iPhone 或嵌入網頁若未自動下載，可直接<strong>長按上方預覽圖 → 儲存影像</strong>（電腦按右鍵另存）。</p>
+          </div>
+
+          <div class="crop-actions-main">
+            <button type="button" class="btn btn-primary" id="cropDownloadBtn">⬇️ 下載裁切圖 (PNG)</button>
+            <button type="button" class="btn btn-secondary" id="cropCopyImgBtn">📋 複製圖片</button>
+          </div>
+
+          <div class="crop-actions-sub">
+            <button type="button" class="crop-sub-btn danger" id="cropClearBtn">🗑️ 清除圖片</button>
+            <button type="button" class="crop-sub-btn" id="cropNextStepBtn">↓ 下一步：選年級與問題</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Grade (4 tiers in one strict horizontal row) -->
+    <section class="card" id="tierSection" aria-label="選擇年級">
       <div class="card-header">
-        <h2 class="card-title">1. 選擇學段與年級</h2>
+        <h2 class="card-title">2. 選擇學段與年級</h2>
         <span class="badge" id="tierBadge">共 20 題含藍圖</span>
       </div>
       <div class="tier-row" role="tablist">
@@ -995,7 +1329,7 @@
     <!-- Step 2: Question Picker -->
     <section class="card" aria-label="選擇卡關問題">
       <div class="card-header">
-        <h2 class="card-title">2. 挑出你卡住的地方</h2>
+        <h2 class="card-title">3. 挑出你卡住的地方</h2>
         <div class="mini-actions">
           <span class="badge" id="selCountBadge">已選 0 / 3</span>
           <button type="button" class="link-btn" id="clearSelBtn">清除</button>
@@ -1018,7 +1352,7 @@
     <!-- Step 3: Output Mode & Options -->
     <section class="card" aria-label="設定生成與引導方式">
       <div class="card-header">
-        <h2 class="card-title">3. 選擇模式與動畫風格</h2>
+        <h2 class="card-title">4. 選擇模式與動畫風格</h2>
         <span class="badge badge-blue" id="theaterNewBadge">🎭 含四幕劇場</span>
       </div>
 
@@ -1161,7 +1495,7 @@
     <!-- Step 4: Prompt Output -->
     <section class="card" id="outputSection" aria-label="產生的 Prompt">
       <div class="card-header">
-        <h2 class="card-title">4. 複製 Prompt 送給 Gemini</h2>
+        <h2 class="card-title">5. 複製 Prompt 送給 Gemini</h2>
         <button type="button" class="link-btn" id="resetPromptBtn">↺ 還原自動內容</button>
       </div>
 
@@ -1191,7 +1525,7 @@
     <!-- Step 5: Free-tier Rescue Kit -->
     <section class="card" aria-label="免費版救援與升級指令包">
       <div class="card-header">
-        <h2 class="card-title">5. 免費版一鍵救援／畫質升級包</h2>
+        <h2 class="card-title">6. 免費版一鍵救援／畫質升級包</h2>
         <span class="badge badge-gold">遇到問題直接複製</span>
       </div>
       <p style="margin:0 0 6px;font-size:12.5px;color:#475569;">
@@ -1201,7 +1535,7 @@
     </section>
 
     <footer class="footer">
-      v4 零外部依賴單檔版（小一～高三 80 題）· 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">🎭 高中機率劇場範例</a> · <a href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
+      v5 零外部依賴單檔版（內建裁圖＋小一～高三 80 題）· 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">🎭 高中機率劇場範例</a> · <a href="./pineapple_cake_math.html">🍍 國小鳳梨酥範例</a>
     </footer>
   </div>
 
@@ -2348,6 +2682,7 @@
     // Load saved prefs (v4 with graceful fallback from v3 / v2)
     try {
       const saved = JSON.parse(
+        localStorage.getItem("math_prompt_v5_prefs") ||
         localStorage.getItem("math_prompt_v4_prefs") ||
         localStorage.getItem("math_prompt_v3_prefs") ||
         localStorage.getItem("math_prompt_v2_prefs") ||
@@ -2373,7 +2708,7 @@
 
     function savePrefs() {
       try {
-        localStorage.setItem("math_prompt_v4_prefs", JSON.stringify({
+        localStorage.setItem("math_prompt_v5_prefs", JSON.stringify({
           tier: state.tier,
           subgrade: state.subgrade,
           mode: state.mode,
@@ -3116,6 +3451,7 @@
       renderSelectedTray();
       renderQuestions();
       syncOutput();
+      if (typeof drawCropOverlay === "function" && cropState && cropState.img) drawCropOverlay();
     }
 
     // Event bindings
@@ -3301,6 +3637,718 @@
 
     window.addEventListener("scroll", () => topBtn.classList.toggle("show", window.scrollY > 360), { passive: true });
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+
+    // =========================================================
+    // v5 Image Cropper Studio (Select / Paste / Drag / Rotate / Tilt / Enhance / Download / Copy)
+    // =========================================================
+    const cropSection = document.getElementById("cropSection");
+    const cropBody = document.getElementById("cropBody");
+    const cropCollapseBtn = document.getElementById("cropCollapseBtn");
+    const cropStatusBadge = document.getElementById("cropStatusBadge");
+    const cropFileInput = document.getElementById("cropFileInput");
+    const cropCamInput = document.getElementById("cropCamInput");
+    const cropDropzone = document.getElementById("cropDropzone");
+    const cropPickFileBtn = document.getElementById("cropPickFileBtn");
+    const cropPickCamBtn = document.getElementById("cropPickCamBtn");
+    const cropEditor = document.getElementById("cropEditor");
+    const cropCanvas = document.getElementById("cropCanvas");
+    const cropCtx = cropCanvas.getContext("2d");
+    const cropRotLeftBtn = document.getElementById("cropRotLeftBtn");
+    const cropRotRightBtn = document.getElementById("cropRotRightBtn");
+    const cropFullBtn = document.getElementById("cropFullBtn");
+    const cropReplaceBtn = document.getElementById("cropReplaceBtn");
+    const cropAngleSlider = document.getElementById("cropAngleSlider");
+    const cropAngleVal = document.getElementById("cropAngleVal");
+    const cropAngleResetBtn = document.getElementById("cropAngleResetBtn");
+    const cropMarginChk = document.getElementById("cropMarginChk");
+    const cropEnhBtns = document.querySelectorAll(".crop-enh-btn");
+    const cropPreviewImg = document.getElementById("cropPreviewImg");
+    const cropDimBadge = document.getElementById("cropDimBadge");
+    const cropDownloadBtn = document.getElementById("cropDownloadBtn");
+    const cropCopyImgBtn = document.getElementById("cropCopyImgBtn");
+    const cropClearBtn = document.getElementById("cropClearBtn");
+    const cropNextStepBtn = document.getElementById("cropNextStepBtn");
+    const tierSection = document.getElementById("tierSection");
+
+    const cropState = {
+      img: null,
+      imgObjUrl: null,
+      previewObjUrl: null,
+      baseRot: 0,        // 0, 90, 180, 270
+      fineAngle: 0,      // -15 .. +15 deg
+      enhance: "orig",   // "orig" | "bright" | "gray"
+      addMargin: true,
+      rect: { x: 0.08, y: 0.1, w: 0.84, h: 0.8 }, // normalized [0..1] on rotated bounding box
+      collapsed: false,
+      drag: null,        // { mode, startX, startY, startRect }
+      previewCanvas: null,
+      cssW: 320,
+      cssH: 240,
+      dpr: 1,
+      exportTimer: null,
+      lastBlob: null,
+      lastW: 0,
+      lastH: 0
+    };
+
+    function clampNum(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function getRotatedBounds(sw, sh, totalDeg) {
+      const rad = (totalDeg * Math.PI) / 180;
+      const c = Math.abs(Math.cos(rad));
+      const s = Math.abs(Math.sin(rad));
+      return {
+        rad: rad,
+        rw: c * sw + s * sh,
+        rh: s * sw + c * sh
+      };
+    }
+
+    function applyEnhancementToCanvas(canvasEl, mode) {
+      if (mode === "orig") return;
+      const ctx = canvasEl.getContext("2d");
+      if (!ctx) return;
+      const w = canvasEl.width;
+      const h = canvasEl.height;
+      if (!w || !h) return;
+      try {
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+        if (mode === "bright") {
+          for (let i = 0; i < d.length; i += 4) {
+            let r = (d[i] - 128) * 1.22 + 128 + 16;
+            let g = (d[i + 1] - 128) * 1.22 + 128 + 16;
+            let b = (d[i + 2] - 128) * 1.22 + 128 + 16;
+            d[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+            d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+            d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+          }
+        } else if (mode === "gray") {
+          for (let i = 0; i < d.length; i += 4) {
+            const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            let v = (lum - 145) * 1.55 + 150;
+            v = v < 0 ? 0 : v > 255 ? 255 : v;
+            d[i] = v;
+            d[i + 1] = v;
+            d[i + 2] = v;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      } catch (e) {
+        // Fallback: leave canvas untouched if getImageData fails
+      }
+    }
+
+    function rebuildRotatedPreviewBuffer() {
+      if (!cropState.img) return;
+      const sw = cropState.img.naturalWidth || cropState.img.width;
+      const sh = cropState.img.naturalHeight || cropState.img.height;
+      const totalDeg = cropState.baseRot + cropState.fineAngle;
+      const { rad, rw, rh } = getRotatedBounds(sw, sh, totalDeg);
+
+      // Keep working buffer fast & sharp for mobile dragging (max side 1280px)
+      const maxBuf = 1280;
+      const scale = Math.min(1, maxBuf / Math.max(rw, rh));
+      const bw = Math.max(1, Math.round(rw * scale));
+      const bh = Math.max(1, Math.round(rh * scale));
+
+      const buf = document.createElement("canvas");
+      buf.width = bw;
+      buf.height = bh;
+      const bctx = buf.getContext("2d");
+      bctx.fillStyle = "#FFFFFF";
+      bctx.fillRect(0, 0, bw, bh);
+      bctx.save();
+      bctx.translate(bw / 2, bh / 2);
+      bctx.rotate(rad);
+      bctx.scale(scale, scale);
+      bctx.drawImage(cropState.img, -sw / 2, -sh / 2, sw, sh);
+      bctx.restore();
+
+      applyEnhancementToCanvas(buf, cropState.enhance);
+      cropState.previewCanvas = buf;
+    }
+
+    function resizeCropDisplayCanvas() {
+      if (!cropState.previewCanvas) return;
+      const wrap = cropCanvas.parentElement;
+      const availW = Math.max(220, (wrap ? wrap.clientWidth : 340) - 16);
+      const maxH = window.innerHeight < 700 ? 340 : 440;
+      const pw = cropState.previewCanvas.width;
+      const ph = cropState.previewCanvas.height;
+      const fitScale = Math.min(availW / pw, maxH / ph, 1.5);
+      const cssW = Math.max(180, Math.round(pw * fitScale));
+      const cssH = Math.max(120, Math.round(ph * fitScale));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      cropState.cssW = cssW;
+      cropState.cssH = cssH;
+      cropState.dpr = dpr;
+      cropCanvas.style.width = cssW + "px";
+      cropCanvas.style.height = cssH + "px";
+      cropCanvas.width = Math.round(cssW * dpr);
+      cropCanvas.height = Math.round(cssH * dpr);
+    }
+
+    function getDisplayAccent() {
+      const tierColors = { low: "#EA580C", mid: "#0D9488", junior: "#4338CA", high: "#BE185D" };
+      return tierColors[state.tier] || "#2563EB";
+    }
+
+    function getEstimatedOutputDims() {
+      if (!cropState.img) return { w: 0, h: 0 };
+      const sw = cropState.img.naturalWidth || cropState.img.width;
+      const sh = cropState.img.naturalHeight || cropState.img.height;
+      const totalDeg = cropState.baseRot + cropState.fineAngle;
+      const { rw, rh } = getRotatedBounds(sw, sh, totalDeg);
+      const cropSrcW = Math.max(1, cropState.rect.w * rw);
+      const cropSrcH = Math.max(1, cropState.rect.h * rh);
+      const maxOut = 2200;
+      const k = Math.min(1, maxOut / Math.max(cropSrcW, cropSrcH));
+      const cw = Math.max(1, Math.round(cropSrcW * k));
+      const ch = Math.max(1, Math.round(cropSrcH * k));
+      const pad = cropState.addMargin ? Math.round(Math.max(12, Math.min(36, Math.min(cw, ch) * 0.045))) : 0;
+      return { w: cw + pad * 2, h: ch + pad * 2, cw: cw, ch: ch, pad: pad, k: k, sw: sw, sh: sh, rw: rw, rh: rh, totalDeg: totalDeg };
+    }
+
+    function drawCropOverlay() {
+      if (!cropState.previewCanvas) return;
+      const w = cropState.cssW;
+      const h = cropState.cssH;
+      const dpr = cropState.dpr;
+      const ctx = cropCtx;
+      const accent = getDisplayAccent();
+
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw rotated preview image
+      ctx.drawImage(cropState.previewCanvas, 0, 0, w, h);
+
+      const rx = cropState.rect.x * w;
+      const ry = cropState.rect.y * h;
+      const rw = cropState.rect.w * w;
+      const rh = cropState.rect.h * h;
+
+      // Dim area outside crop box using even-odd fill
+      ctx.fillStyle = "rgba(15, 23, 42, 0.56)";
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.rect(rx, ry, rw, rh);
+      ctx.fill("evenodd");
+
+      // Rule-of-thirds / alignment grid inside crop box
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 1; i <= 2; i++) {
+        const gx = rx + (rw * i) / 3;
+        const gy = ry + (rh * i) / 3;
+        ctx.moveTo(gx, ry);
+        ctx.lineTo(gx, ry + rh);
+        ctx.moveTo(rx, gy);
+        ctx.lineTo(rx + rw, gy);
+      }
+      ctx.stroke();
+
+      // Crop rectangle border
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2.2;
+      ctx.strokeRect(rx, ry, rw, rh);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 4]);
+      ctx.strokeRect(rx, ry, rw, rh);
+      ctx.setLineDash([]);
+
+      // Bold L-shaped corner handles
+      const arm = Math.min(20, Math.max(10, Math.min(rw, rh) * 0.25));
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      const corners = [
+        [rx, ry, 1, 1],
+        [rx + rw, ry, -1, 1],
+        [rx, ry + rh, 1, -1],
+        [rx + rw, ry + rh, -1, -1]
+      ];
+      ctx.beginPath();
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.moveTo(cx + dx * arm, cy);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx, cy + dy * arm);
+      });
+      ctx.stroke();
+
+      // Edge midpoint pill bars
+      ctx.fillStyle = "#FFFFFF";
+      const barLong = Math.min(22, Math.max(10, Math.min(rw, rh) * 0.28));
+      const edges = [
+        [rx + rw / 2 - barLong / 2, ry - 2.5, barLong, 5],
+        [rx + rw / 2 - barLong / 2, ry + rh - 2.5, barLong, 5],
+        [rx - 2.5, ry + rh / 2 - barLong / 2, 5, barLong],
+        [rx + rw - 2.5, ry + rh / 2 - barLong / 2, 5, barLong]
+      ];
+      edges.forEach(([ex, ey, ew, eh]) => {
+        ctx.fillRect(ex, ey, ew, eh);
+      });
+
+      // Live pixel dimension badge
+      const est = getEstimatedOutputDims();
+      const label = est.w + " × " + est.h + " px";
+      ctx.font = "bold 11px -apple-system, BlinkMacSystemFont, sans-serif";
+      const tw = ctx.measureText(label).width + 14;
+      const th = 20;
+      let bx = rx + rw / 2 - tw / 2;
+      let by = ry - th - 7;
+      if (by < 4) by = ry + 6;
+      bx = clampNum(bx, 4, w - tw - 4);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 999);
+      else ctx.rect(bx, by, tw, th);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, bx + tw / 2, by + th / 2 + 0.5);
+
+      ctx.restore();
+    }
+
+    function renderCroppedOutputCanvas() {
+      if (!cropState.img) return null;
+      const info = getEstimatedOutputDims();
+      const out = document.createElement("canvas");
+      out.width = info.w;
+      out.height = info.h;
+      const ctx = out.getContext("2d");
+
+      // Pure white background (safe for rotated corners & math OCR padding)
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, info.w, info.h);
+
+      const rad = (info.totalDeg * Math.PI) / 180;
+      const sx = cropState.rect.x * info.rw * info.k;
+      const sy = cropState.rect.y * info.rh * info.k;
+
+      ctx.save();
+      ctx.translate(info.pad - sx, info.pad - sy);
+      ctx.translate((info.rw * info.k) / 2, (info.rh * info.k) / 2);
+      ctx.rotate(rad);
+      ctx.scale(info.k, info.k);
+      ctx.drawImage(cropState.img, -info.sw / 2, -info.sh / 2, info.sw, info.sh);
+      ctx.restore();
+
+      applyEnhancementToCanvas(out, cropState.enhance);
+      return out;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "";
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1048576) return Math.round(bytes / 1024) + " KB";
+      return (bytes / 1048576).toFixed(1) + " MB";
+    }
+
+    function updateCroppedPreview(immediate) {
+      clearTimeout(cropState.exportTimer);
+      const run = () => {
+        if (!cropState.img) return;
+        const out = renderCroppedOutputCanvas();
+        if (!out) return;
+        cropState.lastW = out.width;
+        cropState.lastH = out.height;
+
+        if (out.toBlob) {
+          out.toBlob(blob => {
+            if (!blob || !cropState.img) return;
+            cropState.lastBlob = blob;
+            if (cropState.previewObjUrl) URL.revokeObjectURL(cropState.previewObjUrl);
+            cropState.previewObjUrl = URL.createObjectURL(blob);
+            cropPreviewImg.src = cropState.previewObjUrl;
+            cropDimBadge.textContent = out.width + " × " + out.height + " px · " + formatBytes(blob.size);
+          }, "image/png");
+        } else {
+          try {
+            cropPreviewImg.src = out.toDataURL("image/png");
+            cropDimBadge.textContent = out.width + " × " + out.height + " px";
+          } catch (e) {}
+        }
+      };
+      if (immediate) run();
+      else cropState.exportTimer = setTimeout(run, 140);
+    }
+
+    function refreshCropAll(rebuildBuf, immediatePreview) {
+      if (!cropState.img) return;
+      if (rebuildBuf) rebuildRotatedPreviewBuffer();
+      resizeCropDisplayCanvas();
+      drawCropOverlay();
+      updateCroppedPreview(Boolean(immediatePreview));
+    }
+
+    function loadCropImageFile(file) {
+      if (!file || !file.type || !file.type.startsWith("image/")) {
+        showToast("請選擇圖片檔（JPG、PNG、WEBP 等）");
+        return;
+      }
+      const nextUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        if (cropState.imgObjUrl) URL.revokeObjectURL(cropState.imgObjUrl);
+        cropState.img = img;
+        cropState.imgObjUrl = nextUrl;
+        cropState.baseRot = 0;
+        cropState.fineAngle = 0;
+        cropAngleSlider.value = "0";
+        cropAngleVal.textContent = "0.0°";
+        cropState.rect = { x: 0.08, y: 0.1, w: 0.84, h: 0.8 };
+        cropState.collapsed = false;
+        cropBody.classList.remove("collapsed");
+        cropCollapseBtn.textContent = "收合 ▲";
+        cropDropzone.style.display = "none";
+        cropEditor.classList.add("show");
+        cropStatusBadge.textContent = "已載入 · 可拖曳裁切";
+        refreshCropAll(true, true);
+        showToast("✅ 圖片已載入！拖曳框出單一題目吧");
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(nextUrl);
+        showToast("無法讀取這張圖片，請改用 JPG / PNG 照片或截圖");
+      };
+      img.src = nextUrl;
+    }
+
+    function clearCropImage() {
+      clearTimeout(cropState.exportTimer);
+      if (cropState.imgObjUrl) { URL.revokeObjectURL(cropState.imgObjUrl); cropState.imgObjUrl = null; }
+      if (cropState.previewObjUrl) { URL.revokeObjectURL(cropState.previewObjUrl); cropState.previewObjUrl = null; }
+      cropState.img = null;
+      cropState.previewCanvas = null;
+      cropState.lastBlob = null;
+      cropState.baseRot = 0;
+      cropState.fineAngle = 0;
+      cropAngleSlider.value = "0";
+      cropAngleVal.textContent = "0.0°";
+      cropFileInput.value = "";
+      cropCamInput.value = "";
+      cropPreviewImg.removeAttribute("src");
+      cropDimBadge.textContent = "— × — px";
+      cropStatusBadge.textContent = "尚未選圖";
+      cropEditor.classList.remove("show");
+      cropDropzone.style.display = "block";
+      showToast("已清除圖片");
+    }
+
+    function getPointerPosCSS(e) {
+      const r = cropCanvas.getBoundingClientRect();
+      return {
+        x: clampNum(e.clientX - r.left, 0, r.width),
+        y: clampNum(e.clientY - r.top, 0, r.height),
+        w: r.width || cropState.cssW,
+        h: r.height || cropState.cssH
+      };
+    }
+
+    function hitTestCrop(px, py, cw, ch) {
+      const rx = cropState.rect.x * cw;
+      const ry = cropState.rect.y * ch;
+      const rw = cropState.rect.w * cw;
+      const rh = cropState.rect.h * ch;
+      const hitR = 22; // generous touch hit zone for mobile fingers
+
+      const nearL = Math.abs(px - rx) <= hitR;
+      const nearR = Math.abs(px - (rx + rw)) <= hitR;
+      const nearT = Math.abs(py - ry) <= hitR;
+      const nearB = Math.abs(py - (ry + rh)) <= hitR;
+      const inX = px >= rx - hitR && px <= rx + rw + hitR;
+      const inY = py >= ry - hitR && py <= ry + rh + hitR;
+
+      if (nearL && nearT) return "nw";
+      if (nearR && nearT) return "ne";
+      if (nearL && nearB) return "sw";
+      if (nearR && nearB) return "se";
+      if (nearT && inX) return "n";
+      if (nearB && inX) return "s";
+      if (nearL && inY) return "w";
+      if (nearR && inY) return "e";
+      if (px >= rx && px <= rx + rw && py >= ry && py <= ry + rh) return "move";
+      return "new";
+    }
+
+    function updateCropCursor(mode) {
+      const map = {
+        nw: "nwse-resize", se: "nwse-resize",
+        ne: "nesw-resize", sw: "nesw-resize",
+        n: "ns-resize", s: "ns-resize",
+        e: "ew-resize", w: "ew-resize",
+        move: "move", new: "crosshair"
+      };
+      cropCanvas.style.cursor = map[mode] || "crosshair";
+    }
+
+    cropCanvas.addEventListener("pointerdown", e => {
+      if (!cropState.previewCanvas) return;
+      e.preventDefault();
+      const pos = getPointerPosCSS(e);
+      const mode = hitTestCrop(pos.x, pos.y, pos.w, pos.h);
+      cropState.drag = {
+        mode: mode,
+        startNx: pos.x / pos.w,
+        startNy: pos.y / pos.h,
+        startRect: { ...cropState.rect }
+      };
+      try { cropCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    cropCanvas.addEventListener("pointermove", e => {
+      if (!cropState.previewCanvas) return;
+      const pos = getPointerPosCSS(e);
+      if (!cropState.drag) {
+        updateCropCursor(hitTestCrop(pos.x, pos.y, pos.w, pos.h));
+        return;
+      }
+      e.preventDefault();
+      const nx = pos.x / pos.w;
+      const ny = pos.y / pos.h;
+      const d = cropState.drag;
+      const sr = d.startRect;
+      const minW = Math.min(0.4, Math.max(0.05, 28 / pos.w));
+      const minH = Math.min(0.4, Math.max(0.05, 28 / pos.h));
+
+      if (d.mode === "move") {
+        cropState.rect.x = clampNum(sr.x + (nx - d.startNx), 0, 1 - sr.w);
+        cropState.rect.y = clampNum(sr.y + (ny - d.startNy), 0, 1 - sr.h);
+      } else if (d.mode === "new") {
+        const x0 = Math.min(d.startNx, nx);
+        const y0 = Math.min(d.startNy, ny);
+        const nw = Math.abs(nx - d.startNx);
+        const nh = Math.abs(ny - d.startNy);
+        if (nw > 0.02 || nh > 0.02) {
+          cropState.rect = {
+            x: clampNum(x0, 0, 1 - 0.02),
+            y: clampNum(y0, 0, 1 - 0.02),
+            w: clampNum(nw, 0.02, 1 - x0),
+            h: clampNum(nh, 0.02, 1 - y0)
+          };
+        }
+      } else {
+        let l = sr.x, t = sr.y, r = sr.x + sr.w, b = sr.y + sr.h;
+        if (d.mode.includes("w")) l = clampNum(nx, 0, r - minW);
+        if (d.mode.includes("e")) r = clampNum(nx, l + minW, 1);
+        if (d.mode.includes("n")) t = clampNum(ny, 0, b - minH);
+        if (d.mode.includes("s")) b = clampNum(ny, t + minH, 1);
+        cropState.rect = { x: l, y: t, w: r - l, h: b - t };
+      }
+
+      drawCropOverlay();
+    });
+
+    function endCropDrag(e) {
+      if (!cropState.drag) return;
+      const mode = cropState.drag.mode;
+      cropState.drag = null;
+      if (mode === "new" && (cropState.rect.w < 0.04 || cropState.rect.h < 0.04)) {
+        cropState.rect = { x: 0.08, y: 0.1, w: 0.84, h: 0.8 };
+        drawCropOverlay();
+      }
+      try { if (e && e.pointerId !== undefined) cropCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      updateCroppedPreview(true);
+    }
+
+    cropCanvas.addEventListener("pointerup", endCropDrag);
+    cropCanvas.addEventListener("pointercancel", endCropDrag);
+
+    // Picker & Dropzone events
+    cropCollapseBtn.addEventListener("click", () => {
+      cropState.collapsed = !cropState.collapsed;
+      cropBody.classList.toggle("collapsed", cropState.collapsed);
+      cropCollapseBtn.textContent = cropState.collapsed ? "展開 ▼" : "收合 ▲";
+      if (!cropState.collapsed && cropState.img) refreshCropAll(false, false);
+    });
+
+    cropPickFileBtn.addEventListener("click", () => cropFileInput.click());
+    cropPickCamBtn.addEventListener("click", () => cropCamInput.click());
+    cropReplaceBtn.addEventListener("click", () => cropFileInput.click());
+
+    cropFileInput.addEventListener("change", () => {
+      if (cropFileInput.files && cropFileInput.files[0]) loadCropImageFile(cropFileInput.files[0]);
+      cropFileInput.value = "";
+    });
+    cropCamInput.addEventListener("change", () => {
+      if (cropCamInput.files && cropCamInput.files[0]) loadCropImageFile(cropCamInput.files[0]);
+      cropCamInput.value = "";
+    });
+
+    ["dragenter", "dragover"].forEach(evt => {
+      cropDropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        cropDropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(evt => {
+      cropDropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        cropDropzone.classList.remove("dragover");
+      });
+    });
+    cropDropzone.addEventListener("drop", e => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) loadCropImageFile(f);
+    });
+
+    // Global paste screenshot support (Ctrl+V / Cmd+V)
+    window.addEventListener("paste", e => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.startsWith("image/")) {
+          const file = items[i].getAsFile();
+          if (file) {
+            e.preventDefault();
+            loadCropImageFile(file);
+            cropSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            break;
+          }
+        }
+      }
+    });
+
+    // Rotate 90° & Straighten
+    function rotateBase(deltaDeg) {
+      if (!cropState.img) return;
+      cropState.baseRot = (cropState.baseRot + deltaDeg + 360) % 360;
+      cropState.rect = { x: 0.06, y: 0.08, w: 0.88, h: 0.84 };
+      refreshCropAll(true, true);
+      showToast("已旋轉至 " + cropState.baseRot + "°");
+    }
+    cropRotLeftBtn.addEventListener("click", () => rotateBase(-90));
+    cropRotRightBtn.addEventListener("click", () => rotateBase(90));
+    cropFullBtn.addEventListener("click", () => {
+      if (!cropState.img) return;
+      cropState.rect = { x: 0, y: 0, w: 1, h: 1 };
+      refreshCropAll(false, true);
+      showToast("已全選整張旋轉後圖片");
+    });
+
+    cropAngleSlider.addEventListener("input", () => {
+      cropState.fineAngle = Number(cropAngleSlider.value);
+      cropAngleVal.textContent = (cropState.fineAngle > 0 ? "+" : "") + cropState.fineAngle.toFixed(1) + "°";
+      if (!cropState.img) return;
+      rebuildRotatedPreviewBuffer();
+      resizeCropDisplayCanvas();
+      drawCropOverlay();
+      updateCroppedPreview(false);
+    });
+    cropAngleResetBtn.addEventListener("click", () => {
+      cropState.fineAngle = 0;
+      cropAngleSlider.value = "0";
+      cropAngleVal.textContent = "0.0°";
+      if (cropState.img) refreshCropAll(true, true);
+    });
+
+    // Clarity filter buttons
+    cropEnhBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        cropState.enhance = btn.dataset.enh;
+        cropEnhBtns.forEach(b => b.classList.toggle("active", b === btn));
+        if (cropState.img) refreshCropAll(true, true);
+      });
+    });
+
+    cropMarginChk.addEventListener("change", () => {
+      cropState.addMargin = cropMarginChk.checked;
+      if (cropState.img) {
+        drawCropOverlay();
+        updateCroppedPreview(true);
+      }
+    });
+
+    // Download Cropped PNG
+    function getCropFilename() {
+      const q = (state.targetPos || "").trim().replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 20);
+      if (q) return "math-" + q + ".png";
+      const d = new Date();
+      const pad2 = n => String(n).padStart(2, "0");
+      return "math-crop-" + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" + pad2(d.getHours()) + pad2(d.getMinutes()) + ".png";
+    }
+
+    function ensureCropBlob(cb) {
+      if (!cropState.img) return;
+      const out = renderCroppedOutputCanvas();
+      if (!out) return;
+      if (out.toBlob) {
+        out.toBlob(blob => cb(blob, out), "image/png");
+      } else {
+        cb(null, out);
+      }
+    }
+
+    cropDownloadBtn.addEventListener("click", () => {
+      if (!cropState.img) return;
+      ensureCropBlob((blob, out) => {
+        const fname = getCropFilename();
+        try {
+          const url = blob ? URL.createObjectURL(blob) : out.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fname;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          if (blob) setTimeout(() => URL.revokeObjectURL(url), 2500);
+          cropStatusBadge.textContent = "已觸發下載";
+          showToast("⬇️ 已下載「" + fname + "」（若手機未存檔請長按預覽圖儲存）");
+        } catch (err) {
+          showToast("請改為長按上方預覽圖 → 儲存影像");
+        }
+      });
+    });
+
+    // Copy Cropped PNG to Clipboard (with graceful iOS / iframe fallback)
+    cropCopyImgBtn.addEventListener("click", () => {
+      if (!cropState.img) return;
+      ensureCropBlob(async blob => {
+        if (!blob) {
+          showToast("此瀏覽器不支援複製圖片，請按下載或長按預覽圖儲存");
+          return;
+        }
+        if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            cropStatusBadge.textContent = "已複製圖片";
+            showToast("✅ 已複製裁切圖！切到 Gemini 直接按 Ctrl+V／貼上");
+            return;
+          } catch (e) {
+            // Fall through to helpful notice
+          }
+        }
+        showToast("此環境不支援直接複製圖片，請改按「下載」或長按預覽圖儲存");
+      });
+    });
+
+    cropClearBtn.addEventListener("click", clearCropImage);
+    cropNextStepBtn.addEventListener("click", () => {
+      if (tierSection) tierSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Re-fit canvas cleanly on screen rotation / resize
+    let cropResizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (!cropState.img || cropState.collapsed) return;
+      clearTimeout(cropResizeTimer);
+      cropResizeTimer = setTimeout(() => {
+        resizeCropDisplayCanvas();
+        drawCropOverlay();
+      }, 120);
+    }, { passive: true });
 
     // Apply initial theme & render
     body.setAttribute("data-tier", state.tier);
