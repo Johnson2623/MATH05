@@ -105,11 +105,37 @@
       letter-spacing: -0.01em;
       line-height: 1.25;
     }
+    .hero-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 5px;
+    }
     .hero p {
-      margin: 5px 0 0;
+      margin: 0;
       font-size: 12.8px;
       opacity: 0.94;
+      flex: 1;
+      min-width: 0;
     }
+    .manual-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .manual-link:hover { background: rgba(255, 255, 255, 0.34); }
     .hero-links {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1157,7 +1183,10 @@
   <div class="container">
     <header class="hero">
       <h1>數學圖解動畫 Prompt 產生器</h1>
-      <p>本機裁切單題圖 ＋ 小一～高三 80 題藍圖 ＋ Canvas 預覽／自動降級圖解</p>
+      <div class="hero-sub-row">
+        <p>本機裁切單題圖 ＋ 小一～高三 80 題藍圖 ＋ Canvas 預覽／自動降級圖解</p>
+        <a class="manual-link" href="./manual.html">📖 操作手冊</a>
+      </div>
       <div class="hero-links">
         <a class="demo-link" href="./theater_coin_demo.html">劇場播放四幕動畫範例</a>
         <a class="demo-link" href="./pineapple_cake_math.html">鳳梨酥教學範例</a>
@@ -1586,7 +1615,7 @@
     </section>
 
     <footer class="footer">
-      v7 零外部依賴單檔版（Canvas 預覽＋自動降級純對話＋內建裁圖＋80 題）· 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">劇場播放四幕動畫範例</a> · <a href="./pineapple_cake_math.html">鳳梨酥教學範例</a>
+      v7 零外部依賴單檔版（Canvas 預覽＋自動降級純對話＋內建裁圖＋80 題）· 適用於 GitHub Pages 與 Google Sites · <a href="./theater_coin_demo.html">劇場播放四幕動畫範例</a> · <a href="./pineapple_cake_math.html">鳳梨酥教學範例</a> · <a href="./manual.html">📖 操作手冊</a>
     </footer>
   </div>
 
